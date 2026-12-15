@@ -5,3 +5,4 @@ dist/
 *.tsbuildinfo
 .env*
 *.log
+next-env.d.ts

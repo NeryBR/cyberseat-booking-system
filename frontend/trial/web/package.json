@@ -1,0 +1,26 @@
+{
+  "name": "cyberseat-web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 3090",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16",
+    "react": "19",
+    "react-dom": "19",
+    "framer-motion": "12",
+    "lucide-react": "latest",
+    "tailwindcss": "4",
+    "@tailwindcss/postcss": "4",
+    "postcss": "8"
+  },
+  "devDependencies": {
+    "typescript": "5",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "@types/node": "24"
+  }
+}
