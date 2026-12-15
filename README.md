@@ -1,240 +1,106 @@
 # CyberSeat
 
-## Information System for Managing Gaming Station Reservations in Esports Centres
+**Find a PC club in Kazakhstan and plan a gaming session with friends.**
 
-CyberSeat is a diploma project developed within the **Software Engineering** programme at Astana IT University.
+CyberSeat is a diploma project at Astana IT University. The goal is to let players compare clubs, reserve adjacent gaming stations and find teammates at the same venue. Club staff will manage equipment, schedules and bookings from one dashboard.
 
-| Item | Details |
-|---|---|
-| Group | SE-2404 |
-| Supervisor | Myrzakerimova Alua |
-| Team members | Aibekuly Alibi, Akhmetov Nurali, Mansur Urynbassar |
-| Current stage | Analysis/design documentation and a documented implementation scaffold; application implementation is pending |
+**ECR-21 · Frontend prototype**<br>
+This branch contains a Next.js website and an Expo mobile app. Both run without an API key or database. The catalogue is intentionally empty. Live availability, accounts and reservations still require backend integration.
 
-## Project Overview
+[Web source](frontend/trial/web/) · [Mobile source](frontend/trial/mobile/) · [Shared search rules](frontend/trial/shared/search.ts) · [Design dossier](docs/report/CyberSeat_Alibi_October24.pdf)
 
-CyberSeat is a proposed web-based system for finding esports centres, viewing the availability and specifications of gaming stations, and reserving visit intervals. The planned solution includes a visitor-facing interface, an administration panel, a server application, and a shared relational database.
+![CyberSeat desktop home page in Russian with a city selector, club search, date, start time, duration and group size](docs/ux/cyberseat-web-preview.jpg)
 
-The system is intended for visitors to PC and console gaming clubs, club administrators, and managers responsible for multiple venues.
+## Run the website
 
-## Problem Statement and Aim
+Use **Node.js 24**, npm and Git. For a fresh checkout of the prototype branch, run these commands in a terminal.
 
-When reservations are handled through phone calls, messaging applications, and separate spreadsheets, the displayed availability may differ from the actual schedule. Concurrent requests increase the risk of overlapping reservations, while fragmented records make utilisation analysis difficult.
-
-**Project aim:** to design, implement, and evaluate an information system that combines the search for available gaming stations, interval-based reservations, and club management with role-based access control.
-
-The expected practical benefit is a reduction in manual reservation operations and improved schedule consistency. User needs and the suitability of the proposed interaction design will be evaluated through interviews and prototype assessment.
-
-## Scope and Planned Functionality
-
-| User role | Planned capabilities |
-|---|---|
-| Guest | Browse the club catalogue, gaming-station specifications, and availability |
-| Registered visitor | Create and cancel personal reservations, view reservation history, and browse the event calendar |
-| Club administrator | Manage stations, schedules, reservations, unavailable intervals, events, and reports for assigned clubs |
-| System administrator | Manage clubs and administrator assignments |
-
-### Primary User Flow
-
-**Select a club -> choose a date and time -> select an available station -> confirm the reservation -> view it in the personal account.**
-
-Before confirmation, the server must recheck station availability. If a conflict is detected, the user is asked to select another station or time.
-
-Detailed visitor and administrator scenarios are documented in [User and Administrator Scenarios](docs/requirements/user-scenarios.md).
-
-### Planned User Interface
-
-The principal planned screens are:
-
-- A club catalogue with filters for club, time, and station specifications.
-- A club page containing its address, equipment information, working hours, and floor layout.
-- Station selection and reservation confirmation.
-- A personal account containing active and previous reservations.
-- A tournament and event calendar.
-- Administrative schedule, station-management, event-management, and reporting screens.
-
-The interface is intended for desktop and mobile devices. Station statuses must be communicated through both text and colour. Forms and data views must provide distinct states for loading, validation errors, empty results, server failures, and connection loss.
-
-## Proposed Architecture
-
-The proposed solution follows a modular-monolith architecture with a separate web client, a server application exposing a REST API, and a relational database.
-
-```mermaid
-flowchart LR
-    Users["Visitors and administrators"] --> UI["Web interface<br/>React / TypeScript"]
-    UI --> API["REST API<br/>FastAPI"]
-
-    subgraph Server["Server modules"]
-        Access["Users and access control"]
-        Clubs["Clubs and gaming stations"]
-        Booking["Schedules and reservations"]
-        Events["Events"]
-        Reports["Reports and audit log"]
-    end
-
-    API --> Access
-    API --> Clubs
-    API --> Booking
-    API --> Events
-    API --> Reports
-    Access --> DB[("PostgreSQL")]
-    Clubs --> DB
-    Booking --> DB
-    Events --> DB
-    Reports --> DB
+```sh
+git clone --branch codex/ECR-21-cyberseat-react https://github.com/NeryBR/cyberseat-booking-system.git
+cd cyberseat-booking-system
 ```
 
-The server is responsible for business rules, authorisation checks, and transactional operations. PostgreSQL provides data relationships and integrity constraints. The modular structure separates the team's areas of responsibility while preserving a single reservation-processing mechanism.
+Run the following commands from the repository root. Each client has its own lockfile.
 
-### Principal Data Entities
-
-The initial domain model includes a user, club, administrator assignment, gaming station, working schedule, unavailable interval, reservation, event, and audit-log entry.
-
-### Key Requirements
-
-- Active reservations for the same station must not overlap, including when requests are submitted concurrently.
-- Every reservation must comply with the club's working schedule and unavailable intervals.
-- A cancelled reservation must remain in history while releasing the occupied interval.
-- A visitor may access only their own reservations.
-- A club administrator may access only clubs assigned to them.
-- Reservation creation and maintenance blocking must use consistent conflict rules.
-- Dates and times must be displayed in the selected club's time zone.
-
-Protection against conflicting reservations is planned at the transaction and database-constraint levels. A preliminary availability check in the user interface is not the sole protection mechanism.
-
-## Proposed Technology Stack
-
-| Component | Technologies |
-|---|---|
-| Web interface | React, TypeScript, Vite |
-| Server application | Python, FastAPI, Pydantic |
-| Database | PostgreSQL |
-| Data access and migrations | SQLAlchemy, Alembic |
-| Server-side testing | Pytest |
-| Interface testing | Vitest, Testing Library, Playwright |
-| Load testing | k6 |
-| Application environment | Docker Compose |
-| Version control and task management | GitHub, YouTrack |
-
-The technology choices remain subject to the documented comparison of alternatives and may be refined during the design stage.
-
-## Team Responsibilities
-
-The following table defines the planned individual responsibilities and deliverables.
-
-| Team member | Area of responsibility | Planned deliverables |
-|---|---|---|
-| Aibekuly Alibi | Database and reservation module | ER diagram, migrations, reservation creation and cancellation API, overlap prevention, integration tests, and load tests |
-| Akhmetov Nurali | Administrative server functionality | Roles and permissions, club and schedule management, reporting, and verification of administrative operations |
-| Mansur Urynbassar | Visitor and administrator interfaces | UX mockups, application screens, API integration, event-calendar interface, and verification of user scenarios |
-
-Tasks are managed in the shared YouTrack project using the **ECR** prefix. Task identifiers are included in branch names, commit messages, and Pull Request descriptions to connect planned work with repository changes.
-
-## Verification and Evaluation Overview
-
-| Area | Planned method | Evaluation criterion |
-|---|---|---|
-| Reservation workflow | Integration tests for creation and cancellation | Correct changes to reservation status and station availability |
-| Concurrent requests | Simultaneous requests for overlapping intervals at the same station | No more than one confirmed reservation |
-| Access control | Requests for owned and unowned resources from different roles | No unauthorised access |
-| Reporting | Comparison with a controlled data set | Calculated indicators match expected values |
-| Performance | API load testing | Response time, throughput, and error rate measured under a defined workload |
-| Interface usability | Users complete representative tasks | Task-success rate, completion time, and number of user errors |
-
-Detailed metrics, test conditions, and baseline comparisons are maintained in the project verification and evaluation plan.
-
-## Development Stages
-
-| Stage | Expected outcome |
-|---|---|
-| Initial evaluation by October 24, 2026 | Project justification, literature and existing-system reviews, requirements, architectural diagrams, UX prototype, and evaluation plan |
-| Application foundation | Data model, migrations, authentication, and the club and station catalogue |
-| Minimum viable product | Complete reservation workflow, personal account, initial administration panel, and overlap prevention |
-| Diploma-version development | Floor layout, event calendar, reporting, and audit log |
-| Final evaluation | Test results, refined interface, complete documentation, and a demonstrable system |
-
-Online payments, a loyalty programme, and hardware management are outside the mandatory project scope.
-
-## Start Here
-
-The repository contains design deliverables and a documented implementation scaffold. A runnable API, frontend, database schema and executable application tests have not been introduced yet.
-
-| Your goal | Read first |
-|---|---|
-| Understand the project and find deliverables | [Documentation map](docs/README.md) and [PDF design dossier](docs/report/CyberSeat_Alibi_October24.pdf) |
-| Develop booking or the shared database | [Backend guide](backend/README.md), [booking requirements](docs/requirements/booking-and-nfr.md) and [transaction architecture](docs/diagrams/architecture.md) |
-| Develop administration, access, events or reports | [Server module map](backend/app/modules/README.md) |
-| Develop the visitor/admin interface | [Frontend guide](frontend/README.md) and [screen map](frontend/src/pages/README.md) |
-| Plan or implement verification | [System checks](tests/README.md), [backend checks](backend/tests/README.md) and [evaluation evidence](docs/testing/README.md) |
-| Make a team change | [Contribution guide](CONTRIBUTING.md) and [repository/configuration contract](docs/project/repository-guide.md) |
-
-## Configuration and Future Local Execution
-
-The root [`.env.example`](.env.example) is a configuration contract with placeholders. No runtime reads it yet. Local `.env` files, credentials, dependencies, caches and generated test output are excluded by [`.gitignore`](.gitignore); `.env.example` remains versioned. Only intentionally public browser values may use the `VITE_` prefix.
-
-The first implementation changes will add compatible dependency manifests and lockfiles, the FastAPI entry point, React client, PostgreSQL/Alembic setup and synthetic seeds. They must document tested setup/start/test commands in the relevant component README. Docker Compose remains the planned integrated environment. Do not assume `docker compose up`, an API address or an application test command works before that implementation is delivered.
-
-Database design and implementation remain ECR-12/ECR-22; interface implementation remains ECR-21 and administrative implementation remains ECR-23.
-
-## Project Resources
-
-- [Main GitHub repository](./)
-- [YouTrack Agile board](https://nerybr.youtrack.cloud/agiles/204-1/current)
-- [User and Administrator Scenarios](docs/requirements/user-scenarios.md)
-- [Alibi's October 24 deliverables](docs/report/alibi-deliverables.md): proposal, critical literature review, technology comparison, booking requirements and architectural diagrams. Team agreement confirmed by Alibi on October 23, 2026.
-- [Design dossier (PDF)](docs/report/CyberSeat_Alibi_October24.pdf): readable portrait edition with clickable contents, section navigation, requirement cards and full-page architectural views.
-- [ECR-14 repository verification](docs/project/repository-verification.md): authorship, structure, configuration and checks for the initial submission.
-
-## Repository Structure
-
-Every scaffold directory contains a README explaining its purpose, owner and expected implementation. The detailed [repository guide](docs/project/repository-guide.md) maps these paths to the agreed architecture.
-
-```text
-cyberseat-booking-system/
-|-- .github/pull_request_template.md
-|-- .editorconfig
-|-- .env.example
-|-- .gitattributes
-|-- .gitignore
-|-- CONTRIBUTING.md
-|-- backend/
-|   |-- app/
-|   |   |-- api/
-|   |   |-- core/
-|   |   |-- db/
-|   |   `-- modules/
-|   |       |-- identity/
-|   |       |-- catalogue/
-|   |       |-- booking/
-|   |       |-- administration/
-|   |       |-- events/
-|   |       `-- reporting/
-|   |-- migrations/
-|   `-- tests/{unit,integration}/
-|-- frontend/
-|   |-- src/
-|   |   |-- app/
-|   |   |-- pages/
-|   |   |-- features/
-|   |   `-- shared/{api,ui}/
-|   `-- tests/
-|-- tests/{e2e,load,fixtures}/
-`-- docs/{requirements,research,diagrams,ux,testing,project,report}/
+```sh
+npm ci --prefix frontend/trial/web
+npm run build --prefix frontend/trial/web
+npm start --prefix frontend/trial/web
 ```
 
-| Directory | Purpose |
-|---|---|
-| `backend/` | Server application, migrations, and server-side tests |
-| `frontend/` | Visitor and administrator web interfaces |
-| `tests/` | End-to-end and load-testing materials |
-| `docs/requirements/` | Requirements and acceptance criteria |
-| `docs/research/` | Literature review and comparison of existing systems |
-| `docs/diagrams/` | Architectural diagrams and ER diagram |
-| `docs/ux/` | UX mockups and prototype materials |
-| `docs/testing/` | Verification plan and test results |
-| `docs/project/` | Repository guide, configuration contract and repository verification evidence |
-| `docs/report/` | Initial-evaluation and pre-defence reports |
+Open [CyberSeat on port 3090](http://127.0.0.1:3090/). For development with live updates, use `npm run dev --prefix frontend/trial/web` and open the URL printed by Next.js. To change the origin used for canonical links and the sitemap, set `SITE_URL` before building and starting the server.
 
-## Current Limitations
+### Try the prototype
 
-The repository currently contains analysis/design materials, an interactive local UX simulation and an implementation scaffold. The UX prototype simulates booking and recovery in browser memory; it is not connected to a backend. Module READMEs define responsibilities; they are not implemented services. No complete application, final test results, production deployment or verified runtime commands are claimed. Follow the documentation map and each deliverable's recorded review status. ECR-17 access checks and the final submission tag are separate from this structure change.
+| Screen | What you can do |
+| --- | --- |
+| [Home](http://127.0.0.1:3090/) | Choose one of 20 cities, enter a club name, pick a date and scroll through hours and minutes. Select 1–5 players and 1–6 hours. |
+| [Search](http://127.0.0.1:3090/search) | Submit the home form and inspect the filters in the results URL. Search uses Kazakhstan time (UTC+5). |
+| [Club owner](http://127.0.0.1:3090/preview/owner) | Enter an address and amenities, add zones with equipment, station counts and hourly rates, then preview the club page. Reloading clears the form. |
+| [Teammates](http://127.0.0.1:3090/players) and [tournaments](http://127.0.0.1:3090/tournaments) | Review the empty states for the selected city. |
+| [Sign-in](http://127.0.0.1:3090/login) and [moderation](http://127.0.0.1:3090/preview/admin) | Inspect the interface. Sign-in is disabled and the review queue has no connected submission flow. |
+| [Legal documents](http://127.0.0.1:3090/legal/terms) | Switch between Russian and Kazakh drafts of the terms, offer, privacy and cookie policies. |
+
+## Run the mobile app
+
+In a second terminal at the repository root, start the Expo development server.
+
+```sh
+npm ci --prefix frontend/trial/mobile
+npm start --prefix frontend/trial/mobile
+```
+
+Use the Expo terminal to open the app on a compatible device or emulator. The native prototype includes city and time selection, group filters and navigation between clubs, teammates and tournaments. Search results are local empty states. The Android bundle has been exported successfully. Physical device testing is still pending.
+
+## Implementation
+
+| Layer | Technology | Scope |
+| --- | --- | --- |
+| [Web](frontend/trial/web/app/) | Next.js 16, React 19, TypeScript, Tailwind CSS 4, custom CSS, Framer Motion | Server-rendered pages, responsive navigation, search controls, owner preview and metadata |
+| [Mobile](frontend/trial/mobile/App.tsx) | React Native, Expo SDK 58, TypeScript | Native screens and selection panels |
+| [Shared](frontend/trial/shared/) | TypeScript | City list, date arithmetic, search validation and Russian labels |
+| [Backend](backend/README.md) | FastAPI and PostgreSQL proposed | Design and module scaffolding. The API and database are pending. |
+
+The [original frontend scaffold](frontend/src/) and [UX materials](docs/ux/) remain available for comparison. Earlier design documents describe a Vite setup. The runnable Next.js and Expo clients live under `frontend/trial/` while the team evaluates the migration.
+
+## Verify the build
+
+After installing both clients and building the website, run these checks from the repository root.
+
+```sh
+node --experimental-strip-types --test frontend/trial/shared/search.test.mjs
+npm run typecheck --prefix frontend/trial/web
+npm run typecheck --prefix frontend/trial/mobile
+```
+
+To check Android bundling, run the following in a separate terminal from the repository root.
+
+```sh
+cd frontend/trial/mobile
+npx expo export --platform android --output-dir dist
+```
+
+The [shared tests](frontend/trial/shared/search.test.mjs) cover midnight and year boundaries, invalid search inputs and Russian labels. The [frontend verification notes](frontend/trial/web/README.md) describe Chrome checks. Booking concurrency and access control will need separate integration tests.
+
+## Roadmap
+
+1. **Club onboarding** — introduce accounts and role permissions, persist club profiles and publish approved revisions.
+2. **Reservations** — show available stations on a floor plan, recheck conflicts on the server and preserve cancellation history. Concurrent requests for the same station and interval must never both succeed.
+3. **Group sessions** — find adjacent PCs, share options with friends and reserve the selected group together.
+4. **Community** — let players opt into same-club teammate searches and let clubs manage tournament registration, brackets and results.
+
+See the [user scenarios](docs/requirements/user-scenarios.md), [booking requirements](docs/requirements/booking-and-nfr.md), [architecture proposal](docs/diagrams/architecture.md) and [evaluation plan](docs/testing/README.md).
+
+## Diploma project
+
+**Information System for Managing Gaming Station Reservations in Esports Centres**<br>
+Astana IT University · Software Engineering · SE-2404<br>
+Supervisor — Myrzakerimova Alua
+
+| Team member | Area of responsibility |
+| --- | --- |
+| Aibekuly Alibi | Database design, reservations and concurrency testing |
+| Akhmetov Nurali | Access control, club administration and reporting |
+| Mansur Urynbassar | Visitor and administrator interfaces, UX and scenario testing |
+
+[Documentation map](docs/README.md) · [October deliverables](docs/report/alibi-deliverables.md) · [Repository guide](docs/project/repository-guide.md) · [ECR-14 verification](docs/project/repository-verification.md) · [YouTrack board](https://nerybr.youtrack.cloud/agiles/204-1/current) · [Contributing](CONTRIBUTING.md)
