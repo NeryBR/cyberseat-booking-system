@@ -15,7 +15,7 @@ CyberSeat is a diploma project developed within the **Software Engineering** pro
 
 CyberSeat helps players plan a visit to a gaming club in Kazakhstan. A group of five, for example, needs five adjacent PCs with suitable equipment available for the same three hours. The project aims to combine that search with reservations, club administration and a way to find teammates at the same venue.
 
-The [Next.js website](frontend/trial/web/) and [Expo app](frontend/trial/mobile/) share search rules. Both let players choose a city, start time, duration and group size. The website also lets club owners preview a listing. See [Configuration and Local Execution](#configuration-and-local-execution) to run either client.
+The [Next.js website](frontend/trial/web/) and [Expo app](frontend/trial/mobile/) share search rules. Both let players choose a city, start time, duration and group size. The website includes a test club in Almaty with a 3D seating plan, booking history, teammate listings and a four-team CS2 bracket. These features store data in the current browser. Club owners can preview a listing. See [Configuration and Local Execution](#configuration-and-local-execution) to run either client.
 
 ## Problem Statement and Aim
 
@@ -188,7 +188,7 @@ npm run build --prefix frontend/trial/web
 npm start --prefix frontend/trial/web
 ```
 
-Open [CyberSeat](http://127.0.0.1:3090/) or the [club owner preview](http://127.0.0.1:3090/preview/owner). For live updates during development, run `npm run dev --prefix frontend/trial/web` and use the address printed by Next.js. Set `SITE_URL` before building and starting the website to change the canonical origin and sitemap URLs.
+Open [CyberSeat](http://127.0.0.1:3092/) or the [club owner preview](http://127.0.0.1:3092/preview/owner). For live updates during development, run `npm run dev --prefix frontend/trial/web` and use the address printed by Next.js. Set `SITE_URL` before building and starting the website to change the canonical origin and sitemap URLs.
 
 ### Mobile Application
 

@@ -1,29 +1,39 @@
-# CyberSeat frontend trial (ECR-21)
+# CyberSeat · Локальная версия 3092
 
-This isolated Next.js and Expo experiment retains the existing scaffold for comparison. Adoption of Next.js in place of the proposed Vite setup is pending team review.
+В этой версии один тестовый клуб Orbit Arena в Алматы с десятью ПК по 1 200 ₸ в час. Данные хранятся в браузере. Внешние сервисы бронирования, аккаунты и платежи не подключены.
 
-Run from frontend/trial with Node 24 and npm.
+- [Главная](http://127.0.0.1:3092/) — выбор состава, даты и времени.
+- [Зал](http://127.0.0.1:3092/club/orbit) — выберите ПК на модели или по номеру, подтвердите бронь и откройте [Мои брони](http://127.0.0.1:3092/bookings). Отмена освобождает места.
+- [Тиммейты](http://127.0.0.1:3092/players) — заполните слоты, создайте объявление или откройте ссылку приглашения во второй вкладке того же браузера.
+- [Orbit Cup](http://127.0.0.1:3092/tournaments) — возьмите состав из лобби или добавьте пять разных ников. После регистрации четырёх команд можно выбрать победителей в сетке.
 
-```sh
-node --experimental-strip-types --test shared/search.test.mjs
-npm ci --prefix web
-npm run build --prefix web
-npm start --prefix web
-```
+Данные бронирований, турнира и объявлений доступны в том же профиле браузера на том же адресе. Локальная проверка пересечений не заменяет серверный контроль.
 
-Open http://127.0.0.1:3090. Set SITE_URL before building for a different canonical origin. Use npm run typecheck --prefix web after the build.
+## Запуск и проверка
 
-Mobile commands from the same directory
+В папке `frontend/trial/web` с Node.js 24 выполните команды по порядку.
 
 ```sh
-npm ci --prefix mobile
-npm run typecheck --prefix mobile
-cd mobile
-npx expo export --platform android --output-dir dist
+npm ci
+npm test
+npm run build
+npm run typecheck
 npm start
 ```
 
-Search builds a URL with filters in Kazakhstan local time. All directories are empty. Owner previews use browser memory and clear on reload. Sign-in, moderation, live availability, reservations and payment require future server integration. Legal texts are drafts. No production credentials or user records are required.
+Откройте [CyberSeat](http://127.0.0.1:3092/). Для другого канонического адреса задайте `SITE_URL` до сборки.
 
-Chrome checks covered home widths from 320 to 1440, city choice, opening notifications, date and time selection, group size, search navigation, an unknown route returning 404, and a two-zone club preview. Android export verifies bundling only.
+В другом терминале из той же папки запустите `npm run test:browser`. Понадобится установленный Google Chrome с WebGL. Проверки используют изолированные профили. В них создаются временные брони, объявления и команды. Для отдельной проверки областей нажатия на карточках используйте `npm run test:cards`.
 
+Без WebGL места можно выбрать по номерам. Вход и модерация доступны в режиме предпросмотра. Юридические тексты пока черновые.
+
+## Мобильное приложение
+
+В папке `frontend/trial/mobile` выполните команды для отдельной проверки Expo.
+
+```sh
+npm ci
+npm run typecheck
+npx expo export --platform android --output-dir dist
+npm start
+```
