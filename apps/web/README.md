@@ -2,8 +2,6 @@
 
 This is the Next.js application for the Orbit Arena demo. It runs independently of Expo and the planned API. The [shared rules](../../packages/search/) live outside this directory, so keep the repository layout intact when building the website.
 
-![Orbit Arena with five adjacent stations selected and the price for three hours](../../docs/ux/cyberseat-hall.jpg)
-
 ## Run from this folder
 
 Use Node.js 24 and npm. For a clean production build run the commands below with any previous instance from this folder stopped.
