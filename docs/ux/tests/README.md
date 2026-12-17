@@ -1,6 +1,6 @@
 # Prototype checks
 
-These checks exercise the local ECR-9 simulation. They are separate from future application tests in `backend/tests/`, `frontend/tests/` and `tests/`.
+These checks exercise the local ECR-9 simulation. They are separate from the [web checks](../../../apps/web/tests/), [shared search tests](../../../packages/search/search.test.mjs) and planned [system tests](../../../tests/README.md).
 
 ## Model checks
 

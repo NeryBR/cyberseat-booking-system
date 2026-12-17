@@ -23,6 +23,9 @@ build/
 # Node dependencies and generated frontend files.
 node_modules/
 dist/
+.next/
+.expo/
+next-env.d.ts
 .vite/
 *.tsbuildinfo
 
@@ -40,8 +43,7 @@ htmlcov/
 test-results/
 playwright-report/
 tests/artifacts/
-backend/tests/artifacts/
-frontend/tests/artifacts/
+apps/*/tests/artifacts/
 tmp/
 .cache/
 

@@ -1,0 +1,20 @@
+{
+  "name": "cyberseat",
+  "private": true,
+  "type": "module",
+  "description": "CyberSeat client development and repository checks",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix apps/web && npm ci --prefix apps/mobile",
+    "dev": "npm run dev --prefix apps/web",
+    "build": "npm run build --prefix apps/web",
+    "start": "npm start --prefix apps/web",
+    "mobile": "npm start --prefix apps/mobile",
+    "typecheck": "npm run typecheck --prefix apps/web && npm run typecheck --prefix apps/mobile",
+    "test": "node --test packages/search/search.test.mjs apps/web/tests/availability.test.mjs tests/repository.test.mjs",
+    "test:browser": "npm run test:browser --prefix apps/web",
+    "verify": "npm test && npm run build && npm run typecheck"
+  }
+}

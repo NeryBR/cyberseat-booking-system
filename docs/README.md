@@ -1,5 +1,7 @@
 # Documentation map
 
+For the current application, start with the [repository guide](project/repository-guide.md), [web client](../apps/web/), [Expo client](../apps/mobile/) or [proposed API](../apps/api/). The [test map](../tests/README.md) lists the checks you can run today. The design reports below document the original diploma scope.
+
 | Area | Current material / intended owner |
 |---|---|
 | [`requirements/`](requirements/user-scenarios.md) | ECR-1 scenarios, [ECR-7 booking/non-functional specification](requirements/booking-and-nfr.md), [ECR-8 administrative requirements](requirements/administrative-requirements.md) and [role/access matrix](requirements/roles-and-permissions.md) |
