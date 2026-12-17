@@ -1,12 +1,25 @@
 "use client";
-import { useState } from "react";
+import { SeatPreview } from "./seat-preview";
+import { useEffect, useState } from "react";
 export default function Owner() {
   const [data, preview] = useState<FormData | null>(null);
   const [zones, update] = useState([0]);
+  const [photo, setPhoto] = useState("");
+  useEffect(
+    () => () => {
+      if (photo) URL.revokeObjectURL(photo);
+    },
+    [photo],
+  );
   const get = (key: string) => String(data?.get(key) || "");
   return (
     <div className="wrap panel slim wide-form">
       <section hidden={!data}>
+        {photo && (
+          <figure className="club-photo">
+            <img alt={get("name")} src={photo} />
+          </figure>
+        )}
         <h1>{get("name")}</h1>
         <p>{get("address")}</p>
         <p>{get("about")}</p>
@@ -26,6 +39,17 @@ export default function Owner() {
             </p>
           </div>
         ))}
+        {data && (
+          <SeatPreview
+            zones={zones.map((id) => ({
+              id,
+              name: get("zone" + id),
+              spec: get("spec" + id),
+              price: get("price" + id),
+              count: Number(get("count" + id)),
+            }))}
+          />
+        )}
         <button className="btn soft" onClick={() => preview(null)}>
           Вернуться к редактированию
         </button>
@@ -44,6 +68,17 @@ export default function Owner() {
             window.scrollTo(0, 0);
           }}
         >
+          <label>
+            Фото клуба · только на устройстве
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                setPhoto(file ? URL.createObjectURL(file) : "");
+              }}
+            />
+          </label>
           <label>
             Название клуба
             <input required name="name" maxLength={100} />
@@ -69,7 +104,13 @@ export default function Owner() {
               </label>
               <label>
                 Количество ПК
-                <input required type="number" min={1} name={"count" + i} />
+                <input
+                  required
+                  type="number"
+                  min={1}
+                  max={9999}
+                  name={"count" + i}
+                />
               </label>
               <label>
                 Цена в тенге за час

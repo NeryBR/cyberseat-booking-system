@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState, useLayoutEffect, useRef, ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import {
+  Gamepad2,
   MapPin,
   ChevronDown,
   Check,
@@ -26,7 +28,7 @@ import {
 } from "../../shared/search";
 
 type Close = () => void;
-function Menu({
+export function Menu({
   kind,
   label,
   button,
@@ -90,7 +92,7 @@ function Menu({
     };
   }, [open]);
   return (
-    <div className={kind==="notices"?"cs-menu":"cs-menu cs-" + kind}>
+    <div className={kind === "notices" ? "cs-menu" : "cs-menu cs-" + kind}>
       <button
         type="button"
         ref={trigger}
@@ -134,11 +136,77 @@ function Menu({
     </div>
   );
 }
-export function Toolbar({ city }: { city: string }) {
+function CityPanel({ city, close }: { city: string; close: Close }) {
+  const router = useRouter();
   const [q, query] = useState("");
   const names = cities.filter((c) =>
     c.toLowerCase().includes(q.trim().toLowerCase()),
   );
+
+  return (
+    <>
+      <div className="cs-city-top">
+        <div className="cs-title">Выбери город</div>
+        <label className="cs-city-filter">
+          <Search size={17} />
+          <input
+            type="search"
+            placeholder="Название города"
+            value={q}
+            onChange={(e) => query(e.target.value)}
+          />
+        </label>
+      </div>
+      {!names.length && <p className="cs-city-empty">Город не найден</p>}
+      <div className="cs-options">
+        {names.map((c) => (
+          <button
+            key={c}
+            className="cs-option"
+            aria-current={c === city}
+            onClick={() => {
+              document.cookie =
+                "squad_city=" +
+                encodeURIComponent(c) +
+                "; Path=/; Max-Age=2592000; SameSite=Lax";
+              if (c === city) {
+                close();
+                return;
+              }
+              const url = new URL(location.href);
+              // Orbit Arena is specific to Almaty. A different city must show its own catalogue.
+              if (url.pathname === "/club/orbit") {
+                url.pathname = "/clubs";
+                url.hash = "";
+                url.searchParams.delete("q");
+              }
+              const form =
+                document.querySelector<HTMLFormElement>("form.cs-search");
+              if (form) {
+                const values = new FormData(form);
+                if (!values.has("adjacent"))
+                  url.searchParams.delete("adjacent");
+                values.forEach((v, k) => url.searchParams.set(k, String(v)));
+              }
+              url.searchParams.set("city", c);
+              close();
+              if (location.pathname === "/")
+                router.replace(url.pathname + url.search + url.hash, {
+                  scroll: false,
+                });
+              else location.assign(url);
+            }}
+          >
+            <MapPin size={17} />
+            <span>{c}</span>
+            {c === city && <Check size={17} />}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+export function Toolbar({ city }: { city: string }) {
   return (
     <>
       <Menu
@@ -152,46 +220,7 @@ export function Toolbar({ city }: { city: string }) {
           </>
         }
       >
-        {(close) => (
-          <>
-            <div className="cs-city-top">
-              <div className="cs-title">Выбери город</div>
-              <label className="cs-city-filter">
-                <Search size={17} />
-                <input
-                  type="search"
-                  placeholder="Название города"
-                  value={q}
-                  onChange={(e) => query(e.target.value)}
-                />
-              </label>
-            </div>
-            {!names.length && <p className="cs-city-empty">Город не найден</p>}
-            <div className="cs-options">
-              {names.map((c) => (
-                <button
-                  key={c}
-                  className="cs-option"
-                  aria-current={c === city}
-                  onClick={() => {
-                    document.cookie =
-                      "cs_city=" +
-                      encodeURIComponent(c) +
-                      "; Path=/; Max-Age=2592000; SameSite=Lax";
-                    const url = new URL(location.href);
-                    url.searchParams.set("city", c);
-                    close();
-                    location.assign(url);
-                  }}
-                >
-                  <MapPin size={17} />
-                  <span>{c}</span>
-                  {c === city && <Check size={17} />}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
+        {(close) => <CityPanel city={city} close={close} />}
       </Menu>
       <span className="split" />
       <Menu kind="notices" label="Уведомления" button={<Bell size={21} />}>
@@ -205,7 +234,7 @@ export function Toolbar({ city }: { city: string }) {
     </>
   );
 }
-function Calendar({
+export function Calendar({
   today,
   date,
   pick,
@@ -326,7 +355,13 @@ function Wheel({
     </div>
   );
 }
-function Time({ value, pick }: { value: string; pick: (x: string) => void }) {
+export function Time({
+  value,
+  pick,
+}: {
+  value: string;
+  pick: (x: string) => void;
+}) {
   const [hour, h] = useState(+value.slice(0, 2)),
     [minute, m] = useState(+value.slice(3));
   return (
@@ -349,12 +384,28 @@ function Time({ value, pick }: { value: string; pick: (x: string) => void }) {
 export function Finder({
   initial,
   today,
+  squad,
+  options,
+  groupSize,
 }: {
+  groupSize?: number;
+  options?: { game: string; adjacent: boolean };
+  squad?: {
+    players: number;
+    game: string;
+    adjacent: boolean;
+    choose: (game: string) => void;
+  };
   initial: Filters;
   today: string;
 }) {
-  const [f, set] = useState(initial),
+  const [saved, set] = useState(initial),
     [error, warn] = useState(false);
+  const f = {
+    ...saved,
+    city: initial.city,
+    players: groupSize ?? squad?.players ?? saved.players,
+  };
   const fields = [
     [
       "date",
@@ -382,69 +433,129 @@ export function Finder({
           }
         }}
       >
-        <label className="cs-query">
-          <Search size={20} className="ico" />
-          <input
-            type="search"
-            name="q"
-            aria-label="Название клуба"
-            maxLength={120}
-            placeholder="Название клуба"
-            value={f.q}
-            onChange={(e) => set({ ...f, q: e.target.value })}
-          />
-        </label>
-        {fields.map(([kind, title, Icon, value]) => (
-          <Menu
-            kind={kind}
-            label={title + ", " + value}
-            key={kind}
-            button={
-              <>
-                <Icon className="ico" size={21} />
-                <span>
-                  <small>{title}</small>
-                  <b>{value}</b>
-                </span>
-                <ChevronDown className="ico" size={15} />
-              </>
-            }
-          >
-            {(close) => {
-              function pick(x: string | number) {
-                set({ ...f, [kind]: x });
-                warn(false);
-                close();
+        {squad ? (
+          <>
+            <input type="hidden" name="game" value={squad.game} />
+            {squad.adjacent && squad.players > 1 && (
+              <input type="hidden" name="adjacent" value="yes" />
+            )}
+            <Menu
+              kind="game"
+              label={"Игра, " + (squad.game || "Любая")}
+              button={
+                <>
+                  <Gamepad2 size={21} className="ico" />
+                  <span>
+                    <small>Игра</small>
+                    <b>{squad.game || "Любая"}</b>
+                  </span>
+                  <ChevronDown size={15} className="ico" />
+                </>
               }
-              if (kind === "date")
-                return <Calendar date={f.date} today={today} pick={pick} />;
-              if (kind === "time") return <Time value={f.time} pick={pick} />;
-              const hours = kind === "duration";
-              return range(hours ? 6 : 5).map((i) => {
-                const v = (i + 1) * (hours ? 60 : 1);
-                return (
+            >
+              {(close) =>
+                [
+                  "",
+                  "CS2",
+                  "Dota 2",
+                  "Valorant",
+                  "League of Legends",
+                  "Fortnite",
+                  "Apex Legends",
+                  "PUBG",
+                ].map((g) => (
                   <button
-                    type="button"
+                    key={g}
                     className="cs-option"
-                    key={v}
-                    aria-pressed={f[kind] === v}
-                    onClick={() => pick(v)}
+                    type="button"
+                    onClick={() => {
+                      squad.choose(g);
+                      close();
+                    }}
                   >
-                    {quantity(i + 1, hours ? "hours" : "players")}
-                    {f[kind] === v && <Check size={16} />}
+                    {g || "Любая"}
+                    {g === squad.game && <Check size={16} />}
                   </button>
-                );
-              });
-            }}
-          </Menu>
-        ))}
+                ))
+              }
+            </Menu>
+          </>
+        ) : (
+          <label className="cs-query">
+            <Search size={20} className="ico" />
+            <input
+              type="search"
+              name="q"
+              aria-label="Название клуба"
+              maxLength={120}
+              placeholder="Название клуба"
+              value={f.q}
+              onChange={(e) => set({ ...f, q: e.target.value })}
+            />
+          </label>
+        )}
+        {fields
+          .filter(([kind]) => (!squad && !groupSize) || kind !== "players")
+          .map(([kind, title, Icon, value]) => (
+            <Menu
+              kind={kind}
+              label={title + ", " + value}
+              key={kind}
+              button={
+                <>
+                  <Icon className="ico" size={21} />
+                  <span>
+                    <small>{title}</small>
+                    <b>{value}</b>
+                  </span>
+                  <ChevronDown className="ico" size={15} />
+                </>
+              }
+            >
+              {(close) => {
+                function pick(x: string | number) {
+                  set({ ...f, [kind]: x });
+                  warn(false);
+                  close();
+                }
+                if (kind === "date")
+                  return <Calendar date={f.date} today={today} pick={pick} />;
+                if (kind === "time") return <Time value={f.time} pick={pick} />;
+                const hours = kind === "duration";
+                return range(hours ? 6 : 5).map((i) => {
+                  const v = (i + 1) * (hours ? 60 : 1);
+                  return (
+                    <button
+                      type="button"
+                      className="cs-option"
+                      key={v}
+                      aria-pressed={f[kind] === v}
+                      onClick={() => pick(v)}
+                    >
+                      {quantity(i + 1, hours ? "hours" : "players")}
+                      {f[kind] === v && <Check size={16} />}
+                    </button>
+                  );
+                });
+              }}
+            </Menu>
+          ))}
+        {groupSize && groupSize > 1 && (
+          <input type="hidden" name="adjacent" value="yes" />
+        )}
+        {options?.game && (
+          <input type="hidden" name="game" value={options.game} />
+        )}
+        {options?.adjacent && f.players > 1 && (
+          <input type="hidden" name="adjacent" value="yes" />
+        )}
         {Object.entries(f).map(
           ([k, v]) =>
             k !== "q" && <input key={k} type="hidden" name={k} value={v} />,
         )}
         <button className="btn" type="submit">
           <Search size={18} />
-          Найти
+          {squad || groupSize ? "Найти места" : "Найти"}
         </button>
       </form>
       {error && (
@@ -455,4 +566,3 @@ export function Finder({
     </div>
   );
 }
-

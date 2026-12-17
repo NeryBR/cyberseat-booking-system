@@ -1,3 +1,8 @@
+import { Booking } from "../booking";
+import { Cup } from "../cup";
+import { Mates } from "../mates";
+import { Start, Catalogue } from "../orbit";
+import { Frame, Landing, Banner, Brand } from "../squad";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import {
@@ -11,7 +16,7 @@ import {
 import pages from "../pages.json";
 import docs from "../legal.json";
 import { defaults, cities, valid } from "../../../shared/search";
-import { Toolbar, Finder } from "../controls";
+import { Finder } from "../controls";
 import Owner from "../owner";
 type Props = {
   params: Promise<{ path?: string[] }>;
@@ -25,7 +30,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
   if (!entry) return {};
   const kk = path.startsWith("/legal/") && (await searchParams).lang === "kk";
   const doc = docs[path.slice(7) as keyof typeof docs];
-  const index = !/^\/(search|login|register|preview)/.test(path);
+  const index = !/^\/(search|login|register|bookings|preview)/.test(path);
   return {
     title: kk ? doc.kk.title : entry[0],
     description: kk ? doc.kk.description : entry[1],
@@ -39,12 +44,7 @@ const links = [
   ["/players", "Тиммейты", Users],
   ["/tournaments", "Турниры", Trophy],
 ] as const;
-const logo = (
-  <a className="logo" href="/">
-    <img src="/mark.svg" className="logomark" alt="" />
-    <b>CYBERSEAT</b>
-  </a>
-);
+const logo = <Brand />;
 const legal = [
   ["offer", "Оферта"],
   ["terms", "Условия"],
@@ -58,9 +58,11 @@ export default async function Page({ params, searchParams }: Props) {
   const get = (key: string) =>
     typeof query[key] === "string" ? query[key] : "";
   const city =
-    [get("city"), (await cookies()).get("cs_city")?.value || ""].find((c) =>
-      cities.includes(c),
-    ) || cities[0];
+    path === "/club/orbit"
+      ? "Алматы"
+      : [get("city"), (await cookies()).get("squad_city")?.value || ""].find(
+          (c) => cities.includes(c),
+        ) || cities[0];
   const { today, ...base } = defaults();
   const filters = {
     city,
@@ -68,12 +70,19 @@ export default async function Page({ params, searchParams }: Props) {
     date: get("date") || base.date,
     time: get("time") || base.time,
     duration: Number(get("duration") || base.duration),
-    players: Number(get("players") || base.players),
+    players: Number(
+      get("players") || (path === "/club/orbit" ? 1 : base.players),
+    ),
   };
   const ok = valid(filters);
+  const current = ok ? filters : { ...base, city, q: filters.q };
   const search = (
     <Finder
       today={today}
+      options={{
+        game: get("game").slice(0, 28),
+        adjacent: get("adjacent") === "yes",
+      }}
       initial={ok ? filters : { ...base, city, q: filters.q }}
     />
   );
@@ -82,11 +91,23 @@ export default async function Page({ params, searchParams }: Props) {
       <a
         href={href}
         key={href}
-        className={path === href ? "on" : ""}
-        aria-current={path === href ? "page" : undefined}
+        className={
+          (path === "/search" || path === "/club/orbit" ? "/clubs" : path) ===
+          href
+            ? "on"
+            : ""
+        }
+        aria-current={
+          (path === "/search" || path === "/club/orbit" ? "/clubs" : path) ===
+          href
+            ? "page"
+            : undefined
+        }
       >
         {mobile && <Icon size={21} />}
         {title}
+        {(path === "/search" || path === "/club/orbit" ? "/clubs" : path) ===
+          href && <span className="nav-line" aria-hidden="true" />}
       </a>
     ));
   const players = path === "/players",
@@ -96,7 +117,7 @@ export default async function Page({ params, searchParams }: Props) {
   const doc = docs[path.slice(7) as keyof typeof docs],
     kk = get("lang") === "kk",
     copy = kk ? doc?.kk : doc;
-  const Empty = players ? Users : events ? Trophy : Gamepad2;
+
   const heading = players
     ? "Поиск тиммейтов"
     : events
@@ -109,55 +130,23 @@ export default async function Page({ params, searchParams }: Props) {
       <a className="skip" href="#content">
         К содержимому
       </a>
-      <header id="header">
-        <div className="wrap bar">
-          {logo}
-          <nav className="nav">{nav()}</nav>
-          <div className="actions">
-            <Toolbar city={city} />
-            <a className="login" aria-label="Войти" href="/login">
-              <UserRound size={19} />
-              <span>Войти</span>
-            </a>
-          </div>
-        </div>
-      </header>
-      <main id="content">
-        {home && (
-          <div className="hero first">
-            <picture>
-              <source media="(max-width:790px)" srcSet="/compact.webp" />
-              <img
-                className="cover-hero"
-                src="/hero.webp"
-                alt=""
-                fetchPriority="high"
-                width="2002"
-                height="786"
-              />
-            </picture>
-            <div className="wrap">
-              <div className="hero-in">
-                <a className="online" href="/players">
-                  <Users size={16} /> Поиск тиммейтов <ArrowUpRight size={15} />
-                </a>
-                <h1 className="headline">
-                  Собери{" "}
-                  <span>
-                    своих
-                    <i />
-                  </span>
-                </h1>
-                <p className="description">
-                  Выбери клуб, найди тиммейтов
-                  <br />и забронируй места рядом.
-                </p>
-              </div>
-              {search}
-            </div>
-          </div>
-        )}
-        {copy ? (
+      <Frame city={city} path={path} />
+      <main
+        id="content"
+        className={home || players ? "squad-home" : "squad-app"}
+      >
+        {home ? (
+          <Start today={today} filters={current} />
+        ) : players ? (
+          <>
+            <Landing today={today} initial={current} />
+            <Mates />
+          </>
+        ) : events ? (
+          <Cup />
+        ) : path === "/club/orbit" || path === "/bookings" ? (
+          <Booking filters={current} historyOnly={path === "/bookings"} />
+        ) : copy ? (
           <div className="wrap legal-layout">
             <nav className="legal-nav">
               {legal.map(([slug]) => (
@@ -232,65 +221,22 @@ export default async function Page({ params, searchParams }: Props) {
         ) : (
           <div className="wrap">
             <section className="block">
-              {home ? (
-                <div className="section-head">
-                  <h2>Клубы рядом</h2>
-                  <a className="more" href="/clubs">
-                    Все клубы <ArrowUpRight size={16} />
-                  </a>
-                </div>
-              ) : (
-                <>
-                  <h1 className="mb-6">{heading}</h1>
-                  {!events && !players && search}
-                  <p className="muted py-5">
-                    {city}
-                    {filters.q && " · «" + filters.q + "»"}
-                    {!ok && " · Проверь дату и параметры поиска"}
-                  </p>
-                </>
-              )}
-              <div className="blank">
-                <span className="empty-art">
-                  <Empty size={30} />
-                </span>
-                <div>
-                  <h3>
-                    {players
-                      ? "Пока нет объявлений"
-                      : events
-                        ? "Открытых турниров пока нет"
-                        : "В этом городе пока нет клубов"}
-                  </h3>
-                  <p>
-                    {players
-                      ? "Здесь появятся игроки, которые ищут команду в своём клубе."
-                      : events
-                        ? "Здесь появятся турниры клубов города."
-                        : "Клуб появится в каталоге после проверки заявки."}
-                  </p>
-                </div>
-                <a
-                  className="btn soft"
-                  href={players || events ? "/clubs" : "/preview/owner"}
-                >
-                  {players || events ? "К клубам" : "Добавить клуб"}
-                </a>
-              </div>
-              {home && (
-                <div className="discover">
-                  <a href="/players">
-                    <Users />
-                    Найти тиммейтов
-                    <ArrowUpRight />
-                  </a>
-                  <a href="/tournaments">
-                    <Trophy />
-                    Турниры
-                    <ArrowUpRight />
-                  </a>
-                </div>
-              )}
+              <Banner title={heading} path={path} />
+              {!events && !players && search}
+              <p className="muted py-5">
+                {city}
+                {get("game") && " · " + get("game").slice(0, 28)}
+                {get("adjacent") === "yes" &&
+                  filters.players > 1 &&
+                  " · Соседние ПК"}
+                {filters.q && " · «" + filters.q + "»"}
+                {!ok && " · Проверь дату и параметры поиска"}
+              </p>
+              <Catalogue
+                filters={current}
+                adjacent={get("adjacent") === "yes"}
+                game={get("game").slice(0, 28)}
+              />
             </section>
           </div>
         )}
@@ -298,9 +244,9 @@ export default async function Page({ params, searchParams }: Props) {
       <footer className="wrap foot">
         {logo}
         <div className="foot-links">
-          <a href="/preview/owner">Предпросмотр клуба</a>
-          <a href="/preview/admin">Макет модерации</a>
-          <a href="/register?role=owner">Клубам</a>
+          <a href="/preview/owner">Кабинет клуба</a>
+          <a href="/preview/admin">Модерация</a>
+          <a href="/bookings">Мои брони</a>
           {legal.map(([slug, name]) => (
             <a href={"/legal/" + slug} key={slug}>
               {name}

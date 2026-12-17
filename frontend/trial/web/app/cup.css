@@ -1,0 +1,487 @@
+.cup-page {
+  width: min(92%, 1160px);
+  margin: 18px auto 0;
+  --ice: #9cecff;
+  --gold: #ffce80;
+  --linecup: 1px solid #bbdeff26;
+  letter-spacing: -0.018em;
+}
+.cup-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 260px;
+  padding: 38px 4%;
+  border-radius: 24px;
+  border: var(--linecup);
+  background:
+    radial-gradient(ellipse 42% 135% at 79% 68%, #ffc76445, transparent),
+    linear-gradient(100deg, #0d1e33f5 5%, #11305088, #17192999);
+}
+.cup-hero:after,
+.cup-hero:before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 1%;
+  top: -38%;
+  width: 42%;
+  aspect-ratio: 1;
+  border: 1px solid #ffcc733b;
+  border-radius: 50%;
+}
+.cup-hero:after {
+  scale: 0.83;
+  border-style: dashed;
+}
+.cup-hero img {
+  position: absolute;
+  z-index: -1;
+  right: 7%;
+  height: 119%;
+  width: 30%;
+  top: 1%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 34px #3019129c);
+  rotate: -15deg;
+}
+.cup-copy {
+  width: 66%;
+}
+.cup-kicker,
+.cup-facts,
+.cup-facts :is(a, span),
+.cup-menu,
+.cup-menu > div,
+.cup-page button,
+.cup-line,
+.cup-line a,
+.cup-team,
+.cup-team > div:last-child,
+.cup-team p,
+.cup-team p span,
+.cup-form-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cup-kicker {
+  color: var(--gold);
+  font-weight: 720;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.cup-hero h1 {
+  font-weight: 870;
+  font-size: clamp(56px, 7vw, 88px);
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+  margin: 13px 0 20px;
+}
+.cup-hero em {
+  color: var(--ice);
+  font-style: normal;
+}
+.cup-facts {
+  font-size: 14px;
+  font-weight: 540;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+.cup-facts svg,
+.cup-line :is(button, a),
+.cup-team button {
+  color: var(--ice);
+}
+.cup-menu,
+.cup-line,
+.cup-team {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.cup-menu {
+  margin: 22px 0 14px;
+  color: #bed2e3;
+  font-weight: 640;
+  font-size: 14px;
+}
+.cup-menu > div {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  border: var(--linecup);
+  background: #081527d9;
+}
+.cup-menu button {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 11px;
+}
+.cup-menu button[aria-pressed="true"] {
+  background: #213b53;
+  color: var(--ice);
+}
+.cup-body {
+  padding: clamp(16px, 3vw, 36px);
+  background: linear-gradient(130deg, #13273ddf, #081424ef);
+  border: var(--linecup);
+  border-radius: 22px;
+  backdrop-filter: blur(18px);
+}
+.cup-body p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #afc6da;
+  margin: 6px 0 14px;
+}
+.cup-body .cup-note {
+  margin: 20px 0 0;
+  color: #a8bacd;
+  font-size: 13px;
+}
+.cup-body .cup-error,
+.cup-body .cup-success {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #0a1c2f;
+  color: #8df6c8;
+}
+.cup-body .cup-error {
+  color: #ffb7aa;
+}
+.cup-line {
+  min-height: 44px;
+  margin-bottom: 6px;
+}
+.cup-line button,
+.cup-line a,
+.cup-team button {
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 42px;
+}
+.cup-line :is(button, a):hover,
+.cup-team button:hover,
+.cup-menu button:hover {
+  color: white;
+}
+.cup-name {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  max-width: 440px;
+  color: #c7ddf0;
+  font-size: 14px;
+}
+.cup-page input {
+  min-width: 0;
+  width: 100%;
+  border: var(--linecup);
+  border-radius: 11px;
+  background: #06111fba;
+  color: white;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+.cup-page input::placeholder {
+  color: #9aafc3;
+}
+.cup-roster {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.cup-roster label {
+  display: grid;
+  align-content: space-between;
+  min-width: 0;
+  gap: 14px;
+  padding: 15px;
+  cursor: text;
+  position: relative;
+  isolation: isolate;
+  background: #79c8ef45;
+  --cut: polygon(
+    0 0,
+    calc(100% - 15px) 0,
+    100% 15px,
+    100% 100%,
+    15px 100%,
+    0 calc(100% - 15px)
+  );
+  clip-path: var(--cut);
+}
+.cup-roster label:before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--cut);
+  background:
+    repeating-linear-gradient(118deg, #fff0 0 6px, #a7c9ff09 6px 7px),
+    linear-gradient(160deg, #1b334c, #0c1729);
+  z-index: -1;
+}
+.cup-roster label:focus-within,
+.cup-roster label[data-filled="true"] {
+  background: var(--ice);
+}
+.cup-roster label span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #b9d4e8;
+  min-height: 17px;
+  font-size: 13px;
+  font-weight: 660;
+}
+.cup-roster label b {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 53px;
+  height: 53px;
+  background: #07182775;
+  border: 1px solid #9dd7f259;
+  color: #aaddf9;
+  border-radius: 50%;
+}
+.cup-roster label[data-filled="true"] b {
+  background: linear-gradient(145deg, #b8f8ff, #649edb);
+  color: #07162f;
+  font-size: 19px;
+}
+.cup-roster .cup-captain {
+  background: var(--gold) !important;
+}
+.cup-roster .cup-captain:before {
+  background:
+    radial-gradient(circle at 50% 40%, #5c4833aa, transparent), #132236;
+}
+.cup-roster .cup-captain span {
+  color: var(--gold);
+}
+.cup-roster input {
+  padding: 10px 8px;
+  text-align: center;
+}
+.cup-form-end {
+  margin-top: 23px;
+  flex-wrap: wrap;
+}
+.cup-team {
+  padding: 14px 0;
+  border-top: var(--linecup);
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.cup-team > div,
+.cup-team p {
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 14px;
+}
+.cup-team p {
+  margin: 8px 0;
+}
+.cup-team svg {
+  flex: none;
+}
+.cup-bracket {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  gap: 5%;
+  align-items: center;
+  margin: 28px 0;
+  overflow-wrap: anywhere;
+}
+.cup-bracket section {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.cup-bracket section:last-child {
+  text-align: center;
+  justify-items: center;
+  color: var(--gold);
+  padding: 25px 12px;
+  border-radius: 14px;
+  border: 1px solid #efc97147;
+  background: #b56e1612;
+}
+.cup-pair {
+  display: grid;
+  background: #091628;
+  border: var(--linecup);
+  border-radius: 13px;
+  position: relative;
+}
+.cup-pair:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 16%;
+  height: 1px;
+  background: #618bb8;
+}
+.cup-pair button {
+  padding: 10px 14px;
+  justify-content: space-between;
+  min-height: 45px;
+  text-align: left;
+  min-width: 0;
+}
+.cup-pair button[aria-pressed="true"] {
+  color: var(--gold);
+  font-weight: 700;
+}
+.cup-pair button:not(:disabled):hover {
+  color: var(--ice);
+}
+.cup-pair button + button {
+  border-top: var(--linecup);
+}
+@media (max-width: 850px) {
+  .cup-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cup-roster .cup-captain {
+    grid-column: 1/-1;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .cup-captain b {
+    display: none !important;
+  }
+  .cup-roster label {
+    padding: 12px;
+    gap: 9px;
+  }
+  .cup-roster label b {
+    width: 36px;
+    height: 36px;
+  }
+  .cup-bracket {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .cup-bracket section:last-child {
+    grid-column: 1/-1;
+  }
+  .cup-pair:after {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .cup-page {
+    margin-top: 10px;
+  }
+  .cup-hero {
+    padding: 21px 15px;
+    min-height: 210px;
+  }
+  .cup-copy {
+    width: 100%;
+  }
+  .cup-hero img {
+    width: 43%;
+    height: 78%;
+    right: -7%;
+    top: 5%;
+    opacity: 0.84;
+  }
+  .cup-hero h1 {
+    font-size: clamp(36px, 11vw, 57px);
+  }
+  .cup-kicker {
+    font-size: 10px;
+  }
+  .cup-facts {
+    font-size: 12px;
+    display: grid;
+  }
+  .cup-menu {
+    font-size: 13px;
+  }
+  .cup-menu button {
+    padding: 0 9px;
+    gap: 6px;
+  }
+  .cup-menu > span span {
+    display: none;
+  }
+  .cup-form-end .btn,
+  .cup-body > .btn {
+    width: 100%;
+  }
+  .cup-line {
+    gap: 0 10px;
+  }
+  .cup-line h2 {
+    font-size: 23px;
+  }
+  .cup-name {
+    margin: 5px 0 12px;
+  }
+  .cup-bracket {
+    grid-template-columns: 1fr;
+  }
+  .cup-roster {
+    gap: 8px;
+  }
+  .cup-roster label {
+    padding: 10px;
+  }
+  .cup-roster input {
+    padding-inline: 3px;
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cup-hero img {
+    transition: translate 0.4s ease;
+  }
+  .cup-hero:hover img {
+    translate: 0 -6px;
+  }
+  .cup-body > div,
+  .cup-body > form {
+    animation: cs-enter 0.25s ease;
+  }
+}
+.cup-hero .orbit-trophy {
+  position: absolute;
+  z-index: -1;
+  right: 5%;
+  top: -1%;
+  width: 34%;
+  height: 103%;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 22px #fc9c1e33);
+}
+@media (max-width: 650px) {
+  .cup-hero .orbit-trophy {
+    width: 35%;
+    height: 76%;
+    right: 0;
+    top: 6%;
+  }
+}
+.cup-recruit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  color: #bbd6eb;
+}
+.cup-recruits {
+  margin-top: 20px;
+}
+@media (max-width: 600px) {
+  .cup-recruit {
+    width: 100%;
+  }
+}
