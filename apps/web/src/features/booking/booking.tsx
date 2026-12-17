@@ -4,14 +4,12 @@ import {
   CalendarDays,
   Clock,
   ChevronDown,
-  MapPin,
+  Sparkles,
   Monitor,
   Timer,
   Users,
   Check,
-  X,
   History,
-  ArrowLeft,
   Box,
   CheckCircle2,
 } from "lucide-react";
@@ -27,6 +25,11 @@ import {
 import { Hall } from "@/scenes/hall/hall";
 import { Calendar, Time, Menu } from "@/shared/search/controls";
 import "./booking.css";
+import { VenueHero } from "./venue";
+import { Receipt, BookingNotice } from "./receipt";
+import { VenueActions, TimeStrip } from "./session";
+import "./seats.css";
+import { QRCodeSVG } from "qrcode.react";
 
 import { busy, findRow, rate, type Visit } from "./availability";
 import { KEY, load, saveVisits } from "./visits";
@@ -61,6 +64,7 @@ export function Booking({
     [now, tick] = useState(0);
   const [pending, review] = useState<Visit | null>(null),
     [saving, save] = useState(false);
+  const [ticketId, setTicketId] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const start = Date.parse(f.date + "T" + f.time + ":00+05:00"),
     end = start + f.duration * 60000;
@@ -184,6 +188,7 @@ export function Booking({
         message = "Тестовая бронь сохранена · " + list(pending.seats);
       }
       saveVisits(updated);
+      setTicketId(pending.id ? "" : updated[0].id);
       reload(updated);
       select([]);
       note(message);
@@ -212,8 +217,8 @@ export function Booking({
           : f.date.split("-").reverse().slice(0, 2).join("."),
     ],
     ["time", "Начало", Clock, f.time],
-    ["duration", "На сколько", Timer, quantity(f.duration / 60, "hours")],
-    ["players", "Найти рядом", Users, quantity(f.players, "players")],
+    ["duration", "Длительность", Timer, quantity(f.duration / 60, "hours")],
+    ["players", "Состав", Users, quantity(f.players, "players")],
   ] as const;
   return (
     <div className="orbit">
@@ -221,91 +226,79 @@ export function Booking({
         <Visits visits={visits} now={now} cancel={review} />
       ) : (
         <>
-          <div className="ob-links">
-            <a href="/clubs?city=Алматы">
-              <ArrowLeft size={16} />
-              Все клубы
-            </a>
-            <a href="/bookings">
-              <History size={16} />
-              Мои брони
-            </a>
-          </div>
-          <header className="ob-top">
-            <div>
-              <h1>
-                Orbit <em>Arena</em>
-              </h1>
-              <div>
-                <MapPin size={16} />
-                Алматы · 24/7 · UTC+5
-              </div>
+          <VenueActions filters={f} report={note} />
+          <VenueHero />
+          <div id="reserve" className="booking-flow">
+            <div className="session-title">
+              <h2>Бронирование</h2>
+              <span>{interval(start, end)} · UTC+5</span>
             </div>
-            <span>Тестовый клуб</span>
-          </header>
-          <div className="ob-tools">
-            {options.map(([kind, title, Icon, value]) => (
-              <Menu
-                key={kind}
-                kind={kind}
-                label={title + ", " + value}
-                button={
-                  <>
-                    <Icon size={19} className="ico" />
-                    <span>
-                      <small>{title}</small>
-                      <b>{value}</b>
-                    </span>
-                    <ChevronDown className="ico" size={15} />
-                  </>
-                }
-              >
-                {(close) => {
-                  if (kind === "date")
-                    return (
-                      <Calendar
-                        today={today}
-                        date={f.date}
-                        pick={(date) => {
-                          set({ date });
-                          close();
-                        }}
-                      />
-                    );
-                  if (kind === "time")
-                    return (
-                      <Time
-                        value={f.time}
-                        pick={(time) => {
-                          set({ time });
-                          close();
-                        }}
-                      />
-                    );
-                  const hours = kind === "duration";
-                  return range(hours ? 6 : 5).map((i) => {
-                    const n = (i + 1) * (hours ? 60 : 1);
-                    return (
-                      <button
-                        type="button"
-                        className="cs-option"
-                        key={i}
-                        onClick={() => {
-                          set({ [kind]: n });
-                          close();
-                        }}
-                      >
-                        {quantity(i + 1, hours ? "hours" : "players")}
-                        {f[kind] === n && <Check size={16} />}
-                      </button>
-                    );
-                  });
-                }}
-              </Menu>
-            ))}
-            <button className="btn soft" onClick={adjacent}>
-              Подобрать рядом
-            </button>
+            <div className="ob-tools">
+              {options.map(([kind, title, Icon, value]) => (
+                <Menu
+                  key={kind}
+                  kind={kind}
+                  label={title + ", " + value}
+                  button={
+                    <>
+                      <Icon size={19} className="ico" />
+                      <span>
+                        <small>{title}</small>
+                        <b>{value}</b>
+                      </span>
+                      <ChevronDown className="ico" size={15} />
+                    </>
+                  }
+                >
+                  {(close) => {
+                    if (kind === "date")
+                      return (
+                        <Calendar
+                          today={today}
+                          date={f.date}
+                          pick={(date) => {
+                            set({ date });
+                            close();
+                          }}
+                        />
+                      );
+                    if (kind === "time")
+                      return (
+                        <Time
+                          value={f.time}
+                          pick={(time) => {
+                            set({ time });
+                            close();
+                          }}
+                        />
+                      );
+                    const hours = kind === "duration";
+                    return range(hours ? 6 : 5).map((i) => {
+                      const n = (i + 1) * (hours ? 60 : 1);
+                      return (
+                        <button
+                          type="button"
+                          className="cs-option"
+                          key={i}
+                          onClick={() => {
+                            set({ [kind]: n });
+                            close();
+                          }}
+                        >
+                          {quantity(i + 1, hours ? "hours" : "players")}
+                          {f[kind] === n && <Check size={16} />}
+                        </button>
+                      );
+                    });
+                  }}
+                </Menu>
+              ))}
+              <button className="btn soft" onClick={adjacent}>
+                <Sparkles size={17} />
+                {f.players === 1 ? "Подобрать ПК" : "Подобрать рядом"}
+              </button>
+            </div>
+            <TimeStrip filters={f} visits={visits} now={now} select={set} />
           </div>
           <div className="room-preview">
             <div className="ob-main">
@@ -319,7 +312,7 @@ export function Booking({
             <section className="room-panel">
               <div className="room-kicker">
                 <Box size={16} />
-                Основной зал
+                Основной зал <span>{chosen.length} / 5</span>
               </div>
               <h2>Выбери места</h2>
               <p>
@@ -347,7 +340,7 @@ export function Booking({
                   })}
                 </div>
               ))}
-              <div className="room-summary">
+              <div className="room-summary" aria-live="polite">
                 <Monitor size={16} />
                 {chosen.length ? list(chosen) : "Нет выбранных ПК"}
                 <button
@@ -361,12 +354,18 @@ export function Booking({
                 </button>
               </div>
               <div className="ob-equipment">
-                RTX 4070 · Ryzen 7 7700
+                {interval(start, end)}
                 <br />
-                32 ГБ RAM · 27″ · 240 Гц
+                {chosen.length
+                  ? chosen.length +
+                    " ПК × " +
+                    quantity(f.duration / 60, "hours") +
+                    " × " +
+                    money(rate)
+                  : money(rate) + " / ч за ПК"}
               </div>
               <div className="ob-total">
-                <span>{money(rate)} / ч за ПК</span>
+                <span>Итого</span>
                 <b>{money(price)}</b>
               </div>
               <button
@@ -383,59 +382,23 @@ export function Booking({
           </div>
         </>
       )}
-      <div aria-live="polite" className="ob-notice">
-        {(notice || error) && (
-          <div>
-            {error || notice}
-            {!error && !historyOnly && notice.startsWith("Тестовая бронь") && (
-              <a href="/bookings">Мои брони</a>
-            )}
-            <button
-              aria-label="Закрыть уведомление"
-              onClick={() => {
-                warn("");
-                note("");
-              }}
-            >
-              <X size={18} />
-            </button>
-          </div>
-        )}
-      </div>
-
-      <dialog
-        ref={dialog}
-        onCancel={(e) => {
-          if (saving) e.preventDefault();
-          else review(null);
+      <BookingNotice
+        ticketId={ticketId}
+        notice={notice}
+        error={error}
+        historyOnly={historyOnly}
+        clear={() => {
+          warn("");
+          note("");
         }}
-      >
-        {pending && (
-          <>
-            <div className="room-kicker">Orbit Arena · Тестовый клуб</div>
-            <h2>{pending.id ? "Отменить бронь?" : "Подтвердить бронь?"}</h2>
-            <p>{interval(pending.start, pending.end)} · Алматы</p>
-            <p>
-              {list(pending.seats)} · {money(pending.price)}
-            </p>
-            <p>
-              {pending.id
-                ? "Выбранные места освободятся."
-                : "Бронь сохранится в этом браузере. Оплата не требуется."}
-            </p>
-            <button className="btn" disabled={saving} onClick={commit}>
-              {pending.id ? "Отменить бронь" : "Подтвердить"}
-            </button>
-            <button
-              className="btn soft"
-              disabled={saving}
-              onClick={() => review(null)}
-            >
-              Назад
-            </button>
-          </>
-        )}
-      </dialog>
+      />
+      <Receipt
+        dialog={dialog}
+        pending={pending}
+        saving={saving}
+        commit={commit}
+        close={() => review(null)}
+      />
     </div>
   );
 }
@@ -448,6 +411,19 @@ function Visits({
   now: number;
   cancel: (visit: Visit) => void;
 }) {
+  useEffect(() => {
+    function reveal() {
+      if (!location.hash.startsWith("#ticket-")) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) {
+        target.open = true;
+        target.scrollIntoView({ block: "start" });
+      }
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, [visits]);
   const active = (v: Visit) => !v.cancelled && v.end > now;
   const sorted = [...visits].sort(
     (a, b) =>
@@ -479,7 +455,7 @@ function Visits({
         sorted.map((v) => {
           const minutes = (v.end - v.start) / 60000;
           return (
-            <details key={v.id} className="visit">
+            <details id={"ticket-" + v.id} key={v.id} className="visit">
               <summary>
                 <div>
                   <strong>Orbit Arena</strong>
@@ -505,6 +481,33 @@ function Visits({
                   <ChevronDown size={16} />
                 </span>
               </summary>
+              {active(v) && (
+                <div className="cs-pass">
+                  <div>
+                    <div className="room-kicker">
+                      <img src="/mark.svg" width="28" alt="" /> CyberPass ·
+                      Orbit Arena
+                    </div>
+                    <h3>{list(v.seats)}</h3>
+                    <strong>{interval(v.start, v.end)}</strong>
+                    <p>Алматы · Основной зал</p>
+                    <small>
+                      Тестовый билет · QR содержит номер брони и не даёт права
+                      входа.
+                    </small>
+                  </div>
+                  <div>
+                    <QRCodeSVG
+                      title="Номер тестовой брони"
+                      value={"CYBERSEAT:DEMO:" + v.id}
+                      size={132}
+                      marginSize={4}
+                      level="M"
+                    />
+                    <b>{v.id.slice(0, 8).toUpperCase()}</b>
+                  </div>
+                </div>
+              )}
               <div className="visit-body">
                 <div>
                   <div className="room-kicker">

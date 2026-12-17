@@ -1,0 +1,274 @@
+/* Keep the WebGL hit targets and their projected labels on the same plane.
+   Leave a separate strip for the camera controls, even on a rotated phone. */
+.orbit .room-preview {
+  --seat-border: 1px solid #aacff12e;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 408px);
+  gap: 18px;
+  margin: 18px 0 32px;
+}
+.orbit .ob-main,
+.orbit .room-panel {
+  display: flex;
+  flex-direction: column;
+  border: var(--seat-border);
+  border-radius: 23px;
+  min-width: 0;
+}
+.orbit .ob-main {
+  background:
+    radial-gradient(ellipse at 49% 47%, #18436677, transparent 69%),
+    linear-gradient(150deg, #101f33, #0b1628 68%, #111e35);
+  overflow: hidden;
+}
+.orbit .hall-view {
+  background: transparent;
+  margin: 0;
+  height: auto;
+  min-height: 420px;
+  flex: 1;
+  border-radius: 0;
+}
+.orbit .hall-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#9ddcff10 1px, transparent 1px),
+    linear-gradient(90deg, #9ddcff10 1px, transparent 1px);
+  background-size: 38px 38px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 83%);
+}
+.orbit .hall-view[data-scene="ready"] :is(canvas, .hall-pins) {
+  inset: 4px 0 auto;
+  height: calc(100% - 64px);
+}
+.orbit .hall-view[data-scene="flat"] {
+  min-height: 125px;
+}
+.orbit .hall-view:not([data-scene="ready"]) canvas {
+  pointer-events: none;
+}
+.orbit .view-tools {
+  bottom: 9px;
+  background: #071222ed;
+  border: var(--seat-border);
+  box-shadow: 0 6px 15px #0002;
+}
+.orbit .view-tools button {
+  width: 43px;
+  height: 42px;
+  color: #c5e2fc;
+}
+.orbit .view-tools button:hover {
+  color: var(--blue);
+  background: #1d354d;
+}
+.orbit .view-tools button:nth-child(3),
+.orbit .view-tools button:last-child {
+  margin-left: 9px;
+  position: relative;
+}
+.orbit .view-tools button:nth-child(3)::before,
+.orbit .view-tools button:last-child::before {
+  content: "";
+  position: absolute;
+  inset: 11px auto 11px -6px;
+  border-left: var(--seat-border);
+}
+.orbit .hall-pins span,
+.orbit .room-panel,
+.orbit .ob-legend {
+  font-variant-numeric: tabular-nums;
+}
+.orbit .hall-pins [data-picked="true"] {
+  box-shadow: 0 1px 12px #63ffc375;
+}
+.orbit .ob-legend {
+  background: #0b1422bf;
+  border-top: var(--seat-border);
+  min-height: 52px;
+  margin: 0;
+  padding: 10px 5px;
+  gap: clamp(12px, 2.4vw, 38px);
+  font-weight: 560;
+}
+.orbit .ob-legend span:before {
+  border-radius: 3px;
+  width: 10px;
+  height: 10px;
+}
+.orbit .room-panel {
+  background: linear-gradient(145deg, #172a42 0%, #101d2f 48%, #0d192b);
+  padding: clamp(20px, 1.9vw, 28px);
+  width: 100%;
+  box-shadow: none;
+}
+.orbit .room-panel .room-kicker span {
+  letter-spacing: 0.01em;
+  margin-left: auto;
+  font-size: 13px;
+}
+.orbit .room-panel h2 {
+  letter-spacing: -0.05em;
+  margin-top: 10px;
+  font-size: clamp(28px, 2.3vw, 34px);
+}
+.orbit .room-panel p {
+  margin: 7px 0 14px;
+  color: #b3c7de;
+}
+.orbit .room-panel .number-row {
+  display: grid;
+  grid-template-columns: 36px repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin: 4px 0;
+}
+.orbit .number-row button {
+  max-width: none;
+  height: 45px;
+  font-weight: 710;
+  font-size: 15px;
+  border-radius: 11px;
+  border-color: #85cefa4a;
+  background: #1a3148;
+  color: #d1edff;
+  box-shadow: inset 0 -3px #07152642;
+}
+.orbit .number-row button:not(:disabled):hover {
+  border-color: var(--blue);
+}
+.orbit .number-row button[aria-pressed="true"] {
+  background: #88f2cb;
+  color: #092133;
+  border-color: #acffdf;
+  box-shadow:
+    inset 0 -3px #39b89062,
+    0 4px 14px #53ffc118;
+}
+.orbit .number-row button:disabled {
+  background: repeating-linear-gradient(
+    -45deg,
+    #64323d5e 0 4px,
+    #62324191 4px 6px
+  );
+  border-color: #ff948b57;
+  color: #ffbfb8;
+}
+.orbit .room-summary {
+  padding: 10px 0 0;
+  margin: 15px 0 8px;
+  font-weight: 600;
+  gap: 5px;
+}
+.orbit .room-summary:has(button:disabled) {
+  color: #a3b6cb;
+  font-weight: 500;
+}
+.orbit .room-summary:has(button:disabled) svg {
+  color: inherit;
+}
+.orbit .room-summary button:enabled:hover {
+  text-decoration: underline;
+}
+.orbit .ob-equipment {
+  padding: 0 0 14px;
+  border-bottom: var(--seat-border);
+}
+.orbit .ob-total {
+  margin: auto 0 0;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+.orbit .ob-total b {
+  font-size: 27px;
+  line-height: 1.15;
+}
+.orbit .room-panel .btn:enabled {
+  background: linear-gradient(100deg, #ace9ff, #85e4fc);
+}
+.orbit .room-panel .btn:enabled:hover {
+  background: #b7efff;
+}
+@media (max-width: 1020px) {
+  .orbit .room-preview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .orbit .hall-view {
+    min-height: clamp(270px, 76vw, 500px);
+  }
+  .orbit .room-panel {
+    padding: 18px;
+  }
+  .orbit .room-panel .number-row {
+    grid-template-columns: 32px repeat(5, minmax(0, 1fr));
+  }
+}
+@media (min-width: 680px) and (max-width: 1020px) {
+  .orbit .room-panel {
+    display: grid;
+    grid-template-columns: minmax(305px, 1.15fr) minmax(0, 1fr);
+    column-gap: 38px;
+    align-items: center;
+    padding: 22px;
+  }
+  .orbit .room-panel > * {
+    grid-column: 1;
+  }
+  .orbit .room-panel .ob-equipment {
+    grid-area: 1 / 2 / 3;
+  }
+  .orbit .room-panel .ob-total {
+    grid-area: 3 / 2 / 4;
+    margin: 0;
+  }
+  .orbit .room-panel > .btn {
+    grid-area: 4 / 2 / 5;
+  }
+  .orbit .room-panel small {
+    grid-area: 5 / 2 / 7;
+    margin: 0;
+  }
+}
+@media (max-width: 520px) {
+  .orbit .room-preview {
+    margin-top: 14px;
+  }
+  .orbit .room-panel {
+    padding: 15px;
+  }
+  .orbit .room-panel .number-row {
+    gap: 5px;
+  }
+  .orbit .number-row button {
+    font-size: 14px;
+    height: 42px;
+  }
+  .orbit .room-summary {
+    font-size: 13px;
+  }
+  .orbit .ob-legend {
+    gap: 9px;
+    min-height: 42px;
+  }
+  .orbit .ob-legend span:before {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+  }
+}
+@media (max-width: 365px) {
+  .orbit .room-panel {
+    padding: 12px;
+  }
+  .orbit .room-panel .number-row {
+    gap: 4px;
+  }
+  .orbit .ob-legend {
+    font-size: 10px;
+    gap: 6px;
+  }
+}

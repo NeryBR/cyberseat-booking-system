@@ -3,6 +3,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
+  BookOpen,
+  Crosshair,
   CalendarDays,
   Check,
   Crown,
@@ -48,7 +50,7 @@ function read(): CupState {
 export function Cup() {
   const [cup, set] = useState<CupState>(seed);
   const [team, draft] = useState<Team>(blank);
-  const [tab, show] = useState<"teams" | "grid">("teams");
+  const [tab, show] = useState<"teams" | "grid" | "rules">("teams");
   const [editing, edit] = useState<number | null>(-1);
   const [confirm, ask] = useState<number | null>(null);
   const [status, say] = useState("");
@@ -56,6 +58,13 @@ export function Cup() {
   const [finding, find] = useState(false);
   const { teams, wins } = cup;
   const locked = wins.some(Boolean);
+  const phase = wins[2]
+    ? "Турнир завершён"
+    : wins[0] && wins[1]
+      ? "Финал"
+      : teams.length === 4
+        ? "Полуфиналы"
+        : "Регистрация открыта";
   const count = team.players.filter((x) => x.trim()).length;
   function resetView() {
     find(false);
@@ -184,7 +193,11 @@ export function Cup() {
         ? wins.slice(0, 2)
         : teams.slice(match * 2, match * 2 + 2).map((t) => t.name);
     return (
-      <div className="cup-pair">
+      <div
+        className="cup-pair"
+        role="group"
+        aria-label={match === 2 ? "Финал" : "Полуфинал " + (match + 1)}
+      >
         {[0, 1].map((i) => {
           const n = names[i];
           return (
@@ -195,6 +208,14 @@ export function Cup() {
               disabled={!n || teams.length !== 4 || !names[1] || !names[0]}
               onClick={() => n && choose(match, n)}
             >
+              <span aria-hidden className="cup-seed">
+                {n
+                  ? String(teams.findIndex((t) => t.name === n) + 1).padStart(
+                      2,
+                      "0",
+                    )
+                  : "–"}
+              </span>
               <span>
                 {n || (match === 2 ? "Победитель " + (i + 1) : "Свободно")}
               </span>
@@ -211,7 +232,7 @@ export function Cup() {
         <div className="cup-copy">
           <div className="cup-kicker">
             <Trophy size={16} />
-            Тестовый турнир
+            Тестовый турнир <span className="cup-phase">{phase}</span>
           </div>
           <h1>
             Orbit <em>Cup</em>
@@ -223,13 +244,23 @@ export function Cup() {
             </span>
             <span>
               <CalendarDays size={17} />
-              26 декабря 2026, 18:00
+              <time dateTime="2026-12-26T18:00:00+05:00">
+                26 декабря 2026, 18:00
+              </time>
             </span>
             <a href="/club/orbit">
               <MapPin size={17} />
               Orbit Arena · Алматы
               <ArrowUpRight size={15} />
             </a>
+          </div>
+          <div className="cup-capacity">
+            <span aria-hidden>
+              {[0, 1, 2, 3].map((i) => (
+                <i key={i} data-taken={teams.length > i} />
+              ))}
+            </span>
+            <strong>{teams.length} / 4</strong> команд
           </div>
         </div>
         <Prize />
@@ -258,9 +289,21 @@ export function Cup() {
             <Network size={17} />
             Сетка
           </button>
+          <button
+            type="button"
+            aria-pressed={tab === "rules"}
+            onClick={() => {
+              show("rules");
+              resetView();
+            }}
+          >
+            <BookOpen size={17} />
+            Правила
+          </button>
         </div>
-        <span>
-          {teams.length} / 4 <span>команд</span>
+        <span className="cup-format">
+          <Crosshair size={16} />
+          Плей-офф · BO1
         </span>
       </div>
       <section className="cup-body">
@@ -274,7 +317,50 @@ export function Cup() {
             {error}
           </p>
         )}
-        {tab === "teams" ? (
+        {tab === "rules" ? (
+          <div>
+            <div className="cup-line">
+              <h2>Как проходит Orbit Cup</h2>
+            </div>
+            <div className="cup-rules">
+              <article>
+                <Users />
+                <h3>4 команды по 5 игроков</h3>
+                <p>
+                  Впиши ник капитана в центральное поле. Добавь ещё четырёх
+                  игроков вручную или перенеси состав из лобби.
+                </p>
+              </article>
+              <article>
+                <Network />
+                <h3>Два полуфинала</h3>
+                <p>
+                  Команды играют по порядку регистрации. Первая встречается со
+                  второй, третья — с четвёртой. Проигравшие выбывают.
+                </p>
+              </article>
+              <article>
+                <Trophy />
+                <h3>Финал</h3>
+                <p>
+                  В каждом матче достаточно одной победы. Выбери в сетке двух
+                  финалистов, а затем чемпиона.
+                </p>
+              </article>
+            </div>
+            <button
+              className="btn soft"
+              type="button"
+              onClick={() => {
+                show(teams.length === 4 ? "grid" : "teams");
+                resetView();
+              }}
+            >
+              {teams.length === 4 ? "Открыть сетку" : "К командам"}
+              <ArrowUpRight size={16} />
+            </button>
+          </div>
+        ) : tab === "teams" ? (
           editing !== null && !locked ? (
             <>
               <form
@@ -285,26 +371,28 @@ export function Cup() {
                   say("");
                 }}
               >
-                <div className="cup-line">
+                <div className="cup-line cup-heading">
                   <h2>
                     {editing === -1
                       ? "Заявка на турнир"
                       : "Редактирование заявки"}
                   </h2>
+                  <label className="cup-name">
+                    Название команды
+                    <input
+                      aria-label="Название команды"
+                      value={team.name}
+                      onChange={(e) => draft({ ...team, name: e.target.value })}
+                      placeholder="Введи название"
+                      required
+                      maxLength={32}
+                    />
+                  </label>
                 </div>
-                <label className="cup-name">
-                  Название команды
-                  <input
-                    aria-label="Название команды"
-                    value={team.name}
-                    onChange={(e) => draft({ ...team, name: e.target.value })}
-                    placeholder="Введи название"
-                    required
-                    maxLength={32}
-                  />
-                </label>
                 <div className="cup-line">
-                  <strong>Состав · {count}/5</strong>
+                  <strong className="cup-size">
+                    Состав <span>{count}/5</span>
+                  </strong>
                   <button type="button" onClick={pull}>
                     <RotateCcw size={15} />
                     Взять из лобби
@@ -327,6 +415,9 @@ export function Cup() {
                           "0" + (i < 2 ? i + 1 : i)
                         )}
                       </span>
+                      {name.trim() && (
+                        <Check className="cup-check" size={16} aria-hidden />
+                      )}
                       <b aria-hidden="true">
                         {name.trim() ? (
                           name.trim().slice(0, 2).toUpperCase()
@@ -453,7 +544,13 @@ export function Cup() {
               {teams.map((t, i) => (
                 <article key={t.name} className="cup-team">
                   <div>
-                    <h3>{t.name}</h3>
+                    <h3>
+                      <span className="cup-seed">0{i + 1}</span>
+                      {t.name}
+                      {wins[2] === t.name && (
+                        <Crown size={18} aria-label="Чемпион" />
+                      )}
+                    </h3>
                     <p>
                       {t.players.map((name, k) => (
                         <span key={name}>
@@ -548,8 +645,9 @@ export function Cup() {
                 {pair(2)}
               </section>
               <section>
-                <Trophy size={32} />
+                <Trophy size={40} />
                 <h3>{wins[2] || "Чемпион"}</h3>
+                {wins[2] && <span>Победитель Orbit Cup</span>}
               </section>
             </div>
             {teams.length < 4 && (

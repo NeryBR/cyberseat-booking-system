@@ -54,7 +54,7 @@ const { chromium } = require("playwright-core"),
     );
     await p.goto(url);
     await p.waitForSelector(
-      '.orbit-text p[role=status]:has-text("Свободно 7")',
+      '.orbit-text [role=status]:has-text("Свободно 7")',
     );
     await go("/club/orbit#bookings");
     await click(".visit summary");

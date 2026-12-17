@@ -1,0 +1,156 @@
+.orbit .ob-links {
+  margin-bottom: 12px;
+  gap: 8px;
+}
+.ob-links a {
+  margin-right: auto;
+}
+.ob-links button,
+.session-toggle,
+.session-times p,
+.session-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ob-links button {
+  background: #112035bf;
+  border: 1px solid #b9dbff26;
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 42px;
+  color: #c6def1;
+  font-size: 14px;
+}
+.ob-links button:hover,
+.ob-links button[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: #84e1ff77;
+}
+.ob-links button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.session-title {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 28px 0 14px;
+}
+.session-title h2 {
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 760;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+.session-title span {
+  color: #b2cada;
+  font-size: 14px;
+}
+.booking-flow .ob-tools {
+  padding: 10px;
+  background: #0f1a2be6;
+}
+.booking-flow .ob-tools .field {
+  background: #0a1422;
+}
+.booking-flow .ob-tools .field[aria-expanded="true"],
+.booking-flow .ob-tools .field:hover {
+  border-color: #8ed9ff77;
+}
+.booking-flow .ob-tools .btn.soft {
+  background: #a1e7ff18;
+  color: #a7eaff;
+  border-color: #95dfff3d;
+}
+.booking-flow .ob-tools .btn.soft:hover {
+  background: #a1e7ff30;
+}
+.session-toggle {
+  color: var(--blue);
+  min-height: 44px;
+  font-weight: 580;
+  font-size: 14px;
+  padding: 0 4px;
+}
+.session-toggle[aria-expanded="true"] svg:last-child {
+  rotate: 180deg;
+}
+.session-times p {
+  color: #b4c4da;
+  font-size: 14px;
+  padding: 5px;
+}
+.session-times p[role="alert"] {
+  color: #ffd8ab;
+}
+.session-slots {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 7px;
+  margin: 8px 0;
+}
+.session-slots button {
+  display: grid;
+  position: relative;
+  background: #102036;
+  padding: 11px 2px;
+  border-radius: 12px;
+  border: 1px solid #98ccff26;
+  text-align: center;
+  font-size: 15px;
+}
+.session-slots small {
+  color: #b4c7dd;
+}
+.session-slots button[aria-pressed="true"],
+.session-slots button:enabled:hover {
+  background: #234459;
+  color: #afeaff;
+  border-color: var(--blue);
+}
+.session-times i {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #8be7c4;
+}
+.session-slots i {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+}
+.orbit .booking-flow + .room-preview {
+  margin-top: 6px;
+}
+@media (max-width: 980px) {
+  .session-slots {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ob-links button span {
+    display: none;
+  }
+  .session-slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .session-title {
+    margin-top: 22px;
+  }
+  .session-title span {
+    font-size: 13px;
+  }
+  .booking-flow .ob-tools {
+    padding: 7px;
+  }
+  .booking-flow .ob-tools .field {
+    gap: 6px;
+    padding: 0 7px;
+  }
+  .booking-flow .ob-tools .field small {
+    font-size: 11px;
+  }
+  .booking-flow .ob-tools .field b {
+    font-size: 14px;
+  }
+}

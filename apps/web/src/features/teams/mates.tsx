@@ -5,6 +5,9 @@ import {
   ArrowUpRight,
   Check,
   Headset,
+  Search,
+  ArrowUp,
+  Users,
   Plus,
   Trash2,
   UserPlus,
@@ -63,7 +66,27 @@ export function Mates({
   const [pending, confirm] = useState("");
   const [error, setError] = useState("");
   const formDialog = useRef<HTMLDialogElement>(null);
-  const visible = filter ? posts.filter((p) => p.game === filter) : posts;
+  const [query, setQuery] = useState("");
+  const needle = query.trim().toLowerCase();
+  const visible = posts.filter(
+    (p) =>
+      (!filter || p.game === filter) &&
+      (!needle ||
+        [p.nick, p.game, p.note].some((field) =>
+          field.toLowerCase().includes(needle),
+        )),
+  );
+  useEffect(() => {
+    if (recruit) return;
+    function find(e: Event) {
+      const selection = (e as CustomEvent<string>).detail;
+      setFilter(games.includes(selection) ? selection : "");
+      setQuery("");
+      confirm("");
+    }
+    window.addEventListener("mates-search", find);
+    return () => window.removeEventListener("mates-search", find);
+  }, [recruit]);
 
   useEffect(() => {
     function refresh() {
@@ -114,6 +137,7 @@ export function Mates({
     }
     if (save([{ id: crypto.randomUUID(), nick, note, game }, ...current])) {
       setFilter(game);
+      setQuery("");
       e.currentTarget.reset();
       formDialog.current?.close();
     }
@@ -126,7 +150,7 @@ export function Mates({
           <a href="/club/orbit">
             Orbit Arena · Алматы <ArrowUpRight size={15} />
           </a>
-          <h2 id="mates-title">
+          <h2 id="mates-title" tabIndex={-1}>
             Ищут команду <span>{visible.length}</span>
           </h2>
         </div>
@@ -143,6 +167,36 @@ export function Mates({
           <Plus size={18} /> Создать объявление
         </button>
       </div>
+      {!recruit && (
+        <div className="mates-tools">
+          <label className="mates-search">
+            <Search size={18} />
+            <input
+              aria-label="Поиск по объявлениям"
+              placeholder="Ник, роль или ранг"
+              maxLength={80}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                confirm("");
+              }}
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label="Очистить поиск"
+                onClick={() => setQuery("")}
+              >
+                <X size={17} />
+              </button>
+            )}
+          </label>
+          <a href="#squad-lineup">
+            <Users size={17} />
+            Состав · {team.length}/5 <ArrowUp size={16} />
+          </a>
+        </div>
+      )}
       <div className="mates-games" role="group" aria-label="Фильтр по игре">
         {(recruit ? ["CS2"] : ["", ...games]).map((g) => (
           <button
@@ -163,25 +217,32 @@ export function Mates({
           <Headset size={32} />
           <div>
             <h3>
-              {filter
-                ? "Пока никто не ищет команду в " + filter
-                : "Стань первым в Orbit Arena"}
+              {needle
+                ? "Нет подходящих объявлений"
+                : filter
+                  ? "Пока никто не ищет команду в " + filter
+                  : "Стань первым в Orbit Arena"}
             </h3>
             <p>
-              {recruit
-                ? "Можно вписать ник вручную или создать объявление игрока."
-                : posts.length
-                  ? "Попробуй другую игру или создай объявление."
-                  : "Укажи игру, свой ник и удобное время для встречи в клубе."}
+              {needle
+                ? "Попробуй другой ник или убери часть условий."
+                : recruit
+                  ? "Можно вписать ник вручную или создать объявление игрока."
+                  : posts.length
+                    ? "Попробуй другую игру или создай объявление."
+                    : "Укажи игру, свой ник и удобное время для встречи в клубе."}
             </p>
           </div>
-          {filter && !recruit && (
+          {(needle || filter) && !recruit && (
             <button
               className="btn soft"
               type="button"
-              onClick={() => setFilter("")}
+              onClick={() => {
+                setFilter("");
+                setQuery("");
+              }}
             >
-              Все игры
+              Сбросить фильтры
             </button>
           )}
         </div>
@@ -192,7 +253,7 @@ export function Mates({
             const busy = recruit?.busy.includes(p.nick.toLowerCase());
             const full = team.length >= 5;
             return (
-              <li key={p.id}>
+              <li key={p.id} data-joined={joined}>
                 <div className="mates-avatar" aria-hidden>
                   {Array.from(p.nick).slice(0, 2).join("").toUpperCase()}
                 </div>

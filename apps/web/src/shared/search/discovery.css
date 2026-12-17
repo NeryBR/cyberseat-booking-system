@@ -1,0 +1,233 @@
+.cs-discovery {
+  max-width: 1350px;
+}
+.cs-discovery .block {
+  padding-top: clamp(14px, 2vw, 32px);
+}
+.cs-scout {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 3.4vw, 48px);
+  border: 1px solid #a9dbff33;
+  border-radius: 26px;
+  background:
+    linear-gradient(98deg, #0d1a30 5%, #112137e8 32%, #12294540 78%),
+    url(/summit.webp) center 66% / cover;
+}
+.cs-scout h1 {
+  font-size: clamp(40px, 5.1vw, 74px);
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+  font-weight: 860;
+  margin: 18px 0 12px;
+}
+.cs-scout em {
+  font-style: normal;
+  color: var(--blue);
+}
+.cs-scout p {
+  color: #ccdaeb;
+  font-size: clamp(15px, 1.4vw, 19px);
+  max-width: 60%;
+  text-wrap: balance;
+}
+.cs-scout .city {
+  background: #091727ad;
+  border: 1px solid #c0e7ff50;
+  padding: 7px 14px;
+  border-radius: 24px;
+  min-height: 38px;
+  max-width: 100%;
+  color: #bbeaff;
+  gap: 8px;
+  display: inline-flex;
+  align-items: center;
+}
+.cs-scout .city .ico {
+  display: block;
+}
+.cs-scout .city:hover {
+  background: #223f5a;
+}
+.cs-discovery .cs-search-shell {
+  margin: 18px 0 8px;
+}
+.cs-discovery .search.cs-search {
+  background: #101d2ff5;
+  border: 1px solid #b4d7ff30;
+  border-radius: 19px;
+}
+.cs-signal {
+  position: absolute;
+  z-index: -1;
+  right: 18%;
+  top: 61%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.cs-signal:before,
+.cs-signal:after,
+.cs-signal i {
+  content: "";
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.cs-signal:before {
+  width: 880px;
+  height: 290px;
+  background:
+    repeating-radial-gradient(
+      ellipse,
+      #86efff4a 1px,
+      transparent 3px,
+      transparent 14%
+    ),
+    radial-gradient(ellipse, #70d7ff9c, transparent 65%);
+  mask-image: radial-gradient(ellipse, black, transparent 71%);
+}
+.cs-signal:after {
+  width: 170px;
+  height: 56px;
+  box-shadow:
+    0 0 38px #5cddff80,
+    inset 0 0 36px #5cddff66;
+  border: 2px solid #b0f8ffb0;
+}
+.cs-signal i {
+  height: 84px;
+  width: 84px;
+  translate: -50% -125%;
+  rotate: -45deg;
+  background: linear-gradient(45deg, #418bc3, #8de4ff 40%, #def8ff 80%);
+  border: 2px solid #c9edff;
+  border-bottom-left-radius: 12px;
+  box-shadow:
+    -5px 5px #306293,
+    0 0 40px #84dfffab;
+}
+.cs-signal img {
+  position: absolute;
+  max-width: none;
+  width: 46px;
+  translate: -50% -85px;
+  filter: brightness(0.2);
+}
+.cs-criteria,
+.cs-criteria > * {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.cs-criteria {
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  padding: 8px 4px 0;
+  color: #c4d7ec;
+  font-size: 14px;
+  font-weight: 570;
+}
+.cs-criteria > * {
+  min-height: 42px;
+}
+.cs-criteria a {
+  margin-left: auto;
+  color: var(--blue);
+}
+.cs-criteria button i {
+  display: block;
+  background: #374963;
+  padding: 4px;
+  border-radius: 30px;
+  width: 37px;
+  transition: background 0.2s;
+}
+.cs-criteria button i:before {
+  display: block;
+  content: "";
+  background: #e8f5ff;
+  height: 14px;
+  width: 14px;
+  border-radius: 100%;
+}
+.cs-criteria button[aria-checked="true"] i {
+  background: var(--blue);
+}
+.cs-criteria button[aria-checked="true"] i:before {
+  transform: translateX(15px);
+  background: #101828;
+}
+.cs-filter-label {
+  overflow-wrap: anywhere;
+  color: #bfd2e7;
+  margin: 16px 0;
+}
+@media (max-width: 850px) {
+  .cs-signal {
+    scale: 0.72;
+    right: 15%;
+  }
+  .cs-scout h1 {
+    max-width: 68%;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 600px) {
+  .cs-scout {
+    padding: 18px;
+    border-radius: 18px;
+  }
+  .cs-scout p {
+    max-width: 100%;
+    font-size: 14px;
+  }
+  .cs-scout h1 {
+    font-size: clamp(29px, 8.5vw, 38px);
+    margin-top: 14px;
+  }
+  .cs-signal {
+    right: 17%;
+    top: 49%;
+    scale: 0.51;
+  }
+  .cs-criteria {
+    font-size: 13px;
+    gap: 0 10px;
+    padding-inline: 0;
+  }
+  .cs-criteria a {
+    gap: 4px;
+  }
+  .cs-discovery .cs-search-shell {
+    margin-top: 12px;
+  }
+  .cs-scout .city {
+    font-size: 14px;
+  }
+  .cs-criteria a svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-signal:after {
+    animation: cs-locate 4s ease-out infinite;
+  }
+  @keyframes cs-locate {
+    from {
+      scale: 0.35;
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    to {
+      scale: 1.7;
+      opacity: 0;
+    }
+  }
+  .cs-criteria button i:before {
+    transition: transform 0.2s;
+  }
+}

@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test ../../packages/search/search.test.mjs tests/availability.test.mjs",
     "test:cards": "node --test tests/carousel.test.cjs",
-    "test:browser": "node --test --test-concurrency=1 tests/carousel.test.cjs tests/routes.test.cjs tests/scenarios.test.cjs"
+    "test:browser": "node --test --test-concurrency=1 tests/carousel.test.cjs tests/routes.test.cjs tests/scenarios.test.cjs tests/profile.test.cjs tests/discovery.test.cjs tests/venue.test.cjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "4",
@@ -17,6 +17,7 @@
     "lucide-react": "latest",
     "next": "16",
     "postcss": "8",
+    "qrcode.react": "^4.2.0",
     "react": "19",
     "react-dom": "19",
     "tailwindcss": "4",

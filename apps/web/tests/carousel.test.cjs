@@ -57,6 +57,7 @@ test("Card edges stay clickable during hover, scroll, touch and keyboard navigat
       }
     }
   }
+  await p.close();
   const m = await browser.newPage({
     viewport: { width: 390, height: 850 },
     isMobile: true,
@@ -83,7 +84,12 @@ test("Card edges stay clickable during hover, scroll, touch and keyboard navigat
       touchPoints: x ? [{ x, y: cy }] : [],
     });
   }
-  await m.waitForTimeout(500);
+  await m.locator('.pack .face[href="/clubs"]').waitFor();
+  await m.locator(".pack .face").evaluate(async (el) => {
+    await Promise.allSettled(
+      el.getAnimations().map((animation) => animation.finished),
+    );
+  });
   assert.equal(await active(), "/clubs");
   await m.locator(".pack .face").tap();
   await m.waitForURL("**/clubs");

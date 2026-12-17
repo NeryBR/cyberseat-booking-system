@@ -1,11 +1,4 @@
-import {
-  Gamepad2,
-  Monitor,
-  Ticket,
-  Trophy,
-  UserRound,
-  Users,
-} from "lucide-react";
+import { Gamepad2, Monitor, Ticket, Trophy, Users } from "lucide-react";
 import { Toolbar } from "@/shared/search/controls";
 
 const tabs = [
@@ -24,7 +17,15 @@ export function Brand() {
     </a>
   );
 }
-export function Frame({ city, path }: { city: string; path: string }) {
+export function Frame({
+  city,
+  path,
+  account,
+}: {
+  city: string;
+  path: string;
+  account: React.ReactNode;
+}) {
   return (
     <header id="header">
       <Brand />
@@ -58,21 +59,8 @@ export function Frame({ city, path }: { city: string; path: string }) {
           <Ticket size={20} />
           <span>Мои брони</span>
         </a>
-        <a href="/login" className="enter" aria-label="Войти">
-          <UserRound size={17} />
-          <span>Войти</span>
-        </a>
+        {account}
       </div>
     </header>
-  );
-}
-export function Banner({ title, path }: { title: string; path: string }) {
-  return (
-    <div className="banner">
-      <a href="/">Лобби</a>
-      <span> / </span>
-      {path === "/search" || path === "/club/orbit" ? "Поиск" : title}
-      <h1>{title}</h1>
-    </div>
   );
 }

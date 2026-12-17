@@ -1,0 +1,184 @@
+.venue-orbit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 12px 0 28px;
+  border-radius: 24px;
+  border: 1px solid #9adde738;
+  background:
+    linear-gradient(90deg, #0d1a2d 8%, #0e2035d4 35%, #0b173240 74%),
+    url(/summit.webp) center 19% / cover;
+}
+.venue-planet {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: calc(50% - 27px);
+  transform: translateY(-50%);
+  width: 51%;
+  height: calc(100% - 54px);
+  filter: drop-shadow(0 0 20px #62c8ff5c);
+}
+.venue-info {
+  padding: clamp(24px, 2.4vw, 34px) clamp(22px, 3vw, 44px);
+}
+.orbit-location,
+.venue-shortcuts,
+.venue-shortcuts a,
+.venue-orbit li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.orbit-location {
+  color: #d7e6fb;
+  font-size: 14px;
+  font-weight: 570;
+  flex-wrap: wrap;
+}
+.orbit-location span {
+  color: var(--blue);
+  font-weight: 680;
+  font-size: 12px;
+  background: #7ed8ff12;
+  border: 1px solid #92deff44;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+.orbit-location svg {
+  margin-left: 8px;
+}
+.venue-info h1 {
+  font-weight: 860;
+  letter-spacing: -0.064em;
+  font-size: clamp(42px, 5.2vw, 72px);
+  line-height: 1.02;
+  margin: 13px 0 8px;
+}
+.venue-info em {
+  font-style: normal;
+  color: var(--blue);
+}
+.venue-info p {
+  font-size: clamp(14px, 1.3vw, 17px);
+  color: #c4daee;
+}
+.venue-shortcuts {
+  gap: 24px;
+  margin-top: 20px;
+}
+.venue-shortcuts a {
+  font-size: 15px;
+  font-weight: 660;
+  min-height: 44px;
+}
+.venue-shortcuts a:last-child:hover {
+  color: var(--blue);
+}
+.venue-orbit ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid #bae4ff29;
+  background: #0b1629db;
+}
+.venue-orbit li {
+  font-size: 14px;
+  font-weight: 570;
+  justify-content: center;
+  color: #d4e7fa;
+  gap: 10px;
+}
+.venue-orbit li + li {
+  border-left: 1px solid #c0e3ff33;
+}
+.venue-orbit li svg {
+  width: 18px;
+  height: 18px;
+  color: var(--blue);
+}
+@media (max-width: 750px) {
+  .venue-orbit {
+    border-radius: 18px;
+    margin: 6px 0 20px;
+  }
+  .venue-info {
+    padding: 18px;
+  }
+  .venue-planet {
+    right: -6%;
+    top: 78px;
+    width: 48%;
+    height: auto;
+  }
+  .venue-info h1 {
+    font-size: clamp(29px, 6.8vw, 46px);
+    margin: 18px 0 10px;
+  }
+  .venue-info p {
+    max-width: 52%;
+    text-wrap: balance;
+  }
+  .orbit-location,
+  .orbit-location span {
+    font-size: 12px;
+  }
+  .venue-shortcuts {
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .venue-shortcuts a {
+    font-size: 14px;
+  }
+  .venue-orbit ul {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 13px;
+    padding: 14px 0;
+  }
+  .venue-orbit li {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .venue-orbit li:nth-child(3) {
+    border: 0;
+  }
+}
+@media (max-width: 520px) {
+  .venue-info p {
+    max-width: none;
+    font-size: 13px;
+  }
+  .venue-planet {
+    width: 46%;
+    top: 78px;
+    right: -5%;
+  }
+  .venue-shortcuts a.btn {
+    padding: 10px 12px;
+  }
+  .venue-shortcuts {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .orbit-location {
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .venue-info {
+    padding: 14px;
+  }
+  .venue-shortcuts a {
+    font-size: 13px;
+  }
+  .venue-shortcuts a:last-child svg {
+    display: none;
+  }
+  .venue-planet {
+    top: 73px;
+    width: 43%;
+  }
+}

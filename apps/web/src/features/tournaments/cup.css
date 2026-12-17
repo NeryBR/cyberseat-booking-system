@@ -485,3 +485,230 @@
     width: 100%;
   }
 }
+.cup-kicker {
+  flex-wrap: wrap;
+}
+.cup-phase,
+.cup-size span,
+.cup-seed {
+  font-size: 12px;
+  padding: 5px 10px;
+  color: var(--ice);
+  background: #86cef115;
+  border-radius: 7px;
+  letter-spacing: 0.01em;
+}
+.cup-phase {
+  margin-left: 10px;
+  text-transform: none;
+  color: #b7eedf;
+  background: #80efc212;
+  border: 1px solid #90ffdf33;
+}
+.cup-capacity,
+.cup-capacity span,
+.cup-format,
+.cup-team h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cup-capacity {
+  font-size: 14px;
+  color: #bacadd;
+  margin-top: 24px;
+}
+.cup-capacity strong {
+  color: #fff;
+}
+.cup-capacity span {
+  gap: 4px;
+  margin-right: 5px;
+}
+.cup-capacity i {
+  width: 32px;
+  height: 8px;
+  border-radius: 2px;
+  background: #a0daff35;
+  transform: skew(-16deg);
+}
+.cup-capacity i[data-taken="true"] {
+  background: var(--ice);
+}
+.cup-format svg,
+.cup-team h3 svg,
+.cup-rules article:last-child svg {
+  color: var(--gold);
+}
+.cup-hero {
+  background:
+    radial-gradient(ellipse 39% 124% at 78% 52%, #ffa94a55, transparent),
+    linear-gradient(100deg, #0d1e33 15%, #113050ac, #171929ac),
+    url(/summit.webp) center 60% / cover;
+}
+.cup-heading {
+  border-bottom: var(--linecup);
+  padding-bottom: 22px;
+  margin-bottom: 14px;
+}
+.cup-heading .cup-name {
+  margin: 0;
+  width: min(100%, 380px);
+}
+.cup-size span {
+  margin-left: 6px;
+}
+.cup-check {
+  position: absolute;
+  right: 12px;
+  top: 15px;
+  color: var(--ice);
+}
+.cup-captain .cup-check {
+  color: var(--gold);
+}
+.cup-roster label[data-filled="true"]:not(.cup-captain):before {
+  background: radial-gradient(ellipse at 50% 28%, #497ca7, #162b43 73%);
+}
+.cup-roster .cup-captain[data-filled="true"] b {
+  background: linear-gradient(150deg, #fff0cf, #e3a863);
+}
+.cup-roster label:hover,
+.cup-roster label:focus-within {
+  background: var(--ice);
+}
+.cup-recruit {
+  width: 100%;
+  justify-content: space-between;
+}
+.cup-body .cup-note {
+  border-top: var(--linecup);
+  padding-top: 16px;
+}
+.cup-team p span {
+  background: #0c1728;
+  border: var(--linecup);
+  padding: 6px 10px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+.cup-team p {
+  gap: 6px;
+}
+.cup-pair button {
+  justify-content: start;
+  border-radius: 12px;
+}
+.cup-pair button svg {
+  margin-left: auto;
+  flex: none;
+}
+.cup-pair button[aria-pressed="true"] {
+  background: #ffc97412;
+}
+.cup-pair button:disabled {
+  opacity: 0.74;
+}
+.cup-bracket section:last-child {
+  background:
+    radial-gradient(ellipse at 50% 120%, #e19a3845, transparent), #251f22;
+}
+.cup-rules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.cup-rules article {
+  border: var(--linecup);
+  background: #0d192a;
+  border-radius: 16px;
+  padding: 22px;
+}
+.cup-rules svg {
+  color: var(--ice);
+  margin-bottom: 22px;
+}
+.cup-rules h3 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.cup-rules p {
+  margin: 10px 0 0;
+}
+@media (max-width: 850px) {
+  .cup-check {
+    top: 10px;
+  }
+  .cup-captain .cup-check {
+    display: none;
+  }
+  .cup-heading .cup-name {
+    max-width: none;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .cup-rules {
+    grid-template-columns: 1fr;
+  }
+  .cup-roster input {
+    font-size: 16px;
+  }
+  .cup-roster label:not(.cup-captain) {
+    gap: 5px;
+  }
+}
+@media (max-width: 670px) {
+  .cup-format {
+    display: none;
+  }
+  .cup-menu > div {
+    width: 100%;
+  }
+  .cup-menu button {
+    flex: 1;
+    justify-content: center;
+    padding: 0 4px;
+  }
+  .cup-kicker {
+    max-width: 60%;
+  }
+  .cup-phase {
+    margin-left: 0;
+    font-size: 11px;
+  }
+  .cup-capacity i {
+    width: 20px;
+  }
+  .cup-capacity {
+    margin-top: 16px;
+  }
+  .cup-hero .orbit-trophy {
+    top: 1%;
+    right: -1%;
+    height: 66%;
+  }
+  .cup-facts {
+    display: grid;
+  }
+  .cup-recruit {
+    gap: 10px;
+  }
+  .cup-recruit .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 400px) {
+  .cup-menu button svg {
+    display: none;
+  }
+  .cup-heading .cup-name {
+    min-width: 0;
+  }
+  .cup-line button {
+    font-size: 13px;
+  }
+  .cup-roster label:not(.cup-captain) {
+    padding: 8px;
+  }
+}

@@ -1,4 +1,6 @@
 "use client";
+import { SubmitDemo } from "./review";
+import { Store } from "lucide-react";
 import { SeatPreview } from "./seat-preview";
 import { useEffect, useState } from "react";
 export default function Owner() {
@@ -13,7 +15,7 @@ export default function Owner() {
   );
   const get = (key: string) => String(data?.get(key) || "");
   return (
-    <div className="wrap panel slim wide-form">
+    <div className="wrap panel slim wide-form cs-owner">
       <section hidden={!data}>
         {photo && (
           <figure className="club-photo">
@@ -50,15 +52,41 @@ export default function Owner() {
             }))}
           />
         )}
+        {data && (
+          <SubmitDemo
+            listing={{
+              name: get("name"),
+              address: get("address"),
+              about: get("about"),
+              zones: zones.map((i) =>
+                [
+                  get("zone" + i),
+                  get("spec" + i),
+                  get("count" + i) + " ПК",
+                  get("price" + i) + " ₸/ч",
+                ].join(" · "),
+              ),
+            }}
+          />
+        )}
         <button className="btn soft" onClick={() => preview(null)}>
           Вернуться к редактированию
         </button>
       </section>
       <section hidden={!!data}>
-        <h1>Кабинет клуба</h1>
+        <header>
+          <div>
+            <Store size={18} /> Кабинет клуба
+          </div>
+          <h1>Страница клуба</h1>
+          <p>
+            Добавь описание, оборудование и тарифы. Проверь, как игроки увидят
+            зал.
+          </p>
+        </header>
         <p>
-          Локальный предпросмотр. Заявка не отправляется, при перезагрузке
-          данные сотрутся.
+          Черновик сбросится при обновлении страницы. Из предпросмотра можно
+          сохранить заявку в тестовую очередь.
         </p>
         <form
           className="formgrid"

@@ -206,22 +206,27 @@ function CityPanel({ city, close }: { city: string; close: Close }) {
     </>
   );
 }
+export function CityPicker({ city }: { city: string }) {
+  return (
+    <Menu
+      kind="cities"
+      label={"Выбрать город, сейчас " + city}
+      button={
+        <>
+          <MapPin className="ico" size={17} />
+          <span>{city}</span>
+          <ChevronDown className="ico" size={15} />
+        </>
+      }
+    >
+      {(close) => <CityPanel city={city} close={close} />}
+    </Menu>
+  );
+}
 export function Toolbar({ city }: { city: string }) {
   return (
     <>
-      <Menu
-        kind="cities"
-        label={"Выбрать город, сейчас " + city}
-        button={
-          <>
-            <MapPin className="ico" size={17} />
-            <span>{city}</span>
-            <ChevronDown className="ico" size={15} />
-          </>
-        }
-      >
-        {(close) => <CityPanel city={city} close={close} />}
-      </Menu>
+      <CityPicker city={city} />
       <span className="split" />
       <Menu kind="notices" label="Уведомления" button={<Bell size={21} />}>
         {() => (
@@ -399,6 +404,7 @@ export function Finder({
   initial: Filters;
   today: string;
 }) {
+  const [together, toggleTogether] = useState(options?.adjacent ?? false);
   const [saved, set] = useState(initial),
     [error, warn] = useState(false);
   const f = {
@@ -546,7 +552,7 @@ export function Finder({
         {options?.game && (
           <input type="hidden" name="game" value={options.game} />
         )}
-        {options?.adjacent && f.players > 1 && (
+        {options && together && f.players > 1 && (
           <input type="hidden" name="adjacent" value="yes" />
         )}
         {Object.entries(f).map(
@@ -558,6 +564,31 @@ export function Finder({
           {squad || groupSize ? "Найти места" : "Найти"}
         </button>
       </form>
+      {options && (
+        <div className="cs-criteria">
+          {f.players > 1 && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={together}
+              onClick={() => toggleTogether(!together)}
+            >
+              <i />
+              Места рядом
+            </button>
+          )}
+          {options.game && (
+            <span>
+              <Gamepad2 size={18} />
+              {options.game}
+            </span>
+          )}
+          <a href="/players">
+            <Users size={17} />
+            Собрать команду ↗
+          </a>
+        </div>
+      )}
       {error && (
         <p role="alert" className="controls-warning">
           Выбери будущее время по Казахстану в пределах 60 дней.

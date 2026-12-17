@@ -1,0 +1,179 @@
+.orbit dialog.cs-receipt {
+  width: min(94%, 480px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  border-radius: 24px;
+  background: linear-gradient(155deg, #152842, #0b1526 65%);
+  border: 1px solid #a1dcff42;
+  color: #f5faff;
+  max-height: 92dvh;
+  overflow: auto;
+}
+.cs-receipt header,
+.cs-receipt header span,
+.cr-row,
+.cr-times,
+.cr-seats,
+.cr-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.cs-receipt header span {
+  font-size: 14px;
+  color: var(--blue);
+  font-weight: 700;
+}
+.cs-receipt header button,
+.ob-notice .cr-message button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #c4e6ff0e;
+}
+.cs-receipt header button:hover,
+.ob-notice .cr-message button:hover {
+  background: #c4e6ff25;
+}
+.orbit dialog.cs-receipt h2 {
+  font-size: clamp(23px, 6vw, 33px);
+  letter-spacing: -0.05em;
+  font-weight: 790;
+  line-height: 1.13;
+  margin: 14px 0 20px;
+}
+.cr-pass {
+  border-radius: 18px;
+  background:
+    linear-gradient(115deg, #10223ef2, #12233bba),
+    url(/summit.webp) center/cover;
+  border: 1px solid #c5e4ff38;
+  overflow: hidden;
+}
+.cr-pass span {
+  font-size: 14px;
+  font-weight: 530;
+  color: #c5dbef;
+}
+.cr-times,
+.cr-row {
+  padding: 16px clamp(12px, 3vw, 20px);
+}
+.cr-times {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.cr-times span {
+  font-size: clamp(11px, 3.1vw, 14px);
+}
+.cr-times strong {
+  display: block;
+  font-weight: 780;
+  font-size: clamp(25px, 7vw, 36px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.cr-times svg {
+  color: var(--blue);
+  flex: none;
+}
+.cr-times div:last-child {
+  text-align: right;
+}
+.cr-row {
+  border-top: 1px dashed #aacef142;
+}
+.cr-seats {
+  gap: 5px;
+}
+.cr-seats b {
+  font-size: 14px;
+  background: #95dfff1c;
+  border: 1px solid #97e7ff52;
+  color: #b6f0ff;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.cr-price {
+  background: #08142573;
+}
+.cr-price strong {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.orbit dialog.cs-receipt p {
+  font-size: 14px;
+  color: #b5c8dc;
+  margin: 16px 0;
+}
+.orbit dialog.cs-receipt .btn {
+  margin: 0;
+  flex: 1;
+}
+.orbit dialog.cs-receipt .btn.soft {
+  flex: 0 1 32%;
+}
+.orbit dialog.cs-receipt .cr-cancel {
+  color: #ffcbc4;
+  border: 1px solid #f6aa9f66;
+  background: #e27c6b22;
+}
+.orbit dialog.cs-receipt .cr-cancel:hover {
+  background: #e27c6b38;
+}
+.ob-notice .cr-message {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  background: #11223bf7;
+  gap: 5px 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.4;
+  border-radius: 18px;
+}
+.ob-notice .cr-message[data-success="true"] {
+  border-color: #75d9c485;
+  background: linear-gradient(130deg, #123138, #112237);
+}
+.ob-notice .cr-message[data-success="true"] > svg {
+  color: #95f2d5;
+}
+.cr-message > button {
+  grid-area: 1/3;
+}
+.ob-notice .cr-message > a {
+  grid-column: 2;
+  width: fit-content;
+  min-height: 38px;
+}
+.cr-message > a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 400px) {
+  .cr-actions {
+    flex-direction: column;
+  }
+  .cr-actions .btn {
+    white-space: normal;
+  }
+  .cr-price strong {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cr-message {
+    animation: cr-arrive 0.26s ease-out;
+  }
+  @keyframes cr-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { Review } from "@/features/owner/review";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { Users, Trophy, Gamepad2, Home } from "lucide-react";
@@ -5,15 +6,18 @@ import { defaults, cities, valid } from "@cyberseat/search";
 import { Booking } from "@/features/booking/booking";
 import { Catalogue } from "@/features/catalogue/catalogue";
 import { Start } from "@/features/home/start";
-import { AccountPreview } from "@/features/identity/account-preview";
+import {
+  AccountLink,
+  AccountPreview,
+} from "@/features/identity/account-preview";
 import { LegalDocument, legal } from "@/features/legal/document";
 import docs from "@/features/legal/legal.json";
 import Owner from "@/features/owner/owner";
 import { Landing } from "@/features/teams/lobby";
 import { Mates } from "@/features/teams/mates";
 import { Cup } from "@/features/tournaments/cup";
-import { Finder } from "@/shared/search/controls";
-import { Frame, Banner, Brand } from "@/shared/shell/frame";
+import { CityPicker, Finder } from "@/shared/search/controls";
+import { Frame, Brand } from "@/shared/shell/frame";
 import pages from "@/shared/shell/pages.json";
 
 type Props = {
@@ -28,7 +32,9 @@ export async function generateMetadata({ params, searchParams }: Props) {
   if (!entry) return {};
   const kk = path.startsWith("/legal/") && (await searchParams).lang === "kk";
   const doc = docs[path.slice(7) as keyof typeof docs];
-  const index = !/^\/(search|login|register|bookings|preview)/.test(path);
+  const index = !/^\/(profile|search|login|register|bookings|preview)/.test(
+    path,
+  );
   return {
     title: kk ? doc.kk.title : entry[0],
     description: kk ? doc.kk.description : entry[1],
@@ -109,19 +115,12 @@ export default async function Page({ params, searchParams }: Props) {
   const doc = docs[path.slice(7) as keyof typeof docs],
     kk = get("lang") === "kk";
 
-  const heading = players
-    ? "Поиск тиммейтов"
-    : events
-      ? "Турниры"
-      : path === "/search"
-        ? "Результаты поиска"
-        : "Компьютерные клубы";
   return (
     <>
       <a className="skip" href="#content">
         К содержимому
       </a>
-      <Frame city={city} path={path} />
+      <Frame city={city} path={path} account={<AccountLink />} />
       <main
         id="content"
         className={home || players ? "squad-home" : "squad-app"}
@@ -142,26 +141,45 @@ export default async function Page({ params, searchParams }: Props) {
         ) : path === "/preview/owner" ? (
           <Owner />
         ) : path === "/preview/admin" ? (
-          <div className="wrap panel slim">
-            <h1>Модерация</h1>
-            <p>Предпросмотр очереди. Заявок нет.</p>
-          </div>
-        ) : register || path === "/login" ? (
-          <AccountPreview register={register} owner={get("role") === "owner"} />
+          <Review />
+        ) : register || path === "/login" || path === "/profile" ? (
+          <AccountPreview
+            city={city}
+            profilePage={path === "/profile"}
+            register={register}
+            owner={get("role") === "owner"}
+          />
         ) : (
-          <div className="wrap">
+          <div className="wrap cs-discovery">
             <section className="block">
-              <Banner title={heading} path={path} />
-              {!events && !players && search}
-              <p className="muted py-5">
-                {city}
-                {get("game") && " · " + get("game").slice(0, 28)}
-                {get("adjacent") === "yes" &&
-                  filters.players > 1 &&
-                  " · Соседние ПК"}
-                {filters.q && " · «" + filters.q + "»"}
-                {!ok && " · Проверь дату и параметры поиска"}
-              </p>
+              <header className="cs-scout">
+                <CityPicker city={city} />
+                <h1>
+                  {path === "/search" ? (
+                    <>
+                      Результаты <em>поиска</em>
+                    </>
+                  ) : (
+                    <>
+                      Найди <em>свой клуб</em>
+                    </>
+                  )}
+                </h1>
+                <p>Выбери время и проверь свободные места в зале.</p>
+                <div aria-hidden="true" className="cs-signal">
+                  <i />
+                  <img src="/mark.svg" alt="" />
+                </div>
+              </header>
+              {search}
+              {!ok && (
+                <p role="alert" className="controls-warning">
+                  Параметры сброшены. Проверь дату и время начала.
+                </p>
+              )}
+              {current.q && (
+                <p className="cs-filter-label">По запросу «{current.q}»</p>
+              )}
               <Catalogue
                 filters={current}
                 adjacent={get("adjacent") === "yes"}

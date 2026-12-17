@@ -34,9 +34,6 @@
 .launch-actions,
 .launch-actions a,
 .group-size > div,
-.orbit-item,
-.orbit-text span,
-.mini-row,
 .orbit-actions > div:last-child,
 .catalogue-heading,
 .catalogue-heading a {
@@ -73,9 +70,7 @@
   font-style: normal;
   color: var(--blue);
 }
-.launch-title p,
-.orbit-text p,
-.orbit-actions p {
+.launch-title p {
   color: #bbccdf;
   margin: 9px 0 0;
   line-height: 1.4;
@@ -154,8 +149,7 @@
 .catalogue-heading a:hover {
   color: var(--blue);
 }
-.launch-actions svg,
-.orbit-text span {
+.launch-actions svg {
   color: var(--blue);
 }
 .team-stage {
@@ -180,112 +174,7 @@
   margin: 18px auto 0;
   color: var(--blue);
 }
-.catalogue-heading {
-  margin: 20px 0 18px;
-}
-.catalogue-heading h2 {
-  font-size: 23px;
-}
-.orbit-item {
-  background: linear-gradient(130deg, #142941e8, #091321f2);
-  border: 1px solid #b1ddff2a;
-  gap: clamp(18px, 2.6vw, 44px);
-  padding: 16px;
-  border-radius: 21px;
-}
-.orbit-image {
-  position: relative;
-  width: 32%;
-  height: 238px;
-  overflow: hidden;
-  border-radius: 13px;
-  background: radial-gradient(ellipse at 44% 80%, #3fc2ec, #10325b 85%);
-}
-.orbit-image img {
-  width: 100%;
-  height: 118%;
-  position: absolute;
-  top: 7%;
-  left: 5%;
-  object-fit: contain;
-}
-.orbit-image span {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  border-radius: 8px;
-  background: #091623df;
-  color: #b0edff;
-  font-size: 12px;
-  padding: 7px 10px;
-}
-.orbit-text span {
-  font-size: 14px;
-  gap: 5px;
-  margin-bottom: 9px;
-}
-.orbit-text h2 {
-  font-size: 34px;
-}
-.orbit-text p,
-.orbit-actions p {
-  font-size: 14px;
-}
-.mini-row {
-  gap: 5px;
-  margin-top: 22px;
-}
-.mini-row i {
-  display: block;
-  width: 17px;
-  height: 13px;
-  border: 1px solid var(--blue);
-  background: #87ddff30;
-  border-radius: 3px;
-}
-.mini-row i:nth-child(5) {
-  margin-right: 8px;
-}
-.mini-row .used {
-  background: #4e5b73;
-  border-color: #778599;
-}
-.orbit-actions {
-  margin-left: auto;
-  padding: 18px;
-  text-align: right;
-}
-.orbit-actions b {
-  font-size: 30px;
-  letter-spacing: -0.04em;
-}
-.orbit-actions > div:last-child {
-  margin-top: 27px;
-  gap: 9px;
-}
-.orbit-actions .soft {
-  padding-inline: 14px;
-}
 @media (max-width: 1040px) {
-  .orbit-item {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .orbit-image {
-    width: 100%;
-  }
-  .orbit-actions {
-    grid-column: 1/-1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    text-align: left;
-    padding: 0 4px 4px;
-  }
-  .orbit-actions > div:last-child {
-    margin-top: 0;
-  }
   .arena-start .collection {
     --pass-width: 27vw;
   }
@@ -352,30 +241,6 @@
   .team-stage .lineup {
     margin: 23px 0 30px;
   }
-  .orbit-item {
-    grid-template-columns: 1fr;
-  }
-  .orbit-image {
-    height: 200px;
-  }
-  .orbit-actions {
-    padding: 12px 0 0;
-    border-top: 1px solid var(--line);
-    display: block;
-  }
-  .orbit-actions > div:last-child {
-    margin-top: 15px;
-  }
-  .orbit-actions .btn:first-child {
-    flex: 1;
-  }
-  .orbit-actions b {
-    font-size: 24px;
-  }
-  .orbit-actions p {
-    display: inline;
-    margin-left: 12px;
-  }
   #header .city {
     max-width: calc(100vw - 286px);
   }
@@ -408,5 +273,337 @@
   }
   .tickets span {
     display: inline;
+  }
+}
+
+.orbit-results {
+  container: results / inline-size;
+  margin-bottom: 38px;
+}
+.catalogue-heading {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.catalogue-heading h2,
+.catalogue-heading button,
+.orbit-image p,
+.orbit-hardware,
+.orbit-hardware span,
+.orbit-capacity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.catalogue-heading h2 {
+  margin-right: auto;
+  font-weight: 760;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.catalogue-heading h2 b {
+  background: #9aceff18;
+  color: var(--blue);
+  font-size: 14px;
+  border-radius: 9px;
+  min-width: 28px;
+  padding: 4px;
+  text-align: center;
+}
+.catalogue-heading button,
+.catalogue-heading a {
+  padding: 10px 12px;
+  min-height: 42px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #bcd0e5;
+}
+.catalogue-heading button {
+  border: 1px solid #a7d3ff36;
+}
+.catalogue-heading button:hover,
+.catalogue-heading button[aria-pressed="true"] {
+  background: #96dfff19;
+  color: var(--blue);
+  border-color: #88ccee66;
+}
+.orbit-results button[aria-pressed="true"] svg {
+  fill: var(--blue);
+  color: var(--blue);
+}
+.orbit-item,
+.orbit-none {
+  border-radius: 23px;
+  background: linear-gradient(120deg, #192b42, #0d1726 78%);
+  border: 1px solid #b1ddff32;
+}
+.orbit-none {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 44px 20px;
+}
+.orbit-none > svg {
+  color: var(--blue);
+}
+.orbit-none h3 {
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 740;
+}
+.orbit-none p {
+  color: #b4c8de;
+  margin-bottom: 10px;
+}
+.orbit-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  gap: clamp(22px, 3cqw, 44px);
+  padding: 12px;
+  align-items: center;
+}
+.orbit-image {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 15px;
+  min-height: 246px;
+  align-self: stretch;
+  background:
+    radial-gradient(ellipse at 60% 46%, #4eabec99, transparent 80%),
+    url(/hall.svg) center/cover;
+}
+.orbit-image:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    #06111ff7 3%,
+    #081528ca 22%,
+    transparent 65%
+  );
+  z-index: -1;
+}
+.orbit-image img {
+  position: absolute;
+  right: 1%;
+  top: 5%;
+  height: 116%;
+  width: 96%;
+  object-fit: contain;
+  z-index: -2;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .orbit-image img {
+    transition: transform 0.45s ease-out;
+  }
+  .orbit-item:hover .orbit-image img {
+    transform: scale(1.045);
+  }
+}
+.orbit-image > span,
+.orbit-image > button {
+  position: absolute;
+  top: 14px;
+  background: #091623df;
+  border: 1px solid #cee4ff33;
+}
+.orbit-image > span {
+  left: 14px;
+  border-radius: 9px;
+  color: #b0edff;
+  font-size: 12px;
+  padding: 7px 11px;
+  font-weight: 640;
+}
+.orbit-image > button {
+  right: 14px;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-content: center;
+  z-index: 1;
+}
+.orbit-image > button:hover {
+  color: var(--blue);
+}
+.orbit-image > div {
+  position: absolute;
+  inset: auto 20px 20px;
+}
+.orbit-image h3 {
+  font-size: clamp(32px, 3.2cqw, 48px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.orbit-image a:hover {
+  color: var(--blue);
+}
+.orbit-image p {
+  margin-top: 10px;
+  color: #c7e6ff;
+  font-size: 14px;
+}
+.orbit-image p svg + svg,
+.orbit-image p svg:last-child {
+  margin-left: 10px;
+}
+.orbit-capacity {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.orbit-capacity b {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.orbit-capacity span {
+  font-size: 14px;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.mini-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin: 16px 0 10px;
+}
+.mini-row span {
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  font-size: 14px;
+  font-weight: 660;
+  background: #8fdcff10;
+  color: #b5e9ff;
+  border: 1px solid #91dfff52;
+  font-variant-numeric: tabular-nums;
+}
+.mini-row span[data-busy="true"] {
+  text-decoration: line-through;
+  background: #ffffff04;
+  border-color: #a7c6da21;
+  color: #93a0b1;
+}
+.orbit-adjacency {
+  color: #9ce5c9;
+  font-size: 14px;
+}
+.orbit-adjacency[data-warning="true"] {
+  color: #ffb3aa;
+}
+.orbit-hardware {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: #c3d5e9;
+  font-size: 13px;
+}
+.orbit-hardware span {
+  gap: 5px;
+}
+.orbit-hardware svg {
+  color: #92b6d5;
+}
+.orbit-actions {
+  border-left: 1px dashed #addfff38;
+  padding: 12px clamp(10px, 1.3cqw, 24px) 12px clamp(18px, 3cqw, 44px);
+}
+.orbit-actions b {
+  display: block;
+  font-size: 36px;
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+  margin: 8px 0;
+}
+.orbit-actions small,
+.orbit-actions p {
+  color: #b8cbe0;
+  font-size: 14px;
+}
+.orbit-actions > div:last-child {
+  gap: 9px;
+  margin-top: 24px;
+}
+.orbit-actions .soft {
+  padding-inline: 14px;
+}
+@container results (max-width:950px) {
+  .orbit-item {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 16px;
+  }
+  .orbit-actions {
+    grid-column: 1/-1;
+    border: none;
+    border-top: 1px dashed #addfff38;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0 0;
+  }
+  .orbit-actions b {
+    font-size: 28px;
+    margin: 2px 0;
+  }
+  .orbit-actions > div:last-child {
+    margin-top: 0;
+  }
+  .orbit-image {
+    min-height: 224px;
+  }
+}
+@container results (max-width:620px) {
+  .orbit-item {
+    grid-template-columns: 100%;
+    padding: 12px;
+    gap: 16px;
+  }
+  .orbit-image {
+    min-height: 194px;
+  }
+  .orbit-actions {
+    display: block;
+  }
+  .orbit-actions > div:first-child {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 4px;
+  }
+  .orbit-actions b {
+    grid-column: 2;
+    grid-row: 1/3;
+    text-align: right;
+    font-size: 25px;
+  }
+  .orbit-actions p,
+  .orbit-actions small {
+    font-size: 13px;
+  }
+  .orbit-actions > div:last-child {
+    margin-top: 14px;
+  }
+  .orbit-actions .btn:first-child {
+    flex: 1;
+    padding-inline: 8px;
+  }
+  .catalogue-heading a span {
+    display: none;
+  }
+  .catalogue-heading {
+    gap: 4px;
+  }
+  .catalogue-heading h2 {
+    font-size: 20px;
+  }
+  .catalogue-heading button {
+    font-size: 13px;
+    padding: 8px;
   }
 }

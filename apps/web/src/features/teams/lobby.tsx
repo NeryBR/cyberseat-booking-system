@@ -5,6 +5,8 @@ import { Finder } from "@/shared/search/controls";
 import { type Filters } from "@cyberseat/search";
 import {
   ArrowUpRight,
+  ArrowDown,
+  UserRoundSearch,
   Check,
   Copy,
   Crown,
@@ -124,6 +126,18 @@ export function Landing({
     if (guest)
       history.replaceState(null, "", location.pathname + location.search);
   }
+  function findMates() {
+    dialog.current?.close();
+    window.dispatchEvent(new CustomEvent("mates-search", { detail: game }));
+    const target = document.getElementById("mates-title");
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({
+      block: "start",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
   const url = room ? location.origin + "/players#join=" + room : "";
   return (
     <div className="stage team-stage">
@@ -134,7 +148,11 @@ export function Landing({
           <h1>
             Собери <em>своих</em>
           </h1>
-          <p>Найди места рядом для всей команды</p>
+          <p>
+            {size === 5
+              ? "Команда собрана. Выбери время игры."
+              : "Добавь друзей или найди игроков в клубе."}
+          </p>
         </div>
         <button
           type="button"
@@ -146,7 +164,7 @@ export function Landing({
           Пригласить<span> по ссылке</span>
         </button>
       </div>
-      <div className="lineup" aria-label="Состав команды">
+      <div id="squad-lineup" className="lineup" aria-label="Состав команды">
         {members.map((nick, i) => (
           <button
             key={i}
@@ -201,6 +219,13 @@ export function Landing({
           </button>
         ))}
       </div>
+      {size < 5 && (
+        <button className="squad-recruit" onClick={findMates}>
+          <UserRoundSearch size={17} />
+          {size === 4 ? "Найти пятого игрока" : "Найти тиммейтов"}
+          <ArrowDown size={15} />
+        </button>
+      )}
       <div className="configuration">
         <div className="status-row">
           <div className="party-count" aria-live="polite">
@@ -336,7 +361,19 @@ export function Landing({
             </button>
           )}
           {slot >= 0 && !members[slot] && !guest && (
-            <small>Ссылка работает только в этом браузере.</small>
+            <>
+              {" "}
+              <small>Ссылка работает только в этом браузере.</small>
+              <button
+                type="button"
+                className="squad-recruit"
+                onClick={findMates}
+              >
+                <UserRoundSearch size={17} />
+                Смотреть объявления
+                <ArrowDown size={15} />
+              </button>
+            </>
           )}
           {error && (
             <p className="controls-warning" role="alert">

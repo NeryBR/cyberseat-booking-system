@@ -10,6 +10,7 @@ import "@/shared/shell/squad.css";
 import "@/scenes/hall/hall.css";
 import "@/features/home/deck.css";
 import "@/features/catalogue/orbit.css";
+import "@/shared/search/discovery.css";
 
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3092"),

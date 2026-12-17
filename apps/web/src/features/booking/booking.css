@@ -362,3 +362,55 @@
     justify-self: start;
   }
 }
+.cs-pass {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px;
+  margin: 0 22px 22px;
+  border: 1px solid #90dbff66;
+  border-radius: 18px;
+  background:
+    linear-gradient(110deg, #10233ef7, #142945ba 55%, #22315788),
+    url(/summit.webp) center/cover;
+}
+.cs-pass h3 {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  margin: 14px 0 5px;
+}
+.cs-pass small {
+  display: block;
+  color: #c3d4ed;
+  margin-top: 18px;
+}
+.cs-pass > div:last-child {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  border-left: 1px dashed #bbdcff61;
+  padding-left: 28px;
+  font: 700 14px monospace;
+  letter-spacing: 0.2em;
+}
+.cs-pass svg {
+  border-radius: 10px;
+}
+@media (max-width: 620px) {
+  .cs-pass {
+    display: grid;
+    justify-content: stretch;
+    margin: 0 12px 12px;
+    padding: 16px;
+  }
+  .cs-pass > div:last-child {
+    border: 0;
+    border-top: 1px dashed #bbdcff61;
+    padding: 18px 0 0;
+  }
+  .cs-pass .room-kicker {
+    font-size: 11px;
+  }
+}
