@@ -1,62 +1,79 @@
-# Repository and Configuration Guide
+# Repository and configuration guide
 
-Prepared October 24, 2026. Task: [ECR-14](https://nerybr.youtrack.cloud/issue/ECR-14). Owner: Aibekuly Alibi. Design stage: the scaffold is present; application implementation is pending.
+[Project overview](../../README.md) · [Contributing](../../CONTRIBUTING.md) · [Verification](../../tests/README.md)
 
-## Architecture to directory map
+## Layout decision
 
-| Boundary | Path | Owner / rationale |
+Keep the Next.js and Expo applications in one repository. They release independently and have different React and platform dependencies. Each keeps its own npm lockfile. The [root scripts](../../package.json) delegate to the client folders and install no runtime libraries at the root.
+
+Both clients import one [TypeScript search module](../../packages/search/search.ts). The web alias and Metro watch folder resolve that source directly. A build needs the relevant app and the shared directory. A copy of the web folder alone is incomplete.
+
+| Earlier location | Current location | Purpose |
 |---|---|---|
-| HTTP transport | `backend/app/api/` | Domain owners agree routers and errors; routes delegate business decisions |
-| Common configuration and request contracts | `backend/app/core/` | Alibi and Nurali maintain the shared contract |
-| Shared database/transaction coordinator | `backend/app/db/` | Alibi coordinates all booking-affecting writers with Nurali |
-| Access and assignments | `backend/app/modules/identity/` | Nurali; owner/object and assigned-club checks |
-| Club and station records | `backend/app/modules/catalogue/` | Nurali, with Alibi on the shared schema |
-| Availability and reservation lifecycle | `backend/app/modules/booking/` | Alibi; operation identity, cancellation and conflict prevention |
-| Working hours and maintenance | `backend/app/modules/administration/` | Nurali; uses the shared write protocol |
-| Informational calendar | `backend/app/modules/events/` | Nurali provides server behaviour; Mansur provides interfaces |
-| Indicators and audit retrieval | `backend/app/modules/reporting/` | Nurali; documented denominators and committed records |
-| Shared schema revisions | `backend/migrations/` | Alibi and Nurali coordinate Alembic history |
-| App composition and screens | `frontend/src/app/`, `frontend/src/pages/` | Mansur; route/layout composition |
-| Domain interactions | `frontend/src/features/` | Mansur; feature state and user operations |
-| Browser transport and reusable UI | `frontend/src/shared/api/`, `frontend/src/shared/ui/` | Mansur, with backend contract coordination |
+| `frontend/trial/web` | [apps/web](../../apps/web/) | Next.js application and Chrome tests |
+| `frontend/trial/mobile` | [apps/mobile](../../apps/mobile/) | Expo application |
+| `frontend/trial/shared` | [packages/search](../../packages/search/) | City list, date and time defaults, validation and labels |
+| `backend` | [apps/api](../../apps/api/) | API design, migration plan and test strategy |
+| `frontend/src` and `frontend/tests` | [Initial web plan](initial-web-plan/) | Archived planning documents from the original scaffold |
 
-The module map follows [ECR-10](../diagrams/architecture.md). It is one modular monolith, not six server deployments. The shared database coordinator keeps booking and administrative operations consistent.
+The [October verification record](repository-verification.md) describes the original submission. Its dates, review evidence and counts are historical.
 
-## Verification locations
+## Dependency direction
 
-| Location | Intended evidence |
-|---|---|
-| `backend/tests/unit/` | Pure rules and validation helpers |
-| `backend/tests/integration/` | Actual PostgreSQL transactions/constraints and API effects |
-| `frontend/tests/` | Local component and frontend interaction checks |
-| `tests/e2e/` | Integrated browser journeys |
-| `tests/load/` | API load/contended workload definitions |
-| `tests/fixtures/` | Deterministic synthetic scenario descriptions and shared inputs |
-| `docs/testing/` | Agreed plan and intentionally curated executed evidence |
+- Route files compose features. Features own user actions and local state. A feature may consume another feature’s small public functions, such as the catalogue’s use of seat availability. Importing a screen to reuse a calculation couples their lifecycles.
+- The [3D scenes](../../apps/web/src/scenes/) receive selections and emit interactions. The same booking state drives the numbered buttons, so losing a WebGL context must not change ownership or pricing.
+- Platform code stays in the app that uses it. Shared search code is independent of React, WebGL, Expo, browser storage and the network. The [repository tests](../../tests/repository.test.mjs) check local Markdown links and scan TypeScript imports for violations.
+- The clients have no database access. When the [server](../../apps/api/README.md) is introduced, it will validate input, resolve the authenticated actor and enforce the club scope on each operation.
 
-No test suite has been implemented by this structure change. Test setup and runner configuration must arrive with the relevant implementation. Do not confuse a folder or a test plan with an executed result.
+## Target write path
 
-## Environment contract
+A player and a staff member may act on the same station. Reservation creation, cancellation, schedule changes and maintenance need one lock order and one transaction policy. Separate HTTP routes can still call the same coordinator.
 
-The root [`.env.example`](../../.env.example) lists intended names. It is not an active settings loader, a provisioned database account or a production configuration.
+```mermaid
+sequenceDiagram
+    participant C as Web or Expo
+    participant A as FastAPI
+    participant B as Booking service
+    participant D as PostgreSQL
+    C->>A: Station, interval, operation key
+    A->>B: Authenticated actor and validated input
+    B->>D: Begin transaction and claim owner plus key
+    alt Existing key with identical input
+        D-->>B: Original reservation
+        B-->>A: Replay original result
+    else Existing key with changed input
+        B-->>A: Reject key reuse
+    else New request
+        B->>D: Lock club and station, then recheck scope and schedule
+        alt Available and authorised
+            B->>D: Commit reservation, operation result and audit
+            B-->>A: Confirmed reservation
+        else Conflict or lost access
+            B->>D: Roll back
+            B-->>A: Conflict or access failure
+        end
+    end
+    A-->>C: Result of this operation
+```
 
-| Group | Keys | Boundary |
+If a response is lost, the client retains the operation key and reconciles the request before attempting another booking. The [database coordinator](../../apps/api/app/db/README.md) defines guard order. The [module map](../../apps/api/app/modules/README.md) assigns business rules. The [extension proposal](../../apps/api/extensions.md) covers group bookings, moderation, teammate posts and competitions.
+
+## Configuration
+
+The clients run without any environment file. The root [example](../../.env.example) records intended keys. It does not create accounts or automatically load settings into an app.
+
+| Setting | Consumer | Use |
 |---|---|---|
-| Server | `CYBERSEAT_ENV`, `API_HOST`, `API_PORT`, `CORS_ORIGINS`, `APP_SECRET_KEY` | Server only; validate settings when implemented |
-| PostgreSQL | `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` | Server only; passwords are placeholder text |
-| Integration tests | `TEST_DATABASE_NAME` | Must identify a separate disposable database; the name alone is not a safeguard |
-| Public client | `VITE_API_BASE_URL` | Intentionally public browser bundle configuration; never put secrets under this prefix |
+| `SITE_URL` | Next.js | Optional canonical origin, for example `http://127.0.0.1:3092`. Set before the build in the process environment or `apps/web/.env.local`. |
+| `TEST_PORT` | Browser checks | Local port of the already running app. Defaults to 3092. |
+| `CYBERSEAT_ENV`, `API_HOST`, `API_PORT`, `CORS_ORIGINS`, `APP_SECRET_KEY` | Planned API | Server configuration and explicit allowed client origins |
+| `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` | Planned API | PostgreSQL connection settings |
+| `TEST_DATABASE_NAME` | Planned integration runner | Separate disposable database. Verify isolation before setup. |
 
-Local `.env` and environment variants are ignored. `.env.example` files remain tracked. A frontend implementation must explicitly document its environment-loading location; Vite must not be assumed to read the repository-root `.env` when run from `frontend/`. The same explicit loading rule applies to the backend.
+Keep credentials out of Git and client bundles. Store only synthetic fixtures in the repository. Generated builds, Expo exports, browser profiles and local database files belong outside the committed source tree.
 
-## What gets committed
+## Implementation sequence
 
-Commit source, documentation, reviewed migrations, synthetic fixture inputs, example configuration, dependency manifests and lockfiles when introduced. Preserve Mermaid diagram sources and reviewed readable exports together.
+Review the ECR-12 schema before adding migrations. Establish authenticated single-station creation and cancellation under ECR-22, then add ECR-23 administrative operations against the same transaction protocol. Each workflow should switch to server authority explicitly. An unavailable API must never silently create a browser-only confirmation.
 
-Keep actual passwords/keys, local environments, installed dependencies, build output, caches, raw test output and local database backups out of commits. The root `.gitignore` implements these ordinary exclusions; it is not a claim that secrets scanning or an access review has been completed.
-
-## Team workflow and the next implementation
-
-See [CONTRIBUTING.md](../../CONTRIBUTING.md) and the [Pull Request template](../../.github/pull_request_template.md). Each participant uses their own account and references an ECR task. Shared schema/API/configuration changes require explicit coordination before another module depends on them.
-
-Next implementation work remains in ECR-12 (data model), ECR-21 (frontend), ECR-22 (booking/database) and ECR-23 (administration). Add only layers that have a real implementation; the current guide does not mandate empty services or generic repositories. ECR-17 owns access verification and final submission tagging.
+Check the [requirements](../requirements/booking-and-nfr.md) and [evaluation plan](../testing/verification-and-evaluation-plan.md) when changing these boundaries. The [original architecture views](../diagrams/architecture.md) retain their agreed scope.
