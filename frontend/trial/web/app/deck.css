@@ -1,0 +1,479 @@
+.arena-start .poster-label,
+.arena-start .poster-action {
+  display: flex;
+  align-items: center;
+}
+.arena-start .poster {
+  text-align: left;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 19px;
+  background: var(--hue);
+  box-shadow: 0 14px 24px #0407174a;
+  container-type: inline-size;
+  color: #fff;
+  outline-offset: 5px;
+}
+.arena-start .poster-0 {
+  --hue: #184bba;
+  --glare: #569fff;
+  --base: #081943;
+  --light: #86dfff;
+}
+.arena-start .poster-1 {
+  --hue: #6340b7;
+  --glare: #b99aff;
+  --base: #24154a;
+  --light: #e5beff;
+}
+.arena-start .poster-2 {
+  --hue: #b15219;
+  --glare: #ffae48;
+  --base: #3d180c;
+  --light: #ffdc72;
+}
+.arena-start .ink,
+.arena-start .speed-lines,
+.arena-start .poster:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.arena-start .ink {
+  background:
+    radial-gradient(
+      ellipse 109% 55% at 45% 52%,
+      var(--glare) 0%,
+      transparent 92%
+    ),
+    linear-gradient(157deg, var(--hue), var(--glare) 62%, var(--base));
+  z-index: -3;
+}
+.arena-start .speed-lines {
+  background:
+    linear-gradient(
+      116deg,
+      transparent 32%,
+      #ffffff12 32.2% 35%,
+      transparent 35.3% 68%,
+      #fff3 68.2% 68.7%,
+      transparent 69% 71%,
+      #ffffff24 71.4% 77%,
+      transparent 77.3%
+    ),
+    repeating-linear-gradient(116deg, transparent 0 3px, #03051f20 3px 4px)
+      no-repeat 18% top/22% 57%;
+  z-index: -2;
+}
+.arena-start .poster:after {
+  content: "";
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff35;
+  background: linear-gradient(transparent 56%, #06091526 67%, #080a16eb 100%);
+  z-index: 1;
+}
+.arena-start .poster-label {
+  justify-content: space-between;
+  position: relative;
+  margin: 7cqw 7cqw 0;
+  color: #fff9;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.arena-start .poster-label svg {
+  color: #fffd;
+}
+.arena-start .artwork {
+  position: absolute;
+  inset: 27% 0 -10%;
+  z-index: 0;
+}
+.arena-start .artwork img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.arena-start .poster-0 .artwork {
+  inset: 29% -5% -12% -2%;
+}
+.arena-start .poster-1 .artwork {
+  inset: 21% -3% -14% -6%;
+  mask-image: linear-gradient(transparent, black 18%);
+  mix-blend-mode: luminosity;
+}
+.arena-start .poster-1 img {
+  object-position: 63% 30%;
+  scale: 1;
+  filter: contrast(1.1) brightness(1.14);
+}
+.arena-start .poster-2 .artwork {
+  inset: 25% -2% -9%;
+}
+.arena-start .poster-action {
+  position: absolute;
+  bottom: 6.5%;
+  left: 7%;
+  right: 7%;
+  justify-content: space-between;
+  z-index: 2;
+}
+.arena-start .poster-action b {
+  font-size: clamp(14px, 5cqw, 19px);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+.arena-start .poster-action svg {
+  background: #10152ecc;
+  box-shadow: inset 0 0 0 1px #ffffff32;
+  border-radius: 12px;
+  padding: 10px;
+  width: 44px;
+  height: 44px;
+  backdrop-filter: blur(10px);
+}
+.arena-start .poster-label {
+  margin: 5cqw 6.5cqw 0;
+}
+.arena-start .poster-1 .artwork {
+  inset: 17% -2% -6%;
+  mask-image: linear-gradient(transparent 5%, black 28%);
+}
+.arena-start .poster-2 .artwork {
+  inset: 24% 0 -17% 12%;
+  rotate: -6deg;
+}
+.arena-start .poster-0 .artwork {
+  inset: 22% -9% -12% 5%;
+}
+.arena-start .poster-0 img,
+.arena-start .poster-2 img {
+  object-fit: contain;
+  object-position: 80% 40%;
+}
+.arena-start .poster-0 .artwork,
+.arena-start .poster-2 .artwork {
+  scale: 1.15;
+}
+.arena-start .poster-action b {
+  font-weight: 650;
+  font-size: 17px;
+}
+@media (max-width: 960px) {
+  .arena-start .poster-action b {
+    font-size: 14px;
+  }
+  .arena-start .poster-action svg {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+  }
+  .arena-start .poster-0 .artwork,
+  .arena-start .poster-2 .artwork {
+    inset: 20% -9% -9%;
+  }
+}
+@media (max-width: 720px) {
+  .arena-start .poster {
+    flex: 0 0 min(76vw, 300px);
+    scroll-snap-align: center;
+    aspect-ratio: 1.01;
+  }
+  .arena-start .poster-action svg {
+    height: 38px;
+    width: 38px;
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arena-start .poster {
+    animation: cs-enter 0.36s ease-out backwards;
+  }
+  .arena-start .poster-0 {
+    animation-delay: 0.09s;
+  }
+  .arena-start .poster-1 {
+    animation-delay: 0.14s;
+  }
+  .arena-start .poster-2 {
+    animation-delay: 0.19s;
+  }
+  .arena-start .poster,
+  .arena-start .artwork,
+  .arena-start .speed-lines {
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.74, 0.26, 1),
+      box-shadow 0.3s;
+  }
+}
+
+/* A set of three illustrated passes with a shared booking panel. */
+.arena-start .collection {
+  position: relative;
+  isolation: isolate;
+  --pass-width: clamp(228px, min(26.7vw, 39svh), 407px);
+  padding: clamp(48px, 7vh, 85px) 0 clamp(65px, 9vh, 105px);
+}
+.arena-start .collection:before,
+.arena-start .collection:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  z-index: -1;
+  width: 112%;
+  height: 47%;
+  border: 1px solid #89a7ff29;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-9deg);
+}
+.arena-start .collection:after {
+  transform: translate(-50%, -50%) rotate(-10deg);
+  height: 51%;
+  opacity: 0.54;
+}
+.arena-start .pack {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+}
+.arena-start .pack .poster {
+  display: block;
+  width: var(--pass-width);
+  flex: none;
+  aspect-ratio: 0.82;
+  position: relative;
+  transform-origin: 50% 80%;
+  box-shadow:
+    0 14px 32px #03061280,
+    0 3px 0 var(--base);
+  border-radius: 6.8cqi;
+  border-radius: clamp(16px, 1.6vw, 25px);
+  isolation: isolate;
+}
+.arena-start .pack .poster-0 {
+  z-index: 3;
+  translate: 0 -1.6%;
+  scale: 1.045;
+}
+.arena-start .pack .poster-1 {
+  rotate: -7deg;
+  translate: -3.3% 4.5%;
+}
+.arena-start .pack .poster-2 {
+  rotate: 7deg;
+  translate: 3.3% 4.5%;
+}
+.arena-start .pack .poster-label {
+  margin: 6.8cqw 7cqw 0;
+  color: #fff9;
+  font:
+    700 clamp(11px, 3.6cqw, 14px) ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+}
+.arena-start .pack .card-title {
+  position: relative;
+  display: block;
+  text-align: center;
+  transform: skewX(-9deg);
+  text-transform: uppercase;
+  font-size: 14.5cqw;
+  letter-spacing: -0.047em;
+  line-height: 1;
+  font-weight: 880;
+  z-index: 1;
+  margin: 3cqw 0 0;
+  text-shadow: 0 3px 15px #0b103133;
+}
+.arena-start .pack .poster-1 .card-title {
+  font-size: 12.85cqw;
+}
+.arena-start .pack .poster:after {
+  box-shadow:
+    inset 0 0 0 1px #effaff73,
+    inset 0 2px 0 #fff2,
+    inset 0 -3px 0 #a4d5ff29;
+  background: linear-gradient(transparent 55%, #04081b2a 75%, #03071be8 100%);
+}
+.arena-start .pack .poster-action {
+  inset: auto 7% 5%;
+  padding-top: 4%;
+  border-top: 1px dashed #ecf4ff66;
+  line-height: 1.1;
+}
+.arena-start .pack .poster-action b {
+  font-weight: 670;
+  font-size: clamp(14px, 5cqw, 19px);
+}
+.arena-start .pack .poster-action svg {
+  width: 12cqw;
+  height: 12cqw;
+  padding: 2.4cqw;
+  background: #10142eb5;
+  border-radius: 3cqw;
+}
+.arena-start .pack .poster-1 .artwork {
+  inset: 23% -3% -8%;
+}
+.arena-start .pack .poster-0 .artwork {
+  inset: 28% -4% -8% 2%;
+  scale: 1.1;
+}
+.arena-start .pack .poster-2 .artwork {
+  inset: 28% 0 -4%;
+  scale: 1.05;
+  rotate: 0deg;
+}
+.arena-start .pack .poster-0 img,
+.arena-start .pack .poster-2 img {
+  object-position: center;
+}
+.arena-start .foil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--shine, 50%) 28%,
+    #ffffff47,
+    transparent 45%
+  );
+  mix-blend-mode: screen;
+}
+.arena-start .spine,
+.arena-start .deck-switch {
+  display: none;
+}
+@media (min-width: 721px) and (hover: hover) {
+  .arena-start .pack .poster:hover,
+  .arena-start .pack .poster:focus-visible {
+    transform: none;
+    box-shadow:
+      0 25px 60px #0007,
+      0 0 0 2px var(--light);
+    color: white;
+  }
+  .arena-start .poster:hover .foil {
+    opacity: 1;
+  }
+  .arena-start .poster:hover .poster-action svg {
+    background: white;
+    color: var(--base);
+  }
+}
+@media (max-width: 960px) {
+  .arena-start .collection {
+    --pass-width: 27vw;
+  }
+}
+@media (max-width: 720px) {
+  .arena-start .collection {
+    padding: 28px 0 18px;
+    --pass-width: min(62vw, 34svh, 285px);
+  }
+  .arena-start .pack {
+    touch-action: pan-y;
+    aspect-ratio: auto;
+    height: calc(var(--pass-width) * 1.28);
+  }
+  .arena-start .pack .poster {
+    position: absolute;
+    rotate: none;
+    translate: 0;
+    scale: 1;
+    z-index: 3;
+  }
+  .arena-start .pack .poster.left,
+  .arena-start .pack .poster.right {
+    z-index: 1;
+    scale: 0.91;
+    filter: brightness(0.8);
+    translate: -29% 4%;
+    rotate: -9deg;
+  }
+  .arena-start .pack .poster.right {
+    translate: 29% 4%;
+    rotate: 9deg;
+  }
+  .arena-start .pack .poster:not(.face) :is(.card-title, .poster-label, .poster-action) {
+    visibility: hidden;
+  }
+  .arena-start .pack .poster:not(.face) .spine {
+    display: flex;
+    position: absolute;
+    z-index: 3;
+    top: 23px;
+    left: 6%;
+    writing-mode: vertical-rl;
+    gap: 10px;
+    align-items: center;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: clamp(11px, 3.1vw, 16px);
+    font-weight: 850;
+    rotate: 180deg;
+    text-shadow: 0 2px 8px #0a101b;
+  }
+  .arena-start .pack .poster.right .spine {
+    left: auto;
+    right: 6%;
+    rotate: none;
+  }
+  .arena-start .pack .poster-label svg {
+    width: 18px;
+    height: 18px;
+  }
+  .arena-start .deck-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 23px;
+  }
+  .arena-start .deck-switch button {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #ffffff09;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffff18;
+  }
+  .arena-start .deck-switch span {
+    min-width: 108px;
+    font-size: 15px;
+    text-align: center;
+    font-weight: 640;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arena-start .pack .poster {
+    transition:
+      translate 0.37s,
+      scale 0.37s,
+      rotate 0.37s,
+      box-shadow 0.24s,
+      filter 0.24s;
+  }
+  .arena-start .foil {
+    transition: opacity 0.3s;
+  }
+}
+@media(max-width:720px){
+.arena-start .collection{--pass-width:min(56vw,31svh,282px);padding-top:24px}
+.arena-start .pack .poster.left{translate:-26% 4%;rotate:-7deg}
+.arena-start .pack .poster.right{translate:26% 4%;rotate:7deg}
+.arena-start .pack .poster:not(.face) .spine{left:9%;top:18px}
+.arena-start .pack .poster.right .spine{left:auto;right:9%}
+.arena-start .deck-switch{margin-top:17px}
+}
+@media(min-width:721px){.arena-start .pack .poster-0{width:calc(var(--pass-width)*1.045);scale:1}}

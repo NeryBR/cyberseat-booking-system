@@ -1,0 +1,412 @@
+.arena-start {
+  position: relative;
+  isolation: isolate;
+}
+.mountains {
+  position: absolute;
+  inset: -88px 0 0;
+  z-index: -2;
+  background:
+    linear-gradient(#07132255, #05142950 36%, #06101eb3 65%, #060c16 95%),
+    url(/summit.webp) center center/cover;
+}
+.arena-start .collection {
+  --pass-width: clamp(220px, min(25.6vw, 35svh), 385px);
+  padding: clamp(36px, 5.6vh, 67px) 0 clamp(56px, 8vh, 86px);
+}
+.arena-start .pack .poster-0 {
+  --hue: #134579;
+  --glare: #38bbdf;
+}
+/* Keep the link geometry stable while the illustration follows the pointer. */
+.arena-start .pack .poster:is(:hover, :focus-visible) {
+  transform: none;
+}
+@media (hover: hover) and (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .arena-start .pack .poster:hover .artwork {
+    transform: perspective(780px) rotateX(var(--pitch, 0deg))
+      rotateY(var(--turn, 0deg)) scale(1.055);
+    transition: transform 0.16s ease-out;
+  }
+}
+.tickets,
+.launch-title,
+.launch-actions,
+.launch-actions a,
+.group-size > div,
+.orbit-item,
+.orbit-text span,
+.mini-row,
+.orbit-actions > div:last-child,
+.catalogue-heading,
+.catalogue-heading a {
+  display: flex;
+  align-items: center;
+}
+.tickets {
+  color: #d7e7fa;
+  justify-content: center;
+  width: 40px;
+  height: 44px;
+}
+.launch {
+  width: min(91%, 1130px);
+  margin: auto;
+  padding-bottom: 20px;
+}
+.launch-title,
+.group-size > div,
+.catalogue-heading {
+  justify-content: space-between;
+  gap: 12px;
+}
+.launch-title {
+  margin-bottom: 22px;
+}
+.launch-title h1 {
+  font-size: clamp(44px, 4.3vw, 68px);
+  font-weight: 820;
+  letter-spacing: -0.052em;
+  line-height: 1.02;
+}
+.launch-title em {
+  font-style: normal;
+  color: var(--blue);
+}
+.launch-title p,
+.orbit-text p,
+.orbit-actions p {
+  color: #bbccdf;
+  margin: 9px 0 0;
+  line-height: 1.4;
+}
+.group-size > div {
+  font-size: 14px;
+  color: #bbccdf;
+  gap: 8px;
+}
+.group-size strong {
+  color: var(--txt);
+}
+.group-size > div:last-child {
+  margin-top: 8px;
+}
+.group-size button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 52px;
+  height: 45px;
+  border-radius: 10px;
+  background: #101e30;
+  border: 1px solid #7495ba59;
+  color: #92aac4;
+}
+.group-size button.active {
+  background: linear-gradient(140deg, #215072, #12334f);
+  color: #99eaff;
+  border-color: #74dfff7a;
+}
+.group-size button span {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 750;
+  top: 44%;
+  translate: 0 -50%;
+}
+.launch .search {
+  background: linear-gradient(120deg, #14273e, #0b192b);
+  border-color: #9adeff3b;
+}
+@container (min-width:1001px) {
+  .launch .search.cs-search {
+    grid-template-columns: 1.42fr repeat(3, 1fr) auto;
+  }
+}
+@container (min-width:766px) and (max-width:1000px) {
+  .launch .search.cs-search {
+    grid-template-columns: repeat(3, 1fr) auto;
+  }
+}
+@container (max-width:765px) {
+  .launch .cs-search .btn {
+    grid-column: 2;
+    min-height: 45px;
+    padding-inline: 8px;
+  }
+  .launch .btn svg {
+    display: none;
+  }
+}
+.launch-actions {
+  justify-content: center;
+  gap: 30px;
+  margin: 21px 0 0;
+}
+.launch-actions a,
+.catalogue-heading a {
+  gap: 7px;
+  color: #afc9df;
+  font-size: 14px;
+  font-weight: 590;
+}
+.launch-actions a:hover,
+.catalogue-heading a:hover {
+  color: var(--blue);
+}
+.launch-actions svg,
+.orbit-text span {
+  color: var(--blue);
+}
+.team-stage {
+  min-height: auto;
+  padding-top: 26px;
+  position: relative;
+  isolation: isolate;
+}
+.team-stage .summit {
+  width: 100vw;
+  left: 50%;
+  translate: -50%;
+  height: calc(100% + 100px);
+}
+.team-stage .lineup {
+  margin: 34px 0 44px;
+}
+.team-stage .under {
+  margin-top: 16px;
+}
+.team-alert {
+  margin: 18px auto 0;
+  color: var(--blue);
+}
+.catalogue-heading {
+  margin: 20px 0 18px;
+}
+.catalogue-heading h2 {
+  font-size: 23px;
+}
+.orbit-item {
+  background: linear-gradient(130deg, #142941e8, #091321f2);
+  border: 1px solid #b1ddff2a;
+  gap: clamp(18px, 2.6vw, 44px);
+  padding: 16px;
+  border-radius: 21px;
+}
+.orbit-image {
+  position: relative;
+  width: 32%;
+  height: 238px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 44% 80%, #3fc2ec, #10325b 85%);
+}
+.orbit-image img {
+  width: 100%;
+  height: 118%;
+  position: absolute;
+  top: 7%;
+  left: 5%;
+  object-fit: contain;
+}
+.orbit-image span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border-radius: 8px;
+  background: #091623df;
+  color: #b0edff;
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.orbit-text span {
+  font-size: 14px;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+.orbit-text h2 {
+  font-size: 34px;
+}
+.orbit-text p,
+.orbit-actions p {
+  font-size: 14px;
+}
+.mini-row {
+  gap: 5px;
+  margin-top: 22px;
+}
+.mini-row i {
+  display: block;
+  width: 17px;
+  height: 13px;
+  border: 1px solid var(--blue);
+  background: #87ddff30;
+  border-radius: 3px;
+}
+.mini-row i:nth-child(5) {
+  margin-right: 8px;
+}
+.mini-row .used {
+  background: #4e5b73;
+  border-color: #778599;
+}
+.orbit-actions {
+  margin-left: auto;
+  padding: 18px;
+  text-align: right;
+}
+.orbit-actions b {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+.orbit-actions > div:last-child {
+  margin-top: 27px;
+  gap: 9px;
+}
+.orbit-actions .soft {
+  padding-inline: 14px;
+}
+@media (max-width: 1040px) {
+  .orbit-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .orbit-image {
+    width: 100%;
+  }
+  .orbit-actions {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    padding: 0 4px 4px;
+  }
+  .orbit-actions > div:last-child {
+    margin-top: 0;
+  }
+  .arena-start .collection {
+    --pass-width: 27vw;
+  }
+}
+@media (max-width: 960px) {
+  .mountains,
+  .team-stage .summit {
+    top: -68px;
+  }
+}
+@media (max-width: 720px) {
+  .arena-start .collection {
+    --pass-width: min(55vw, 30svh, 282px);
+    padding: 22px 0 18px;
+  }
+  .launch-title {
+    flex-direction: column;
+    align-items: start;
+    margin-bottom: 13px;
+  }
+  .launch-title h1 {
+    font-size: 35px;
+  }
+  .launch-title p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .group-size {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .group-size > div:first-child {
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .group-size > div:last-child {
+    margin: 0;
+    gap: 4px;
+  }
+  .group-size button {
+    width: clamp(34px, 10.6vw, 46px);
+    height: 42px;
+  }
+  .group-size button svg {
+    width: 25px;
+  }
+  .group-size button span {
+    font-size: 8px;
+  }
+  .launch-actions {
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+  .launch-actions a {
+    font-size: 12px;
+  }
+  .team-stage {
+    padding-top: 14px;
+  }
+  .team-stage .lineup {
+    margin: 23px 0 30px;
+  }
+  .orbit-item {
+    grid-template-columns: 1fr;
+  }
+  .orbit-image {
+    height: 200px;
+  }
+  .orbit-actions {
+    padding: 12px 0 0;
+    border-top: 1px solid var(--line);
+    display: block;
+  }
+  .orbit-actions > div:last-child {
+    margin-top: 15px;
+  }
+  .orbit-actions .btn:first-child {
+    flex: 1;
+  }
+  .orbit-actions b {
+    font-size: 24px;
+  }
+  .orbit-actions p {
+    display: inline;
+    margin-left: 12px;
+  }
+  #header .city {
+    max-width: calc(100vw - 286px);
+  }
+  #header .actions {
+    gap: 0;
+  }
+}
+@media (max-width: 405px) {
+  #header .word b {
+    display: none;
+  }
+  #header .city {
+    max-width: calc(100vw - 207px);
+  }
+}
+.tickets span {
+  display: none;
+}
+.tickets[aria-current],
+.tickets:hover {
+  color: #a3eaff;
+}
+@media (min-width: 1280px) {
+  .actions .tickets {
+    width: auto;
+    gap: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .tickets span {
+    display: inline;
+  }
+}

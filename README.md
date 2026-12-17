@@ -9,19 +9,19 @@ CyberSeat is a diploma project developed within the **Software Engineering** pro
 | Group | SE-2404 |
 | Supervisor | Myrzakerimova Alua |
 | Team members | Aibekuly Alibi, Akhmetov Nurali, Mansur Urynbassar |
-| Current stage | Analysis/design documentation and a documented implementation scaffold; application implementation is pending |
+| Current stage | ECR-21 · Working web and mobile prototypes. Backend design and integration are pending. |
 
 ## Project Overview
 
-CyberSeat is a proposed web-based system for finding esports centres, viewing the availability and specifications of gaming stations, and reserving visit intervals. The planned solution includes a visitor-facing interface, an administration panel, a server application, and a shared relational database.
+CyberSeat helps players plan a visit to a gaming club in Kazakhstan. A group of five, for example, needs five adjacent PCs with suitable equipment available for the same three hours. The project aims to combine that search with reservations, club administration and a way to find teammates at the same venue.
 
-The system is intended for visitors to PC and console gaming clubs, club administrators, and managers responsible for multiple venues.
+The [Next.js website](frontend/trial/web/) and [Expo app](frontend/trial/mobile/) share search rules. Both let players choose a city, start time, duration and group size. The website includes a test club in Almaty with a 3D seating plan, booking history, teammate listings and a four-team CS2 bracket. These features store data in the current browser. Club owners can preview a listing. See [Configuration and Local Execution](#configuration-and-local-execution) to run either client.
 
 ## Problem Statement and Aim
 
 When reservations are handled through phone calls, messaging applications, and separate spreadsheets, the displayed availability may differ from the actual schedule. Concurrent requests increase the risk of overlapping reservations, while fragmented records make utilisation analysis difficult.
 
-**Project aim:** to design, implement, and evaluate an information system that combines the search for available gaming stations, interval-based reservations, and club management with role-based access control.
+The project aims to design, implement, and evaluate an information system that combines the search for available gaming stations, interval-based reservations, and club management with role-based access control.
 
 The expected practical benefit is a reduction in manual reservation operations and improved schedule consistency. User needs and the suitability of the proposed interaction design will be evaluated through interviews and prototype assessment.
 
@@ -31,40 +31,46 @@ The expected practical benefit is a reduction in manual reservation operations a
 |---|---|
 | Guest | Browse the club catalogue, gaming-station specifications, and availability |
 | Registered visitor | Create and cancel personal reservations, view reservation history, and browse the event calendar |
-| Club administrator | Manage stations, schedules, reservations, unavailable intervals, events, and reports for assigned clubs |
-| System administrator | Manage clubs and administrator assignments |
+| Club administrator | Maintain club profiles, equipment, prices, stations, schedules, reservations, unavailable intervals, events, and reports for assigned clubs |
+| System administrator | Review new clubs and profile changes before publication, and manage administrator assignments |
 
 ### Primary User Flow
 
-**Select a club -> choose a date and time -> select an available station -> confirm the reservation -> view it in the personal account.**
+**Choose a city and time → enter group size → compare clubs → select stations on the floor plan → confirm → view the booking in the player account.**
+
+The prototype covers the search form and results screen. The remaining steps depend on a live catalogue and reservation service.
 
 Before confirmation, the server must recheck station availability. If a conflict is detected, the user is asked to select another station or time.
 
 Detailed visitor and administrator scenarios are documented in [User and Administrator Scenarios](docs/requirements/user-scenarios.md).
 
-### Planned User Interface
+### User Interface
 
-The principal planned screens are:
+| Area | Available in the prototype | Planned functionality |
+|---|---|---|
+| Club search | 20 cities, date and time controls, 1–6 hours and 1–5 players. Web search stores filters in the results URL. | Compare equipment, prices and live availability on a floor plan |
+| Player account | Web sign-in and registration layouts | Authentication, active bookings, cancellation and history |
+| Club management | Local web preview with address, amenities, zones, PC counts, equipment and hourly rates | Save changes, submit listings for review and manage schedules |
+| Moderation | Empty review queue on the website | Approve or return submissions and record decisions |
+| Community | Teammate and tournament sections on both clients | Voluntary club-specific recruitment posts, team registration and tournament results |
 
-- A club catalogue with filters for club, time, and station specifications.
-- A club page containing its address, equipment information, working hours, and floor layout.
-- Station selection and reservation confirmation.
-- A personal account containing active and previous reservations.
-- A tournament and event calendar.
-- Administrative schedule, station-management, event-management, and reporting screens.
-
-The interface is intended for desktop and mobile devices. Station statuses must be communicated through both text and colour. Forms and data views must provide distinct states for loading, validation errors, empty results, server failures, and connection loss.
+The website includes Russian and Kazakh drafts of the offer, terms, privacy and cookie policies. The [desktop preview](docs/ux/cyberseat-web-preview.jpg) shows the current search interface.
 
 ## Proposed Architecture
 
-The proposed solution follows a modular-monolith architecture with a separate web client, a server application exposing a REST API, and a relational database.
+The clients share TypeScript validation and display rules. The proposed FastAPI service would enforce permissions and coordinate reservation transactions in PostgreSQL. Dashed links show the planned integration.
 
 ```mermaid
 flowchart LR
-    Users["Visitors and administrators"] --> UI["Web interface<br/>React / TypeScript"]
-    UI --> API["REST API<br/>FastAPI"]
+    Players["Players"] --> Web["Next.js website"]
+    Players --> Mobile["React Native / Expo"]
+    Staff["Club and platform staff"] --> Web
+    Shared["Shared TypeScript search rules"] --> Web
+    Shared --> Mobile
+    Web -.-> API["Proposed FastAPI service"]
+    Mobile -.-> API
 
-    subgraph Server["Server modules"]
+    subgraph Server["Proposed server modules"]
         Access["Users and access control"]
         Clubs["Clubs and gaming stations"]
         Booking["Schedules and reservations"]
@@ -84,7 +90,7 @@ flowchart LR
     Reports --> DB
 ```
 
-The server is responsible for business rules, authorisation checks, and transactional operations. PostgreSQL provides data relationships and integrity constraints. The modular structure separates the team's areas of responsibility while preserving a single reservation-processing mechanism.
+Both clients should use the same reservation operation. The server must check the requested interval against working hours, maintenance and existing bookings within a transaction. For group bookings, all selected stations must be reserved together or released together.
 
 ### Principal Data Entities
 
@@ -102,21 +108,20 @@ The initial domain model includes a user, club, administrator assignment, gaming
 
 Protection against conflicting reservations is planned at the transaction and database-constraint levels. A preliminary availability check in the user interface is not the sole protection mechanism.
 
-## Proposed Technology Stack
+## Technology Stack
 
-| Component | Technologies |
-|---|---|
-| Web interface | React, TypeScript, Vite |
-| Server application | Python, FastAPI, Pydantic |
-| Database | PostgreSQL |
-| Data access and migrations | SQLAlchemy, Alembic |
-| Server-side testing | Pytest |
-| Interface testing | Vitest, Testing Library, Playwright |
-| Load testing | k6 |
-| Application environment | Docker Compose |
-| Version control and task management | GitHub, YouTrack |
+| Component | Technologies | Status |
+|---|---|---|
+| Web interface | Next.js 16, React 19, TypeScript, Tailwind CSS 4, custom CSS, Framer Motion | Running prototype |
+| Mobile application | React Native, Expo SDK 58, TypeScript | Android bundle exported |
+| Shared search logic | TypeScript, Node.js test runner | Used by both clients |
+| Server application | Python, FastAPI, Pydantic | Proposed |
+| Database and migrations | PostgreSQL, SQLAlchemy, Alembic | Proposed |
+| Server and load testing | Pytest, k6 | Planned |
+| Integrated environment | Docker Compose | Planned |
+| Version control and task management | GitHub, YouTrack | In use |
 
-The technology choices remain subject to the documented comparison of alternatives and may be refined during the design stage.
+The earlier design documents discuss Vite. The current website uses Next.js under `frontend/trial/web/`. The original `frontend/src/` directory preserves the initial implementation plan.
 
 ## Team Responsibilities
 
@@ -131,6 +136,8 @@ The following table defines the planned individual responsibilities and delivera
 Tasks are managed in the shared YouTrack project using the **ECR** prefix. Task identifiers are included in branch names, commit messages, and Pull Request descriptions to connect planned work with repository changes.
 
 ## Verification and Evaluation Overview
+
+The three [shared search tests](frontend/trial/shared/search.test.mjs) cover date boundaries, invalid inputs and Russian labels. Chrome checks covered ten viewport widths from 320 to 1440 pixels, search navigation, club preview and a missing page returning HTTP 404. Both clients passed TypeScript checks. The full system evaluation is planned below.
 
 | Area | Planned method | Evaluation criterion |
 |---|---|---|
@@ -148,33 +155,63 @@ Detailed metrics, test conditions, and baseline comparisons are maintained in th
 | Stage | Expected outcome |
 |---|---|
 | Initial evaluation by October 24, 2026 | Project justification, literature and existing-system reviews, requirements, architectural diagrams, UX prototype, and evaluation plan |
+| Frontend prototype (ECR-21) | Next.js web screens, Expo search interface and shared validation. Available in this branch. |
 | Application foundation | Data model, migrations, authentication, and the club and station catalogue |
 | Minimum viable product | Complete reservation workflow, personal account, initial administration panel, and overlap prevention |
 | Diploma-version development | Floor layout, event calendar, reporting, and audit log |
 | Final evaluation | Test results, refined interface, complete documentation, and a demonstrable system |
 
-Online payments, a loyalty programme, and hardware management are outside the mandatory project scope.
+Group invitations, teammate matching and tournament management extend the core reservation workflow. Online payments, a loyalty programme, and hardware management are outside the mandatory project scope.
 
 ## Start Here
 
-The repository contains design deliverables and a documented implementation scaffold. A runnable API, frontend, database schema and executable application tests have not been introduced yet.
+Start with [the client guide](frontend/trial/web/README.md) for the runnable version. The documents below cover the diploma requirements, implementation plans and evaluation criteria.
 
 | Your goal | Read first |
 |---|---|
 | Understand the project and find deliverables | [Documentation map](docs/README.md) and [PDF design dossier](docs/report/CyberSeat_Alibi_October24.pdf) |
 | Develop booking or the shared database | [Backend guide](backend/README.md), [booking requirements](docs/requirements/booking-and-nfr.md) and [transaction architecture](docs/diagrams/architecture.md) |
 | Develop administration, access, events or reports | [Server module map](backend/app/modules/README.md) |
-| Develop the visitor/admin interface | [Frontend guide](frontend/README.md) and [screen map](frontend/src/pages/README.md) |
+| Develop the visitor/admin interface | [Web screens](frontend/trial/web/app/), [mobile entry point](frontend/trial/mobile/App.tsx) and [shared filters](frontend/trial/shared/search.ts) |
 | Plan or implement verification | [System checks](tests/README.md), [backend checks](backend/tests/README.md) and [evaluation evidence](docs/testing/README.md) |
 | Make a team change | [Contribution guide](CONTRIBUTING.md) and [repository/configuration contract](docs/project/repository-guide.md) |
 
-## Configuration and Future Local Execution
+## Configuration and Local Execution
 
-The root [`.env.example`](.env.example) is a configuration contract with placeholders. No runtime reads it yet. Local `.env` files, credentials, dependencies, caches and generated test output are excluded by [`.gitignore`](.gitignore); `.env.example` remains versioned. Only intentionally public browser values may use the `VITE_` prefix.
+Use **Node.js 24** and npm. Run each command block from the repository root on the `codex/ECR-21-cyberseat-react` branch. Each client has its own lockfile. Neither client requires database credentials or sample records.
 
-The first implementation changes will add compatible dependency manifests and lockfiles, the FastAPI entry point, React client, PostgreSQL/Alembic setup and synthetic seeds. They must document tested setup/start/test commands in the relevant component README. Docker Compose remains the planned integrated environment. Do not assume `docker compose up`, an API address or an application test command works before that implementation is delivered.
+### Website
 
-Database design and implementation remain ECR-12/ECR-22; interface implementation remains ECR-21 and administrative implementation remains ECR-23.
+```sh
+npm ci --prefix frontend/trial/web
+npm run build --prefix frontend/trial/web
+npm start --prefix frontend/trial/web
+```
+
+Open [CyberSeat](http://127.0.0.1:3092/) or the [club owner preview](http://127.0.0.1:3092/preview/owner). For live updates during development, run `npm run dev --prefix frontend/trial/web` and use the address printed by Next.js. Set `SITE_URL` before building and starting the website to change the canonical origin and sitemap URLs.
+
+### Mobile Application
+
+```sh
+npm ci --prefix frontend/trial/mobile
+npm start --prefix frontend/trial/mobile
+```
+
+Use the Expo terminal to open the app on a compatible device or emulator.
+
+### Verification
+
+After installing both clients and building the website, run the following checks in a separate terminal.
+
+```sh
+node --experimental-strip-types --test frontend/trial/shared/search.test.mjs
+npm run typecheck --prefix frontend/trial/web
+npm run typecheck --prefix frontend/trial/mobile
+cd frontend/trial/mobile
+npx expo export --platform android --output-dir dist
+```
+
+The root [`.env.example`](.env.example) documents proposed server settings. Keep credentials and local environment files out of version control. Database design (ECR-12), booking services (ECR-22) and administration (ECR-23) remain separate work items.
 
 ## Project Resources
 
@@ -187,7 +224,7 @@ Database design and implementation remain ECR-12/ECR-22; interface implementatio
 
 ## Repository Structure
 
-Every scaffold directory contains a README explaining its purpose, owner and expected implementation. The detailed [repository guide](docs/project/repository-guide.md) maps these paths to the agreed architecture.
+The runnable clients and shared rules are under `frontend/trial/`. The detailed [repository guide](docs/project/repository-guide.md) maps these paths to the agreed architecture.
 
 ```text
 cyberseat-booking-system/
@@ -212,6 +249,10 @@ cyberseat-booking-system/
 |   |-- migrations/
 |   `-- tests/{unit,integration}/
 |-- frontend/
+|   |-- trial/
+|   |   |-- web/
+|   |   |-- mobile/
+|   |   `-- shared/
 |   |-- src/
 |   |   |-- app/
 |   |   |-- pages/
@@ -224,8 +265,9 @@ cyberseat-booking-system/
 
 | Directory | Purpose |
 |---|---|
-| `backend/` | Server application, migrations, and server-side tests |
-| `frontend/` | Visitor and administrator web interfaces |
+| `backend/` | Planned server modules, migrations and test structure |
+| `frontend/trial/` | Next.js website, Expo app and shared search logic |
+| `frontend/src/` | Original screen and component plans |
 | `tests/` | End-to-end and load-testing materials |
 | `docs/requirements/` | Requirements and acceptance criteria |
 | `docs/research/` | Literature review and comparison of existing systems |
@@ -237,4 +279,6 @@ cyberseat-booking-system/
 
 ## Current Limitations
 
-The repository currently contains analysis/design materials, an interactive local UX simulation and an implementation scaffold. The UX prototype simulates booking and recovery in browser memory; it is not connected to a backend. Module READMEs define responsibilities; they are not implemented services. No complete application, final test results, production deployment or verified runtime commands are claimed. Follow the documentation map and each deliverable's recorded review status. ECR-17 access checks and the final submission tag are separate from this structure change.
+The catalogue, teammate listings and tournament calendar start empty. Search validates dates in Kazakhstan time (UTC+5) and does not query live availability. The owner preview stores edits in memory until the page reloads. No submission reaches a moderator.
+
+Authentication, persistent bookings, payments and server-side conflict checks are pending. The earlier [UX simulation](docs/ux/) illustrates reservation scenarios separately. Android export confirms that the app bundles successfully. Physical device testing and end-to-end evaluation remain pending.

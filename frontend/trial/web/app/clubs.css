@@ -1,0 +1,413 @@
+/* Club catalogue and profile */
+.venue-card, .venue-page {
+  overflow-wrap: anywhere;
+}
+.venue-card a, .venue-page a { text-decoration: none; }
+.venue-card h3 a, .venue-contact-list a { color: inherit; }
+.venue-page [hidden] { display: none !important; }
+.venue-card {
+  display: flex;
+  flex-direction: column;
+}
+.venue-cover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 15px;
+  background: var(--light);
+}
+.venue-art, .venue-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.venue-art {
+  display: grid;
+  place-items: center;
+  color: #8497b9;
+  background: linear-gradient(116deg, #1b2435 20%, #202c41 20%, #202c41 24%, #1b2435 24%, #1b2435 26%, #202c41 26%, #202c41 30%, #1b2435 30%, #131923 85%);
+}
+.venue-art svg { stroke-width: 1.3; }
+.venue-caption, .venue-inline, .venue-ctas, .venue-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.venue-caption, .venue-inline {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.venue-caption {
+  margin: 14px 0 7px;
+  row-gap: 5px;
+}
+.venue-caption strong, .venue-zone strong {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 640;
+  white-space: nowrap;
+}
+.venue-card .sub { align-items: baseline; }
+.venue-card .sub svg { align-self: flex-start; margin-top: 2px; }
+.venue-caption h3, .venue-card .sub span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.venue-caption h3:focus-within { overflow: visible; -webkit-line-clamp: unset; }
+.venue-card .stats { margin-bottom: 2px; }
+.venue-card .chip {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.venue-actions {
+  margin-top: auto;
+  padding-top: 15px;
+  gap: 8px;
+}
+.venue-actions .btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px;
+  font-size: 14px;
+}
+.venue-actions .btn.soft { flex: 0 0 44px; }
+.venue-ctas { flex-wrap: wrap; }
+.venue-ctas .btn, .venue-page .btn { white-space: normal; text-align: center; }
+.venue-link, .venue-back, .venue-heart {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 560;
+}
+.venue-back {
+  min-height: 44px;
+  margin-bottom: 15px;
+  color: var(--muted);
+}
+.venue-back:hover, .venue-card h3 a:hover, .venue-contact-list a:hover { color: var(--blue); }
+.venue-link:hover { color: var(--txt); }
+.venue-heart {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  color: var(--txt);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.venue-heart:hover { background: var(--light); }
+.venue-heart[aria-pressed=true] svg { color: var(--blue); fill: var(--blue); }
+.venue-page {
+  padding-top: clamp(14px, 2vw, 34px);
+  --v-gap: clamp(24px, 3.4vw, 52px);
+  --v-pad: clamp(18px, 2.2vw, 34px);
+}
+.venue-page h1 {
+  line-height: 1.06;
+  font-size: clamp(35px, 4vw, 64px);
+  letter-spacing: -.055em;
+  font-weight: 810;
+}
+.venue-kicker {
+  color: var(--blue);
+  letter-spacing: .075em;
+  font-weight: 650;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.venue-intro, .venue-columns, .venue-editor, .venue-review-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--v-gap);
+}
+.venue-intro {
+  align-items: center;
+  padding-bottom: var(--v-gap);
+  margin-bottom: var(--v-gap);
+  border-bottom: 1px solid var(--line);
+}
+.venue-intro .venue-cover {
+  aspect-ratio: 1.65;
+  border-radius: 22px;
+}
+.venue-contact .venue-kicker { margin: 0; }
+.venue-contact h1 { margin-top: 8px; }
+.venue-contact-list, .venue-review-info {
+  display: grid;
+  gap: 11px;
+  color: #c7cfe1;
+  line-height: 1.45;
+}
+.venue-contact-list {
+  margin: 20px 0 24px;
+  font-size: 16px;
+}
+.venue-contact-list > *, .venue-review-info p, .venue-no-results {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.venue-contact-list .ico, .venue-review-info .ico { color: var(--blue); }
+.venue-rate { margin-bottom: 15px; color: var(--muted); }
+.venue-rate b { color: var(--txt); font-size: 24px; letter-spacing: -.04em; }
+.venue-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--v-gap);
+}
+.venue-prose, .venue-location p {
+  margin-top: 15px;
+  white-space: pre-line;
+  color: #c6cede;
+  line-height: 1.6;
+}
+.venue-amenities {
+  list-style: none;
+  margin: 20px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  gap: 9px;
+}
+.venue-amenities li, .venue-symbol, .venue-badge {
+  background: #a6c3ff10;
+  border-radius: 9px;
+  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+.venue-amenities .ico, .venue-symbol { color: var(--blue); }
+.venue-zones { margin-top: 8px; }
+.venue-zone {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 15px;
+  align-items: center;
+  padding: 18px 0;
+}
+.venue-zone + .venue-zone { border-top: 1px solid var(--line); }
+.venue-symbol { padding: 12px; }
+.venue-zone h3 { font-size: 18px; }
+.venue-zone p, .venue-zone small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.venue-location, .venue-panel {
+  padding: var(--v-pad);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+.venue-location .venue-link { margin-top: 17px; }
+#venue-show-map, #venue-map { width: 100%; margin-top: 19px; }
+#venue-map { height: clamp(270px, 31vw, 410px); border-radius: 12px; overflow: hidden; }
+
+/* Club owner and review queue */
+.venue-mast { margin: 12px 0 var(--v-gap); gap: 20px; }
+.venue-editor, .venue-review-main {
+  grid-template-columns: minmax(0, 1.9fr) minmax(284px, 1fr);
+  gap: 22px;
+}
+.venue-editor { grid-template-rows: max-content 1fr; }
+.venue-editor fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.venue-edit-fields {
+  grid-area: 1 / 1 / 3 / 2;
+  gap: 22px;
+}
+.venue-status, .venue-review-info { grid-area: 1 / 2; }
+.venue-status {
+  display: grid;
+  gap: 15px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #c6cede;
+}
+.venue-panel h2 { font-size: clamp(21px, 1.8vw, 28px); color: var(--txt); }
+.venue-submit {
+  grid-area: 2 / 2;
+  display: grid;
+  gap: 12px;
+  position: sticky;
+  top: 20px;
+}
+.venue-fields {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.venue-full { grid-column: 1 / -1; }
+.venue-page label {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  font-size: 14px;
+  color: #d4dcee;
+  font-weight: 530;
+  line-height: 1.4;
+}
+.venue-page input:not([type=checkbox]), .venue-page textarea {
+  display: block;
+  color-scheme: dark;
+  color: var(--txt);
+  font: inherit;
+  font-weight: 450;
+  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  background: #0f131b;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid #ffffff20;
+  outline-offset: 2px;
+}
+.venue-page textarea { resize: vertical; }
+.venue-page input::placeholder, .venue-page textarea::placeholder { color: #8893aa; }
+.venue-page input:disabled, .venue-page textarea:disabled { opacity: .82; }
+.venue-help, .venue-page label small, .venue-seat-count {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 430;
+}
+.venue-panel > .venue-help { margin-top: 8px; }
+.venue-fields > .venue-help { margin-top: -6px; }
+.venue-form-zone legend {
+  padding: 0;
+  margin-top: 24px;
+  font-weight: 650;
+  color: var(--blue);
+}
+#venue-zone-list { padding-top: 24px; }
+.venue-form-zone .venue-fields { margin-top: 14px; }
+.venue-form-zone .venue-inline { min-height: 44px; margin: 8px 0 15px; }
+.venue-remove {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 530;
+  font-size: 14px;
+  color: #f1adab;
+}
+.venue-page .venue-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 5px;
+  cursor: pointer;
+}
+.venue-consent input {
+  margin: 1px 0;
+  flex: 0 0 19px;
+  height: 19px;
+  accent-color: var(--blue);
+}
+.venue-error { color: #ffb5b8; font-size: 14px; }
+.venue-badge { font-size: 13px; width: fit-content; padding: 6px 10px; color: var(--muted); }
+.venue-badge[data-state=approved] { color: var(--green); background: #88dfbc12; }
+.venue-badge[data-state=pending] { color: #ffdda4; background: #ffdda411; }
+.venue-badge[data-state=rejected], .venue-feedback {
+  color: #ffbfbc;
+  background: #ffbfbc0c;
+}
+.venue-feedback { padding: 14px; border-radius: 12px; white-space: pre-line; }
+.venue-page form[aria-busy] .btn { cursor: progress; }
+.venue-reservations { margin-top: var(--v-gap); }
+.venue-no-results, .venue-reservation {
+  padding: 22px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.venue-reservation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) auto 148px;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.venue-reservation strong, .venue-reservation h3 { color: var(--txt); font-weight: 610; }
+.venue-booking-detail p { margin-top: 4px; }
+.venue-reservation > :last-child { justify-self: end; }
+.venue-review-main { grid-template-rows: auto 1fr; }
+.venue-review-info {
+  grid-row: 1 / 3;
+  font-size: 14px;
+}
+.venue-review-info .venue-cover { margin-bottom: 8px; }
+.venue-review-main .venue-zone:last-child { padding-bottom: 0; }
+.venue-review-form {
+  display: grid;
+  gap: 17px;
+  padding-top: 23px;
+  margin-top: 23px;
+  border-top: 1px solid var(--line);
+}
+.venue-review-form .venue-ctas { justify-content: flex-end; }
+.venue-history { border-bottom: 1px solid var(--line); padding-bottom: 17px; }
+.venue-history .venue-feedback { margin-top: 12px; }
+.venue-history strong { margin-right: auto; }
+
+@media (max-width: 1120px) {
+  .venue-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .venue-intro .venue-ctas .btn { padding-inline: 13px; }
+  .venue-editor, .venue-review-main { gap: 16px; }
+}
+@media (max-width: 840px) {
+  .venue-columns, .venue-editor, .venue-review-main { grid-template-columns: minmax(0, 1fr); }
+  .venue-editor, .venue-review-main { grid-template-rows: auto; }
+  .venue-intro { align-items: start; }
+  .venue-contact-list { font-size: 15px; margin-block: 14px; }
+  .venue-contact .btn { flex: 1; }
+  .venue-status, .venue-submit, .venue-review-info, .venue-edit-fields { grid-area: auto; }
+  .venue-submit { position: static; }
+  .venue-status .venue-cover, .venue-review-info .venue-cover { max-width: 380px; }
+  .venue-reservation { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .venue-reservation .venue-booking-detail { grid-area: 2 / 1 / 3 / -1; }
+  .venue-reservation > strong { justify-self: end; }
+  .venue-reservation > :last-child { justify-self: start; }
+}
+@media (max-width: 690px) {
+  .venue-intro { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .venue-intro .venue-cover { aspect-ratio: 1.9; border-radius: 15px; }
+  .venue-status .venue-cover { max-width: 100%; }
+  .venue-back { margin-bottom: 9px; }
+  .venue-form-zone .venue-fields, .venue-fields { gap: 14px; }
+  .venue-review-form .venue-ctas .btn { flex-basis: 100%; }
+  .venue-zone { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .venue-symbol { display: none; }
+  .venue-page .btn.tiny { min-height: 44px; }
+  .venue-mast .venue-ctas { width: 100%; gap: 8px; }
+  .venue-mast .btn { flex: 1 0 auto; }
+}
+@media (max-width: 530px) {
+  .venue-fields { grid-template-columns: minmax(0, 1fr); }
+  .venue-contact .venue-ctas .btn { flex-basis: 100%; }
+  .venue-page .venue-help, .venue-page label small { font-size: 13px; }
+  .venue-zone h3 { font-size: 16px; }
+  .venue-zone small, .venue-zone strong { font-size: 13px; }
+  .venue-caption h3 { font-size: 19px; }
+}
