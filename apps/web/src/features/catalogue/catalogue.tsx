@@ -39,8 +39,8 @@ export function Catalogue({
   const [error, warn] = useState(false);
   const toggleSaved = () => {
     try {
-      if (saved) localStorage.removeItem(favoriteKey);
-      else localStorage.setItem(favoriteKey, "1");
+      if (saved) localStorage.removeItem(favoriteKey());
+      else localStorage.setItem(favoriteKey(), "1");
       setSaved(!saved);
       warn(false);
     } catch {
@@ -53,7 +53,7 @@ export function Catalogue({
     const refresh = () => {
       setBusy(occupiedSeats(from, end));
       try {
-        setSaved(localStorage.getItem(favoriteKey) === "1");
+        setSaved(localStorage.getItem(favoriteKey()) === "1");
       } catch {
         warn(true);
       }

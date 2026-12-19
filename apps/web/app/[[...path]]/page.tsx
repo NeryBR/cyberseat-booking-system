@@ -145,7 +145,6 @@ export default async function Page({ params, searchParams }: Props) {
         ) : register || path === "/login" || path === "/profile" ? (
           <AccountPreview
             city={city}
-            profilePage={path === "/profile"}
             register={register}
             owner={get("role") === "owner"}
           />

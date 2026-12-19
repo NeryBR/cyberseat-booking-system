@@ -80,6 +80,8 @@ const { chromium } = require("playwright-core"),
             start: Date.now() + 3600000,
             end: Date.now() + 7200000,
             id: crypto.randomUUID(),
+            profileId: JSON.parse(localStorage.getItem("cyberseat-profile-v1"))
+              .active,
             price: 2400,
             seats: [1, 2],
             cancelled: false,
@@ -96,7 +98,36 @@ const { chromium } = require("playwright-core"),
     await tab.waitForSelector('a.enter[href="/login"]');
     await tab.close();
     await p.reload();
-    await p.getByRole("button", { name: "Войти как Astra" }).click();
+    const nick = p.locator(".cs-fields [name=nick]");
+    assert.equal(await nick.inputValue(), "");
+    assert.equal(await p.getByText(/Astra/).count(), 0);
+    await p.click('a[href="/register"]');
+    await nick.fill("astra");
+    await p.click(".cs-fields form .btn");
+    await p.waitForSelector(".cs-fields [role=alert]");
+    await nick.fill("Storm");
+    await p.click(".cs-fields form .btn");
+    await p.waitForSelector('.cs-banner h1:has-text("Storm")');
+    await go("/bookings");
+    await p.waitForSelector(".visit-empty");
+    const slot = await p.evaluate(() =>
+      new Date(
+        JSON.parse(localStorage.getItem("orbit-bookings-v1"))[0].start +
+          5 * 3600000,
+      ).toISOString(),
+    );
+    await go(
+      "/club/orbit?date=" + slot.slice(0, 10) + "&time=" + slot.slice(11, 16),
+    );
+    await p.waitForSelector(".number-row button:disabled");
+    await go("/profile");
+    await p.getByRole("button", { name: "Выйти" }).click();
+    await p.waitForURL("**/login");
+    await nick.fill("Unknown");
+    await p.click(".cs-fields form .btn");
+    await p.waitForSelector(".cs-fields [role=alert]");
+    await nick.fill("astra");
+    await p.click(".cs-fields form .btn");
     await p.waitForSelector('.cs-banner h1:has-text("Astra")');
     await go("/bookings");
     await p.click(".visit summary");

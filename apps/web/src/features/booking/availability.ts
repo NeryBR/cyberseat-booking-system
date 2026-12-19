@@ -1,5 +1,6 @@
 export const rate = 1200;
 export type Visit = {
+  profileId?: string;
   id: string;
   start: number;
   end: number;

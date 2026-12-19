@@ -32,7 +32,8 @@ import "./seats.css";
 import { QRCodeSVG } from "qrcode.react";
 
 import { busy, findRow, rate, type Visit } from "./availability";
-import { KEY, load, saveVisits } from "./visits";
+import { scope } from "../identity/profiles";
+import { KEY, load, saveVisits, mine } from "./visits";
 const money = (n: number) => n.toLocaleString("ru-RU") + " ₸";
 const stamp = (n: number) => new Date(n + 5 * 3600000).toISOString();
 function interval(start: number, end: number) {
@@ -78,7 +79,8 @@ export function Booking({
     function refresh() {
       tick(Date.now());
       try {
-        reload(load());
+        const all = load();
+        reload(historyOnly ? all.filter(mine) : all);
         warn("");
       } catch {
         warn(issue);
@@ -100,7 +102,7 @@ export function Booking({
       window.removeEventListener("storage", refresh);
       window.removeEventListener("pageshow", refresh);
     };
-  }, []);
+  }, [historyOnly]);
   useEffect(() => {
     // A seat claimed in another tab must not reappear in our selection on cancellation.
     const unavailable = busy(visits, start, end);
@@ -152,7 +154,15 @@ export function Booking({
       return;
     }
     if (!chosen.length) return;
-    review({ id: "", start, end, price, seats: chosen, cancelled: false });
+    review({
+      profileId: scope().id,
+      id: "",
+      start,
+      end,
+      price,
+      seats: chosen,
+      cancelled: false,
+    });
   }
   async function commit() {
     if (saving || !pending) return;
@@ -160,12 +170,16 @@ export function Booking({
     function write() {
       if (!pending) return;
       const current = load();
+      if (!mine(pending)) {
+        note("Профиль изменился. Проверь выбор ещё раз.");
+        return;
+      }
       let updated: Visit[], message: string;
       if (pending.id) {
         const old = current.find((v) => v.id === pending.id);
-        if (!old || old.cancelled || old.end <= Date.now()) {
+        if (!old || !mine(old) || old.cancelled || old.end <= Date.now()) {
           note("Статус брони уже изменился.");
-          reload(current);
+          reload(historyOnly ? current.filter(mine) : current);
           return;
         }
         updated = current.map((v) =>
@@ -179,7 +193,7 @@ export function Booking({
         }
         const taken = busy(current, pending.start, pending.end);
         if (pending.seats.some((n) => taken.includes(n))) {
-          reload(current);
+          reload(historyOnly ? current.filter(mine) : current);
           select(pending.seats.filter((n) => !taken.includes(n)));
           note("Эти места уже заняты. Проверь выбор ещё раз.");
           return;
@@ -189,7 +203,7 @@ export function Booking({
       }
       saveVisits(updated);
       setTicketId(pending.id ? "" : updated[0].id);
-      reload(updated);
+      reload(historyOnly ? updated.filter(mine) : updated);
       select([]);
       note(message);
       warn("");
@@ -437,7 +451,10 @@ function Visits({
           <h1>
             Мои <em>брони</em>
           </h1>
-          <p>Тестовые брони хранятся только в этом браузере.</p>
+          <p>
+            Здесь видны брони текущего профиля. Без входа доступны гостевые
+            брони.
+          </p>
         </div>
         <a href="/club/orbit" className="btn soft">
           Выбрать ПК

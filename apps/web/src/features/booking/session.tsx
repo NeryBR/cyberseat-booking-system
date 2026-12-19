@@ -25,7 +25,7 @@ export function VenueActions({
   useEffect(() => {
     function sync() {
       try {
-        save(localStorage.getItem(favoriteKey) === "1");
+        save(localStorage.getItem(favoriteKey()) === "1");
       } catch {
         save(false);
       }
@@ -40,8 +40,8 @@ export function VenueActions({
   }, []);
   function toggle() {
     try {
-      if (saved) localStorage.removeItem(favoriteKey);
-      else localStorage.setItem(favoriteKey, "1");
+      if (saved) localStorage.removeItem(favoriteKey());
+      else localStorage.setItem(favoriteKey(), "1");
       save(!saved);
     } catch {
       report("Не удалось сохранить избранное в браузере.");

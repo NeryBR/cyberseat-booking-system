@@ -1,3 +1,4 @@
+import { scope } from "../identity/profiles";
 import { busy, type Visit } from "./availability";
 export const KEY = "orbit-bookings-v1";
 export function saveVisits(visits: Visit[]) {
@@ -21,14 +22,22 @@ export function load(): Visit[] {
     throw Error("Invalid data");
   return data;
 }
+export function mine(visit: Visit) {
+  const { id, original } = scope();
+  return (visit.profileId ?? original) === id;
+}
 export function readBookings(): Visit[] {
   try {
-    return load();
+    return load().filter(mine);
   } catch {
     return [];
   }
 }
 
 export function occupiedSeats(start: number, end: number) {
-  return busy(readBookings(), start, end);
+  try {
+    return busy(load(), start, end);
+  } catch {
+    return [];
+  }
 }

@@ -17,62 +17,31 @@ import {
 import { readBookings } from "../booking/visits";
 import "./identity.css";
 
-const key = "cyberseat-profile-v1";
-const games = ["CS2", "Dota 2", "Valorant", "PUBG", "Apex Legends", "Fortnite"];
-type Profile = {
-  signedOut: boolean;
-  nick: string;
-  owner: boolean;
-  games: string[];
-};
-function read(): Profile | null {
-  try {
-    const p = JSON.parse(localStorage.getItem(key) || "null");
-    if (typeof p?.nick === "string" && p.nick.trim() && Array.isArray(p.games))
-      return {
-        signedOut: p.signedOut === true,
-        nick: p.nick.slice(0, 20),
-        owner: p.owner === true,
-        games: games.filter((g) => p.games.includes(g)),
-      };
-  } catch {}
-  return null;
-}
+import {
+  read,
+  games,
+  signIn,
+  signOut,
+  saveProfile,
+  type Profile,
+} from "./profiles";
 function SessionButton({ profile }: { profile: Profile }) {
   const [error, warn] = useState(false);
-  const resume = profile.signedOut;
   return (
     <>
       <button
-        className={resume ? "btn" : "btn soft"}
+        className="btn soft"
         onClick={() => {
           try {
-            const current = read();
-            if (!current || current.nick !== profile.nick) {
-              location.reload();
-              return;
-            }
-            localStorage.setItem(
-              key,
-              JSON.stringify({ ...current, signedOut: !resume }),
-            );
-            location.replace(resume ? "/profile" : "/login");
+            signOut(profile.id);
+            location.replace("/login");
           } catch {
             warn(true);
           }
         }}
       >
-        {resume ? (
-          <>
-            <UserRound size={17} />
-            Войти как {profile.nick}
-          </>
-        ) : (
-          <>
-            <LogOut size={16} />
-            Выйти
-          </>
-        )}
+        <LogOut size={16} />
+        Выйти
       </button>
       {error && <p role="alert">Проверь доступ к хранилищу браузера.</p>}
     </>
@@ -93,8 +62,7 @@ function useProfile() {
   return profile;
 }
 export function AccountLink() {
-  const saved = useProfile();
-  const p = saved?.signedOut ? null : saved;
+  const p = useProfile();
   return (
     <a
       href={p ? "/profile" : "/login"}
@@ -110,55 +78,28 @@ export function AccountPreview({
   register,
   owner,
   city,
-  profilePage,
 }: {
   register: boolean;
   owner: boolean;
   city: string;
-  profilePage: boolean;
 }) {
   const p = useProfile();
-  const [edit, change] = useState(false);
+  const [edit, change] = useState<string | null>(null);
   if (p === undefined)
     return (
       <div className="cs-account" role="status">
         Загрузка профиля…
       </div>
     );
-  if (p?.signedOut)
-    return (
-      <div className="cs-account cs-sign">
-        <aside className="cs-cover" data-owner={p.owner}>
-          <div className="cs-eyebrow">
-            <img src="/mark.svg" width="30" alt="" />
-            CYBERSEAT
-          </div>
-          <strong>
-            До встречи <br />
-            <span>в игре</span>
-          </strong>
-        </aside>
-        <div className="cs-fields">
-          <h1>Вход в CyberSeat</h1>
-          <p>
-            Ты вышел из профиля. В этом браузере можно снова войти без пароля.
-            Брони доступны и без входа.
-          </p>
-          <SessionButton profile={p} />
-          <a className="btn soft" href="/">
-            На главную
-          </a>
-        </div>
-      </div>
-    );
-  if (p && !edit)
-    return <Dashboard profile={p} city={city} edit={() => change(true)} />;
+  if (p && edit !== p.id)
+    return <Dashboard profile={p} city={city} edit={() => change(p.id)} />;
   return (
     <Editor
       profile={p}
       owner={owner}
-      register={register || profilePage}
-      cancel={() => change(false)}
+      register={register}
+      key={p?.id ?? "guest"}
+      cancel={() => change(null)}
     />
   );
 }
@@ -198,26 +139,20 @@ function Editor({
               : "Вход в CyberSeat"}
         </h1>
         <p>
-          Профиль доступен только в этом браузере. Вход по почте пока не
-          подключён.
+          {setup
+            ? "Локальный профиль хранится в этом браузере. Используй уникальный ник."
+            : "Введи ник профиля, созданного в этом браузере. В демоверсии пароль не требуется."}
         </p>
         {setup ? (
           <form
             onSubmit={(e) => {
               e.preventDefault();
               const data = new FormData(e.currentTarget);
-              const nick = String(data.get("nick") || "").trim();
-              if (nick.length < 2) return warn("Введи хотя бы два символа.");
+              data.set("owner", String(club));
               try {
-                localStorage.setItem(
-                  key,
-                  JSON.stringify({
-                    nick,
-                    owner: club,
-                    games: data.getAll("game"),
-                  }),
-                );
-                location.assign("/profile");
+                const message = saveProfile(profile, data);
+                if (message) return warn(message);
+                location.replace("/profile");
               } catch {
                 warn("Разреши сохранение данных в браузере.");
               }
@@ -270,16 +205,51 @@ function Editor({
                 Отмена
               </button>
             )}
+            {!profile && (
+              <a className="btn soft" href="/login">
+                Уже есть профиль? Войти
+              </a>
+            )}
           </form>
         ) : (
-          <>
-            <a className="btn" href="/register">
-              Создать локальный профиль <ArrowRight size={18} />
+          <form
+            autoComplete="off"
+            onSubmit={(e) => {
+              e.preventDefault();
+              try {
+                if (
+                  !signIn(
+                    String(new FormData(e.currentTarget).get("nick") || ""),
+                  )
+                )
+                  return warn(
+                    "Профиль не найден в этом браузере. Проверь ник или создай профиль.",
+                  );
+                location.replace("/profile");
+              } catch {
+                warn("Проверь доступ к хранилищу браузера.");
+              }
+            }}
+          >
+            <label>
+              Никнейм
+              <input
+                name="nick"
+                autoComplete="off"
+                required
+                maxLength={20}
+                placeholder="Введи свой ник"
+                onChange={() => warn("")}
+              />
+            </label>
+            {error && <p role="alert">{error}</p>}
+            <button className="btn" type="submit">
+              Войти <ArrowRight size={18} />
+            </button>
+            <a className="btn soft" href="/register">
+              Создать профиль
             </a>
-            <a className="btn soft" href="/bookings">
-              Мои брони без входа
-            </a>
-          </>
+          </form>
         )}
       </div>
     </div>
@@ -370,7 +340,7 @@ function Dashboard({
           <h2>
             {completed.length} <small>завершено</small>
           </h2>
-          <p>Учитываются брони этого браузера.</p>
+          <p>Учитываются брони этого профиля.</p>
           <a className="btn soft" href="/bookings">
             Все брони <ArrowUpRight size={17} />
           </a>
