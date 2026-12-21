@@ -18,7 +18,7 @@ export function LegalDocument({
   const copy = kk ? doc.kk : doc;
   return (
     <div className="wrap legal-layout">
-      <nav className="legal-nav">
+      <nav className="legal-nav" lang={kk ? "kk" : "ru"}>
         {legal.map(([slug]) => (
           <a key={slug} href={"/legal/" + slug + (kk ? "?lang=kk" : "")}>
             {

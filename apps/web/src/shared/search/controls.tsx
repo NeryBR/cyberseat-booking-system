@@ -330,6 +330,27 @@ function Wheel({
       <div
         ref={ref}
         className="cs-wheel"
+        role="spinbutton"
+        tabIndex={0}
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={n - 1}
+        aria-valuenow={value}
+        onKeyDown={(event) => {
+          const targets: Record<string, number> = {
+            ArrowUp: value + 1,
+            ArrowDown: value - 1,
+            Home: 0,
+            End: n - 1,
+            PageUp: value + 5,
+            PageDown: value - 5,
+          };
+          if (!Object.hasOwn(targets, event.key)) return;
+          event.preventDefault();
+          const next = Math.max(0, Math.min(n - 1, targets[event.key]));
+          move(next);
+          change(next);
+        }}
         onScroll={(e) => {
           const el = e.currentTarget;
           change(
@@ -344,8 +365,8 @@ function Wheel({
         }}
       >
         {range(n).map((i) => (
-          <button
-            type="button"
+          <div
+            aria-hidden="true"
             key={i}
             className={i === value ? "is-active" : ""}
             onClick={() => {
@@ -354,7 +375,7 @@ function Wheel({
             }}
           >
             {pad(i)}
-          </button>
+          </div>
         ))}
       </div>
     </div>

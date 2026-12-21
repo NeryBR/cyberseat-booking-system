@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,6 +19,58 @@ export function Carousel() {
   const start = useRef([0, 0]),
     swipe = useRef(false);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
+  useEffect(() => {
+    // Some touch browsers suppress the compatibility click immediately after a swipe.
+    const link = links.current[active];
+    if (!link) return;
+    let tap: { x: number; y: number; time: number } | undefined;
+    function begin(e: TouchEvent) {
+      const point = e.touches[0];
+      tap =
+        e.touches.length === 1
+          ? { x: point.clientX, y: point.clientY, time: e.timeStamp }
+          : undefined;
+    }
+    function cancel() {
+      tap = undefined;
+    }
+    function moved(e: TouchEvent) {
+      const point = e.touches[0];
+      if (
+        !tap ||
+        e.touches.length !== 1 ||
+        Math.hypot(point.clientX - tap.x, point.clientY - tap.y) > 10
+      )
+        cancel();
+    }
+    function end(e: TouchEvent) {
+      const point = e.changedTouches[0],
+        initial = tap;
+      cancel();
+      if (
+        !initial ||
+        !e.cancelable ||
+        e.touches.length ||
+        e.timeStamp - initial.time > 450 ||
+        !matchMedia("(max-width:720px)").matches
+      )
+        return;
+      if (Math.hypot(point.clientX - initial.x, point.clientY - initial.y) > 10)
+        return;
+      e.preventDefault();
+      link?.click();
+    }
+    link.addEventListener("touchstart", begin, { passive: true });
+    link.addEventListener("touchmove", moved, { passive: true });
+    link.addEventListener("touchcancel", cancel);
+    link.addEventListener("touchend", end, { passive: false });
+    return () => {
+      link.removeEventListener("touchstart", begin);
+      link.removeEventListener("touchmove", moved);
+      link.removeEventListener("touchcancel", cancel);
+      link.removeEventListener("touchend", end);
+    };
+  }, [active]);
   function advance(step: number, focus = false) {
     const i = (active + step + cards.length) % cards.length;
     select(i);
