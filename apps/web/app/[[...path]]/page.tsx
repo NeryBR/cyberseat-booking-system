@@ -74,6 +74,9 @@ export default async function Page({ params, searchParams }: Props) {
   };
   const ok = valid(filters);
   const current = ok ? filters : { ...base, city, q: filters.q };
+  // Keep well-formed expired sessions visible so an old link cannot book defaults.
+  const requested = Date.parse(filters.date + "T" + filters.time + ":00+05:00");
+  const expired = !ok && requested <= Date.now() && valid(filters, requested - 1);
   const search = (
     <Finder
       today={today}
@@ -135,7 +138,13 @@ export default async function Page({ params, searchParams }: Props) {
         ) : events ? (
           <Cup />
         ) : path === "/club/orbit" || path === "/bookings" ? (
-          <Booking filters={current} historyOnly={path === "/bookings"} />
+          <Booking
+            filters={expired ? filters : current}
+            historyOnly={path === "/bookings"}
+            adjacentOnly={get("adjacent") === "yes"}
+            game={get("game").slice(0, 28)}
+            invalidLink={!ok && !expired}
+          />
         ) : doc ? (
           <LegalDocument doc={doc} path={path} kk={kk} />
         ) : path === "/preview/owner" ? (

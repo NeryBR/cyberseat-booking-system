@@ -17,10 +17,18 @@ function params(f: Filters) {
 export function VenueActions({
   filters,
   report,
+  adjacent,
+  game,
 }: {
   filters: Filters;
+  adjacent: boolean;
+  game: string;
   report: (text: string) => void;
 }) {
+  const back = params(filters);
+  if (filters.q) back.set("q", filters.q);
+  if (adjacent) back.set("adjacent", "yes");
+  if (game) back.set("game", game);
   const [saved, save] = useState(false);
   useEffect(() => {
     function sync() {
@@ -59,7 +67,7 @@ export function VenueActions({
   }
   return (
     <nav className="ob-links" aria-label="Действия с клубом">
-      <a href={"/clubs?" + params(filters)}>
+      <a href={"/clubs?" + back}>
         <ArrowLeft size={16} />
         Все клубы
       </a>
@@ -101,7 +109,7 @@ export function TimeStrip({
         Свободные места по часам
         <ChevronDown size={16} />
       </button>
-      {invalid && <p role="alert">Выбери время в будущем или другую дату.</p>}
+      {invalid && <p role="alert">Этот сеанс недоступен. Выбери время в будущем или другую дату.</p>}
       {open && (
         <>
           <p>Свободные ПК на весь сеанс. Выбери время начала.</p>

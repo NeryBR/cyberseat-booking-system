@@ -53,9 +53,15 @@ const list = (ns: number[]) => "ПК " + ns.map(pad).join(", ");
 export function Booking({
   filters,
   historyOnly,
+  adjacentOnly,
+  game,
+  invalidLink,
 }: {
   filters: Filters;
   historyOnly: boolean;
+  adjacentOnly: boolean;
+  game: string;
+  invalidLink: boolean;
 }) {
   const [f, change] = useState(filters),
     [visits, reload] = useState<Visit[]>([]),
@@ -73,6 +79,8 @@ export function Booking({
   const chosen = selected.filter((n) => !blocked.includes(n));
   const price = (chosen.length * rate * f.duration) / 60;
   const { today } = defaults(now || Date.parse(f.date + "T00:00:00+05:00"));
+  const [needsTime, requireTime] = useState(invalidLink);
+  const unavailableTime = needsTime || (!!now && !valid(f, now));
   const issue =
     "Не удалось прочитать или сохранить данные. Проверь доступ к хранилищу браузера.";
   useEffect(() => {
@@ -117,17 +125,27 @@ export function Booking({
     if (pending) dialog.current?.showModal();
     else dialog.current?.close();
   }, [pending]);
-  function set(patch: Partial<Filters>) {
+  function set(patch: Partial<Filters>, seats = chosen) {
     const updated = { ...f, ...patch };
     const s = Date.parse(updated.date + "T" + updated.time + ":00+05:00");
     const unavailable = busy(visits, s, s + updated.duration * 60000);
-    const keep = chosen.filter((n) => !unavailable.includes(n));
+    const keep = seats
+      .filter((n) => !unavailable.includes(n))
+      .slice(0, updated.players);
+    if (patch.date || patch.time) requireTime(false);
+    const url = new URL(location.href);
+    for (const key of ["date", "time", "duration", "players"] as const)
+      url.searchParams.set(key, String(updated[key]));
+    if (!needsTime || patch.date || patch.time)
+      window.history.replaceState(null, "", url);
     change(updated);
     select(keep);
     note(
-      keep.length !== chosen.length
-        ? "Часть ПК занята в это время. Выбери другие места."
-        : "",
+      seats === chosen && updated.players < chosen.length
+        ? "Число мест уменьшено. Проверь выбранные ПК."
+        : keep.length !== seats.length
+          ? "Часть ПК занята в это время. Выбери другие места."
+          : "",
     );
   }
   function pick(n: number) {
@@ -136,9 +154,17 @@ export function Booking({
       return;
     }
     note("");
-    if (chosen.includes(n)) select(chosen.filter((k) => k !== n));
-    else if (chosen.length >= 5) note("Можно выбрать до пяти мест за раз.");
-    else select([...chosen, n].sort((a, b) => a - b));
+    if (!chosen.includes(n) && chosen.length >= 5) {
+      note(
+        "При ручном выборе состав меняется вместе с числом выбранных мест за раз.",
+      );
+      return;
+    }
+    const seats = chosen.includes(n)
+      ? chosen.filter((k) => k !== n)
+      : [...chosen, n].sort((a, b) => a - b);
+    if (seats.length) set({ players: seats.length }, seats);
+    else select([]);
   }
   function adjacent() {
     const seats = findRow(f.players, blocked);
@@ -149,11 +175,11 @@ export function Booking({
       note("Нет такого количества соседних мест. Попробуй другой интервал.");
   }
   function confirm() {
-    if (!valid(f)) {
+    if (needsTime || !valid(f)) {
       note("Выбери будущее время в пределах 60 дней.");
       return;
     }
-    if (!chosen.length) return;
+    if (chosen.length !== f.players) return;
     review({
       profileId: scope().id,
       id: "",
@@ -177,8 +203,12 @@ export function Booking({
       let updated: Visit[], message: string;
       if (pending.id) {
         const old = current.find((v) => v.id === pending.id);
-        if (!old || !mine(old) || old.cancelled || old.end <= Date.now()) {
-          note("Статус брони уже изменился.");
+        if (!old || !mine(old) || old.cancelled || old.start <= Date.now()) {
+          note(
+            old && !old.cancelled && old.start <= Date.now()
+              ? "Сеанс уже начался. Обратись в клуб."
+              : "Статус брони уже изменился.",
+          );
           reload(historyOnly ? current.filter(mine) : current);
           return;
         }
@@ -240,13 +270,23 @@ export function Booking({
         <Visits visits={visits} now={now} cancel={review} />
       ) : (
         <>
-          <VenueActions filters={f} report={note} />
+          <VenueActions
+            filters={f}
+            report={note}
+            adjacent={adjacentOnly}
+            game={game}
+          />
           <VenueHero />
           <div id="reserve" className="booking-flow">
             <div className="session-title">
               <h2>Бронирование</h2>
               <span>{interval(start, end)} · UTC+5</span>
             </div>
+            {needsTime && (
+              <p role="alert">
+                Параметры ссылки недоступны. Выбери новую дату или время.
+              </p>
+            )}
             <div className="ob-tools">
               {options.map(([kind, title, Icon, value]) => (
                 <Menu
@@ -269,7 +309,7 @@ export function Booking({
                       return (
                         <Calendar
                           today={today}
-                          date={f.date}
+                          date={f.date < today ? today : f.date}
                           pick={(date) => {
                             set({ date });
                             close();
@@ -307,7 +347,11 @@ export function Booking({
                   }}
                 </Menu>
               ))}
-              <button className="btn soft" onClick={adjacent}>
+              <button
+                className="btn soft"
+                disabled={unavailableTime}
+                onClick={adjacent}
+              >
                 <Sparkles size={17} />
                 {f.players === 1 ? "Подобрать ПК" : "Подобрать рядом"}
               </button>
@@ -326,12 +370,15 @@ export function Booking({
             <section className="room-panel">
               <div className="room-kicker">
                 <Box size={16} />
-                Основной зал <span>{chosen.length} / 5</span>
+                Основной зал{" "}
+                <span>
+                  {chosen.length} / {f.players}
+                </span>
               </div>
               <h2>Выбери места</h2>
               <p>
-                Нажми на ПК в 3D-зале или на номер в ряду. Можно выбрать до пяти
-                мест.
+                Нажми на ПК в 3D-зале или на номер в ряду. При ручном выборе
+                состав меняется вместе с числом выбранных мест (до пяти).
               </p>
               {[0, 1].map((r) => (
                 <div className="number-row" key={r}>
@@ -384,7 +431,12 @@ export function Booking({
               </div>
               <button
                 className="btn"
-                disabled={!chosen.length || saving || !!error}
+                disabled={
+                  unavailableTime ||
+                  chosen.length !== f.players ||
+                  saving ||
+                  !!error
+                }
                 onClick={confirm}
               >
                 Забронировать
@@ -551,7 +603,12 @@ function Visits({
                       </span>
                     ))}
                   </div>
-                  {active(v) && (
+                  {active(v) && v.start <= now && (
+                    <p>
+                      Сеанс уже начался. По вопросам отмены обратись в клуб.
+                    </p>
+                  )}
+                  {active(v) && v.start > now && (
                     <button className="btn soft" onClick={() => cancel(v)}>
                       Отменить бронь
                     </button>
