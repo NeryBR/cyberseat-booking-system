@@ -269,6 +269,8 @@ export function Mates({
                       <button
                         type="button"
                         className="btn soft"
+                        key="cancel-delete"
+                        autoFocus
                         onClick={() => confirm("")}
                       >
                         Отмена

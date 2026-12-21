@@ -52,6 +52,7 @@ export function Cup() {
   const [team, draft] = useState<Team>(blank);
   const [tab, show] = useState<"teams" | "grid" | "rules">("teams");
   const [editing, edit] = useState<number | null>(-1);
+  const [original, remember] = useState<Team | null>(null);
   const [confirm, ask] = useState<number | null>(null);
   const [status, say] = useState("");
   const [error, report] = useState("");
@@ -78,10 +79,13 @@ export function Cup() {
       try {
         const data = read();
         set(data);
-        edit(data.teams.length ? null : -1);
         ask(null);
-        draft({ name: "", players: readRoster() || blank().players });
-        if (event) say("Состав турнира обновлён в другой вкладке.");
+        if (event) {
+          say("Состав турнира обновлён в другой вкладке.");
+        } else {
+          edit(data.teams.length ? null : -1);
+          draft({ name: "", players: readRoster() || blank().players });
+        }
       } catch {
         report(
           "Браузер не разрешает сохранить заявки. Проверь доступ к локальному хранилищу.",
@@ -97,7 +101,6 @@ export function Cup() {
       if (JSON.stringify(read()) !== JSON.stringify(cup)) {
         set(read());
         ask(null);
-        edit(null);
         report("Заявки изменились. Проверь список и повтори действие.");
         return false;
       }
@@ -130,6 +133,14 @@ export function Cup() {
   function submit(e: FormEvent) {
     e.preventDefault();
     if (editing === null || locked) return;
+    if (editing < 0 && teams.length >= 4) {
+      report("Все места заняты. Заявку можно отправить, когда освободится место.");
+      return;
+    }
+    if (editing >= 0 && JSON.stringify(teams[editing]) !== JSON.stringify(original)) {
+      report("Эту заявку изменили или удалили. Открой список и проверь состав.");
+      return;
+    }
     const entry = {
       name: team.name.trim(),
       players: team.players.map((p) => p.trim()),
@@ -574,6 +585,7 @@ export function Cup() {
                         <button
                           type="button"
                           onClick={() => {
+                            remember(t);
                             draft(t);
                             edit(i);
                             resetView();

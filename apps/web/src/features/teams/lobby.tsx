@@ -42,8 +42,10 @@ export function Landing({
   const [guest, visit] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null),
     field = useRef<HTMLInputElement>(null);
+  const originalNick = useRef("");
   const size = members.filter(Boolean).length;
   function show(i: number, team = members) {
+    originalNick.current = team[i] || "";
     edit(i);
     type(team[i] || "");
     mark(false);
@@ -104,7 +106,7 @@ export function Landing({
   function save(value: string) {
     const team = readRoster(room) || members;
     if (
-      team[slot] !== members[slot] ||
+      team[slot] !== originalNick.current ||
       (team[slot] !== "" && guest && slot === 2)
     ) {
       report("Состав изменился. Выбери место ещё раз.");
@@ -273,6 +275,7 @@ export function Landing({
       )}
       <dialog
         ref={dialog}
+        aria-labelledby="lobby-dialog-title"
         className="editor"
         onClose={() => report("")}
         onClick={(e) => {
@@ -281,7 +284,7 @@ export function Landing({
       >
         <div className="editor-in">
           <div className="dialog-top">
-            <h2>
+            <h2 id="lobby-dialog-title">
               {slot < 0
                 ? "Приглашение"
                 : members[slot]
