@@ -1,0 +1,75 @@
+.cs-visit-card {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 178px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  color: #f4f8ff;
+  background: #111c2b;
+  border: 1px solid #ffffff13;
+  border-radius: 18px;
+  container-type: inline-size;
+}
+.cs-visit-card h2,
+.cs-visit-content,
+.cs-visit-info span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cs-visit-card h2 {
+  margin: 0;
+  font-weight: 670;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.cs-visit-card h2 svg {
+  color: var(--blue);
+}
+.cs-visit-content {
+  flex: 1;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #b3c3d7;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.cs-visit-info {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cs-visit-info strong {
+  color: #f4f8ff;
+  font-weight: 620;
+  font-size: 17px;
+}
+.cs-visit-card svg {
+  flex: none;
+}
+.cs-visit-content .btn {
+  min-height: 44px;
+  padding: 12px 16px;
+  font-size: 14px;
+  background: var(--blue);
+  color: #0b1827;
+}
+.cs-visit-content .btn:hover {
+  background: #d3edff;
+}
+@container (max-width: 440px) {
+  .cs-visit-content .btn {
+    width: 100%;
+  }
+  .cs-visit-card h2 {
+    font-size: 19px;
+  }
+  .cs-visit-info {
+    font-size: 14px;
+  }
+}

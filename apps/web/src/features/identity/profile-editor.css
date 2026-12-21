@@ -1,0 +1,315 @@
+body:has(.edit-page) {
+  background: #080f1b;
+}
+.cs-account.edit-page {
+  width: min(1100px, 92%);
+  margin: 28px auto 100px;
+  --edge: 1px solid #ffffff17;
+}
+.edit-title,
+.edit-note,
+.edit-preview small,
+.edit-save {
+  display: flex;
+  align-items: center;
+}
+.edit-title {
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.edit-title h1 {
+  font-weight: 710;
+  letter-spacing: -0.045em;
+  font-size: clamp(22px, 3vw, 36px);
+  outline: none;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.edit-title button,
+.edit-picture label {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #172539;
+  border: var(--edge);
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.edit-page .cs-fields {
+  padding: 0;
+}
+.edit-page form {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 22px;
+  align-items: start;
+}
+.edit-portrait,
+.edit-data {
+  background: #111c2b;
+  border: var(--edge);
+  border-radius: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+.edit-landscape {
+  height: 180px;
+  background-position: center 52%;
+  background-size: cover;
+}
+.edit-preview {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 0 20px 25px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.edit-picture {
+  position: relative;
+  margin: -62px 0 12px;
+}
+.edit-picture .player-avatar {
+  width: 122px;
+  margin: 0;
+  border-color: #111c2b;
+}
+.edit-picture label {
+  position: absolute;
+  right: -4px;
+  bottom: 2px;
+  overflow: hidden;
+  border: 3px solid #111c2b;
+  color: var(--ink);
+  background: var(--blue);
+}
+.edit-picture input {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.edit-picture label:focus-within {
+  outline: 2px solid white;
+}
+.edit-preview strong {
+  font-size: 32px;
+  font-weight: 740;
+  letter-spacing: -0.04em;
+  max-width: 100%;
+}
+.edit-page small {
+  color: #a6b7ce;
+  font-size: 14px;
+  font-weight: 430;
+  line-height: 1.45;
+}
+.edit-preview small {
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.edit-preview p {
+  margin: 12px 0 0;
+  white-space: pre-line;
+  max-width: 100%;
+}
+.edit-art,
+.edit-data {
+  padding: clamp(18px, 2.3vw, 32px);
+}
+.edit-art {
+  padding-top: 22px;
+  border-top: var(--edge);
+}
+.edit-note {
+  font-size: 15px;
+  font-weight: 620;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.edit-note button {
+  color: var(--blue);
+  font-size: 14px;
+}
+.edit-art small + .edit-note {
+  margin: 22px 0 14px;
+}
+.edit-data .cs-roles {
+  background: #091321;
+  border-radius: 14px;
+  gap: 3px;
+  padding: 4px;
+  margin-bottom: 26px;
+}
+.edit-data .cs-roles button {
+  border: 0;
+  background: none;
+  min-height: 42px;
+  color: #a9bad1;
+}
+.edit-data .cs-roles button[aria-pressed="true"] {
+  background: #20364c;
+  color: #d2f2ff;
+}
+.edit-input {
+  display: block;
+  margin-bottom: 22px;
+}
+.edit-input small {
+  float: right;
+  font-size: 13px;
+}
+.edit-page .edit-input input,
+.edit-input textarea {
+  display: block;
+  background: #0a1422;
+  color: inherit;
+  width: 100%;
+  margin: 9px 0 0;
+  min-width: 0;
+  padding: 13px 15px;
+  font:
+    450 16px/1.5 Onest,
+    sans-serif;
+  border: 1px solid #304055;
+  border-radius: 11px;
+  resize: vertical;
+}
+.edit-input textarea {
+  min-height: 95px;
+}
+.edit-input textarea::placeholder {
+  color: #93a4bb;
+}
+.edit-input :is(input, textarea):focus {
+  outline: 1px solid var(--blue);
+}
+.edit-games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 7px;
+}
+.edit-data .edit-games label {
+  display: block;
+  margin: 0;
+  min-width: 0;
+}
+.edit-games input {
+  inset: 0;
+  margin: 0;
+  z-index: 1;
+}
+.edit-page .edit-games span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 48px;
+  background: #152235;
+  border-radius: 11px;
+  font-size: 14px;
+  padding: 9px 12px;
+  font-weight: 530;
+}
+.edit-games span img {
+  width: 17px;
+  height: 17px;
+  filter: invert(1);
+}
+.edit-games span svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.edit-data [role="alert"] {
+  color: #ffbcae;
+}
+.edit-save {
+  flex-direction: row-reverse;
+  gap: 22px;
+  border-top: var(--edge);
+  padding-top: 20px;
+}
+.edit-save button {
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.edit-page .edit-save .btn {
+  width: auto;
+  min-width: 150px;
+  margin: 0;
+}
+.edit-save button:last-child {
+  color: #bac9da;
+}
+.edit-save button:last-child:hover {
+  color: white;
+}
+@media (max-width: 1080px) {
+  .edit-games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .edit-page form {
+    grid-template-columns: 100%;
+    gap: 14px;
+  }
+  .cs-account.edit-page {
+    margin-top: 12px;
+  }
+  .edit-title {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .edit-landscape {
+    height: 124px;
+  }
+  .edit-picture .player-avatar {
+    width: 96px;
+  }
+  .edit-picture {
+    margin-top: -50px;
+  }
+  .edit-preview {
+    padding-bottom: 16px;
+  }
+  .edit-art {
+    padding-top: 16px;
+  }
+  .edit-art small + .edit-note {
+    margin-top: 14px;
+  }
+  .edit-preview strong {
+    font-size: 26px;
+  }
+  .edit-data .cs-roles button {
+    padding: 6px;
+    gap: 5px;
+  }
+  .edit-page .edit-games span {
+    padding: 8px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+@media (max-width: 390px) {
+  .edit-page .edit-games span {
+    font-size: 12px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .edit-games span svg:last-child:not(:first-child) {
+    display: none;
+  }
+  .edit-page .edit-save .btn {
+    min-width: 128px;
+  }
+  .edit-title h1 {
+    font-size: 21px;
+  }
+}

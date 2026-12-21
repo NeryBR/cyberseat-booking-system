@@ -1,0 +1,299 @@
+.games-box {
+  margin: 28px 0;
+  background: #101a2a;
+  border: var(--edge);
+  border-radius: 20px;
+  padding: 0 clamp(16px, 3vw, 32px);
+  color: #f4f8ff;
+}
+.games-top,
+.games-top > div,
+.games-shortcuts,
+.game-actions,
+.game-title,
+.game-picker button,
+.game-confirm,
+.game-or,
+.game-add,
+.game-handle a {
+  display: flex;
+  align-items: center;
+}
+.games-top,
+.games-top > div {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.games-top {
+  padding: 20px 0;
+  justify-content: space-between;
+}
+.games-box h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  font-weight: 670;
+  line-height: 1.2;
+}
+.game-logo {
+  filter: invert(1);
+  object-fit: contain;
+  flex: none;
+}
+.games-shortcuts button,
+.game-actions button,
+.game-title button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #bdcce0;
+  border-radius: 9px;
+  flex: none;
+}
+.games-shortcuts .game-logo {
+  width: 21px;
+  height: 21px;
+  opacity: 0.72;
+}
+.games-shortcuts button:hover,
+.game-actions button:hover,
+.game-title button:hover,
+.game-picker button:hover,
+.game-picker button:focus-visible {
+  background: #ffffff0d;
+  color: white;
+}
+.games-shortcuts button:hover img {
+  opacity: 1;
+}
+.game-add {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 15px;
+  gap: 8px;
+  min-height: 44px;
+  justify-content: center;
+}
+.game-add:hover {
+  color: white;
+}
+.game-row {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  grid-template-columns: 28px 150px 1fr 1.25fr 84px;
+  border-top: 1px solid #ffffff16;
+  padding: 18px 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.game-actions {
+  justify-content: end;
+}
+.game-handle a {
+  gap: 5px;
+  width: fit-content;
+  color: #c3e5ff;
+}
+.game-handle svg {
+  flex: none;
+}
+.game-handle a:hover {
+  text-decoration: underline;
+}
+.game-row small {
+  display: block;
+  font-size: 13px;
+  color: #a3b2c8;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.game-rank {
+  font-weight: 590;
+  font-variant-numeric: tabular-nums;
+}
+.games-box [role="alert"] {
+  color: #ffb9ae;
+}
+.games-box [role="alert"] button {
+  text-decoration: underline;
+}
+dialog.games-dialog {
+  width: min(440px, 94vw);
+  padding: 24px;
+  background: #111c2c;
+  color: inherit;
+  border: 1px solid #ffffff23;
+  border-radius: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 92dvh;
+}
+.game-title {
+  gap: 12px;
+  margin: -6px -8px 16px 0;
+}
+.game-title button:first-child {
+  margin-left: -10px;
+}
+.game-title button:last-child {
+  margin-left: auto;
+}
+.game-picker button {
+  width: 100%;
+  text-align: left;
+  gap: 16px;
+  min-height: 54px;
+  border-radius: 10px;
+  padding: 0 12px;
+}
+.game-picker button strong {
+  font-weight: 590;
+}
+.game-picker button small {
+  margin-left: auto;
+  color: #a4b4cb;
+  font-size: 13px;
+}
+.game-picker button svg:last-child {
+  color: #90a0b9;
+}
+.games-dialog footer {
+  border-top: 1px solid #ffffff14;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  color: #99abc2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.games-dialog form label {
+  display: block;
+  font-size: 15px;
+  font-weight: 540;
+}
+.games-dialog input {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: #091320;
+  border: 1px solid #35465e;
+  border-radius: 10px;
+  height: 48px;
+  padding: 0 12px;
+  font-size: 16px;
+  margin: 10px 0;
+}
+.games-dialog input::placeholder {
+  color: #8697b0;
+}
+dialog.games-dialog p {
+  font-size: 14px;
+  margin: 10px 0 18px;
+  overflow-wrap: anywhere;
+}
+.games-dialog .btn {
+  width: 100%;
+  white-space: normal;
+  gap: 10px;
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+}
+.game-confirm {
+  gap: 12px;
+}
+.game-confirm .btn:last-child {
+  background: #ffb0a4;
+  color: #331813;
+}
+.game-or {
+  gap: 14px;
+  margin: 20px 0;
+  font-size: 13px;
+  color: #9eafc4;
+}
+.game-or:before,
+.game-or:after {
+  content: "";
+  height: 1px;
+  background: #ffffff1a;
+  flex: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-spin {
+    animation: gaming-spin 1s linear infinite;
+  }
+}
+@keyframes gaming-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 780px) {
+  .games-top,
+  .games-top > div {
+    gap: 8px;
+  }
+  .games-top > div {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .game-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .game-handle,
+  .game-rank {
+    grid-column: 2/-1;
+  }
+  .game-rank:empty {
+    display: none;
+  }
+  .game-actions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (max-width: 600px) {
+  .games-box {
+    margin: 14px 0;
+    border-radius: 18px;
+  }
+  .games-top {
+    padding: 14px 0;
+  }
+  .games-shortcuts {
+    margin-left: -8px;
+  }
+  .game-add {
+    width: 100%;
+    background: #bce6ff0f;
+    border-radius: 10px;
+  }
+  .games-box h2 {
+    font-size: 19px;
+  }
+  dialog.games-dialog {
+    width: 100%;
+    max-width: none;
+    margin: auto auto 0;
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px max(22px, env(safe-area-inset-bottom));
+  }
+  .game-picker button {
+    gap: 11px;
+    padding: 0 5px;
+    min-height: 48px;
+  }
+  .game-confirm .btn {
+    padding: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .game-confirm {
+    flex-direction: column;
+  }
+  .game-title {
+    gap: 7px;
+  }
+}

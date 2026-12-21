@@ -12,6 +12,9 @@ export type Profile = {
   nick: string;
   owner: boolean;
   games: string[];
+  bio?: string;
+  avatar?: string;
+  cover?: string;
 };
 type Profiles = { active: string | null; profiles: Profile[] };
 const key = "cyberseat-profile-v1";
@@ -61,7 +64,31 @@ export function signIn(nick: string) {
   save({ ...data, active: found.id });
   return true;
 }
-export function saveProfile(current: Profile | null, form: FormData) {
+function mergeAppearance(
+  initial: Profile,
+  latest: Profile,
+  avatar: string,
+  cover: string,
+) {
+  const result = { avatar: latest.avatar, cover: latest.cover };
+  for (const key of ["avatar", "cover"] as const) {
+    const next = key === "avatar" ? avatar : cover;
+    const fallback = key === "avatar" ? "" : "mountains";
+    const before = initial[key] ?? fallback;
+    const stored = latest[key] ?? fallback;
+    if (before === next) continue;
+    if (stored !== before && stored !== next) return null;
+    result[key] = next;
+  }
+  return result;
+}
+const conflict = "Оформление изменилось в другой вкладке. Обнови страницу.";
+
+export function saveProfile(
+  current: Profile | null,
+  form: FormData,
+  appearance?: Pick<Profile, "avatar" | "cover">,
+) {
   const data = load();
   if ((current?.id ?? null) !== data.active)
     return "Профиль изменился в другой вкладке. Обнови страницу.";
@@ -73,7 +100,23 @@ export function saveProfile(current: Profile | null, form: FormData) {
     )
   )
     return "Этот ник уже используется в этом браузере. Введи другой ник или войди в профиль.";
+  const latest = data.profiles.find((p) => p.id === current?.id);
+  const merged =
+    current && latest && appearance
+      ? mergeAppearance(
+          current,
+          latest,
+          appearance.avatar ?? "",
+          appearance.cover ?? "mountains",
+        )
+      : appearance;
+  if (merged === null) return conflict;
   const profile = {
+    ...latest,
+    ...merged,
+    bio: String(form.get("bio") ?? current?.bio ?? "")
+      .trim()
+      .slice(0, 120),
     nick,
     id: current?.id ?? crypto.randomUUID(),
     owner: form.get("owner") === "true",
@@ -83,4 +126,16 @@ export function saveProfile(current: Profile | null, form: FormData) {
     active: profile.id,
     profiles: [...data.profiles.filter((p) => p.id !== profile.id), profile],
   });
+}
+
+export function setAppearance(initial: Profile, avatar: string, cover: string) {
+  const id = initial.id;
+  const data = load();
+  const current = data.profiles.find((p) => p.id === id);
+  if (!current || data.active !== id)
+    throw Error("Профиль изменился. Обнови страницу.");
+  const merged = mergeAppearance(initial, current, avatar, cover);
+  if (!merged) return conflict;
+  Object.assign(current, merged);
+  save(data);
 }
