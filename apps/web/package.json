@@ -8,8 +8,10 @@
     "start": "next start -H 127.0.0.1 -p 3092",
     "typecheck": "tsc --noEmit",
     "test": "node --test ../../packages/search/search.test.mjs tests/availability.test.mjs",
+    "test:gaming": "node --test tests/game-accounts.test.cjs tests/gaming-api.test.cjs",
     "test:cards": "node --test tests/carousel.test.cjs",
-    "test:browser": "node --test --test-concurrency=1 tests/carousel.test.cjs tests/routes.test.cjs tests/scenarios.test.cjs tests/profile.test.cjs tests/discovery.test.cjs tests/venue.test.cjs"
+    "test:browser": "node --test --test-concurrency=1 tests/carousel.test.cjs tests/routes.test.cjs tests/scenarios.test.cjs tests/profile.test.cjs tests/discovery.test.cjs tests/venue.test.cjs",
+    "test:qa": "node --test --test-concurrency=2 tests/*-qa.test.cjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "4",
