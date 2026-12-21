@@ -14,6 +14,12 @@ export default function Owner() {
     [photo],
   );
   const get = (key: string) => String(data?.get(key) || "");
+  const zoneFields = zones.map((i) => [
+    get("zone" + i),
+    get("spec" + i),
+    get("count" + i) + " ПК",
+    get("price" + i) + " ₸/ч",
+  ]);
   return (
     <div className="wrap panel slim wide-form cs-owner">
       <section hidden={!data}>
@@ -58,14 +64,8 @@ export default function Owner() {
               name: get("name"),
               address: get("address"),
               about: get("about"),
-              zones: zones.map((i) =>
-                [
-                  get("zone" + i),
-                  get("spec" + i),
-                  get("count" + i) + " ПК",
-                  get("price" + i) + " ₸/ч",
-                ].join(" · "),
-              ),
+              zoneFields,
+              zones: zoneFields.map((fields) => fields.join(" · ")),
             }}
           />
         )}
@@ -90,9 +90,32 @@ export default function Owner() {
         </p>
         <form
           className="formgrid"
+          onInput={(e) => {
+            const field = e.target;
+            if (
+              field instanceof HTMLInputElement ||
+              field instanceof HTMLTextAreaElement
+            )
+              field.setCustomValidity("");
+          }}
           onSubmit={(e) => {
             e.preventDefault();
-            preview(new FormData(e.currentTarget));
+            const form = e.currentTarget;
+            const values = new FormData(form);
+            for (const field of form.querySelectorAll<
+              HTMLInputElement | HTMLTextAreaElement
+            >("input[required], textarea[required]")) {
+              const value = field.value.trim();
+              if (!value) {
+                field.setCustomValidity(
+                  "Заполни поле. Одних пробелов недостаточно.",
+                );
+                field.reportValidity();
+                return;
+              }
+              values.set(field.name, value);
+            }
+            preview(values);
             window.scrollTo(0, 0);
           }}
         >

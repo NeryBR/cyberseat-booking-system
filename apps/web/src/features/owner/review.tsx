@@ -7,10 +7,28 @@ type Listing = {
   address: string;
   about: string;
   zones: string[];
+  zoneFields?: string[][];
 };
 type Entry = Listing & { id: string; stage: number; note: string };
 const key = "cyberseat-demo-review-v1";
 const labels = ["На проверке", "Одобрено", "На доработку"];
+// Older demo entries stored each zone as a single formatted line.
+function canApprove(item: Listing) {
+  return (
+    [item.name, item.address, item.about].every((value) => value.trim()) &&
+    item.zones.length > 0 &&
+    item.zones.every((line, i) => {
+      const fields = item.zoneFields?.[i];
+      if (Array.isArray(fields) && fields.join(" · ") === line)
+        return (
+          fields.length === 4 &&
+          fields.every((s) => typeof s === "string" && s.trim())
+        );
+      const parts = line.split(" · ");
+      return parts.length >= 4 && parts.every((part) => part.trim());
+    })
+  );
+}
 function entries(): Entry[] {
   const list = JSON.parse(localStorage.getItem(key) ?? "[]");
   if (
@@ -29,7 +47,8 @@ function entries(): Entry[] {
   return list;
 }
 export function SubmitDemo({ listing }: { listing: Listing }) {
-  const [sent, set] = useState(false),
+  const [duplicate, markDuplicate] = useState(false),
+    [sent, set] = useState(false),
     [error, warn] = useState(false);
   return (
     <div className="cs-submit">
@@ -43,6 +62,21 @@ export function SubmitDemo({ listing }: { listing: Listing }) {
           onClick={() => {
             try {
               const list = entries();
+              if (
+                list.some(
+                  (e) =>
+                    e.stage !== 2 &&
+                    e.name === listing.name &&
+                    e.address === listing.address &&
+                    e.about === listing.about &&
+                    JSON.stringify(e.zones) === JSON.stringify(listing.zones),
+                )
+              ) {
+                warn(false);
+                markDuplicate(true);
+                set(true);
+                return;
+              }
               list.unshift({
                 ...listing,
                 id: crypto.randomUUID(),
@@ -64,7 +98,9 @@ export function SubmitDemo({ listing }: { listing: Listing }) {
         {error
           ? "Не удалось сохранить заявку. Проверь хранилище браузера."
           : sent
-            ? "Заявка сохранена только в этом браузере."
+            ? duplicate
+              ? "Эта заявка уже отправлена."
+              : "Заявка сохранена только в этом браузере."
             : "В браузере сохранятся текст и зоны без фото. Публикации на сайте не будет."}
       </p>
     </div>
@@ -89,7 +125,12 @@ export function Review() {
   }, []);
   function decide(id: string, stage: number, note: string) {
     try {
-      const next = entries().map((e) =>
+      const current = entries();
+      if (stage === 1 && !current.some((e) => e.id === id && canApprove(e))) {
+        set(current);
+        return;
+      }
+      const next = current.map((e) =>
         e.id === id ? { ...e, stage, note } : e,
       );
       localStorage.setItem(key, JSON.stringify(next));
@@ -149,6 +190,11 @@ export function Review() {
                   if (note) decide(item.id, 2, note);
                 }}
               >
+                {!canApprove(item) && (
+                  <p role="alert">
+                    Есть пустые поля. Верни заявку на доработку.
+                  </p>
+                )}
                 <label>
                   Комментарий для доработки
                   <input required pattern=".*\S.*" name="note" />
@@ -157,6 +203,7 @@ export function Review() {
                 <button
                   type="button"
                   className="btn"
+                  disabled={!canApprove(item)}
                   onClick={() => decide(item.id, 1, "")}
                 >
                   Одобрить
