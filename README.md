@@ -1,13 +1,5 @@
 # CyberSeat
 
-![Next.js](https://img.shields.io/badge/Next.js-30363D?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-30363D?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-30363D?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-30363D?style=flat-square&logo=tailwindcss&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-30363D?style=flat-square&logo=threedotjs&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-30363D?style=flat-square&logo=react&logoColor=white)
-![Expo](https://img.shields.io/badge/Expo-30363D?style=flat-square&logo=expo&logoColor=white)
-
 ## Information System for Managing Gaming Station Reservations in Esports Centres
 
 CyberSeat is a diploma project developed within the **Software Engineering** programme at Astana IT University.
