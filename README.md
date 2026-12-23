@@ -1,16 +1,12 @@
 # CyberSeat
 
-![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
-![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=20232A)
-![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Framer Motion 12](https://img.shields.io/badge/Framer_Motion-12-6A3DE8)
-![Three.js](https://img.shields.io/badge/Three.js-3D-000000?logo=threedotjs&logoColor=white)
-
-![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=20232A)
-![Expo SDK 58](https://img.shields.io/badge/Expo_SDK-58-000020?logo=expo&logoColor=white)
-![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38?logo=nodedotjs&logoColor=white)
-![Playwright Core](https://img.shields.io/badge/Playwright_Core-tests-2E7D32)
+![Next.js](https://img.shields.io/badge/Next.js-30363D?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-30363D?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-30363D?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-30363D?style=flat-square&logo=tailwindcss&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-30363D?style=flat-square&logo=threedotjs&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-30363D?style=flat-square&logo=react&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-30363D?style=flat-square&logo=expo&logoColor=white)
 
 ## Information System for Managing Gaming Station Reservations in Esports Centres
 
