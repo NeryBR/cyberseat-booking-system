@@ -15,7 +15,7 @@
   border: 1px solid #b5ddff30;
   background:
     linear-gradient(105deg, #102139 18%, #102139bf 55%, #0b152550),
-    url(/station.svg) right 48% / auto 155% no-repeat,
+    url(/arena.webp) center / cover no-repeat,
     #17385c;
 }
 .cs-desk > header > div,

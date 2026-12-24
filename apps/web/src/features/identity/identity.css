@@ -34,10 +34,10 @@
   align-items: start;
   justify-content: space-between;
   padding: clamp(22px, 4vw, 50px);
-  background: #10233d url(/summit.webp) center/cover;
+  background: #10233d url(/ridge.webp) center/cover;
 }
 .cs-account [data-owner="true"] {
-  --art: url(/station.svg);
+  --art: url(/arena.webp);
 }
 .cs-cover:before,
 .cs-banner:before {

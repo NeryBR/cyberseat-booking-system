@@ -324,12 +324,13 @@
   inset: 23% -3% -8%;
 }
 .arena-start .pack .poster-0 .artwork {
-  inset: 28% -4% -8% 2%;
-  scale: 1.1;
+  inset: 25% 4% 16%;
+  filter: hue-rotate(121deg);
+  scale: 1;
 }
 .arena-start .pack .poster-2 .artwork {
-  inset: 28% 0 -4%;
-  scale: 1.05;
+  inset: 27% 5% 19%;
+  scale: 1;
   rotate: 0deg;
 }
 .arena-start .pack .poster-0 img,

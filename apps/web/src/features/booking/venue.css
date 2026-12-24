@@ -7,7 +7,7 @@
   border: 1px solid #9adde738;
   background:
     linear-gradient(90deg, #0d1a2d 8%, #0e2035d4 35%, #0b173240 74%),
-    url(/summit.webp) center 19% / cover;
+    url(/ridge.webp) center 19% / cover;
 }
 .venue-planet {
   position: absolute;

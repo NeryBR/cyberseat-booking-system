@@ -4,8 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { X, ImagePlus } from "lucide-react";
 import { setAppearance, type Profile } from "./profiles";
 export const covers = {
-  mountains: ["Горы", "/summit.webp"],
-  club: ["Клуб", "/hall.svg"],
+  mountains: ["Горы", "/ridge.webp"],
+  club: ["Клуб", "/arena.webp"],
   player: ["Игрок", "/hero.webp"],
 };
 

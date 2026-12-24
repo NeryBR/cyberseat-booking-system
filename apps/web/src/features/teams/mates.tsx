@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   Check,
-  Headset,
   Search,
   ArrowUp,
   Users,
@@ -214,7 +213,7 @@ export function Mates({
       </div>
       {!visible.length ? (
         <div className="mates-empty">
-          <Headset size={32} />
+          <img className="recruit-art" src="/headset.webp" width="640" height="640" loading="lazy" alt="" />
           <div>
             <h3>
               {needle

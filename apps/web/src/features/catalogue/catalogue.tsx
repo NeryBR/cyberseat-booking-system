@@ -137,7 +137,7 @@ export function Catalogue({
       ) : (
         <article className="orbit-item">
           <div className="orbit-image">
-            <img src="/station.svg" alt="" />
+            <img src="/arena.webp" alt="" />
             <span>Тестовый клуб</span>
             <button
               type="button"

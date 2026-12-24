@@ -438,3 +438,39 @@
       background-color 0.2s;
   }
 }
+
+/* Reserve a separate column for the artwork, including tournament recruitment. */
+.mates {container-type:inline-size}
+body .mates .mates-empty {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) min(31%,220px);
+ align-items:center;
+ justify-items:start;
+ align-content:center;
+ gap:12px 6%;
+ background:#111e30;
+ border:1px solid #30455f;
+ border-radius:8px;
+ min-height:204px;
+ padding:16px clamp(18px,4cqw,40px);
+ text-align:left;
+ overflow:hidden;
+}
+.mates .mates-empty .recruit-art {
+ grid-column:2;grid-row:1/3;align-self:center;justify-self:center;
+ display:block;object-fit:contain;width:100%;height:clamp(128px,23cqw,190px);
+}
+.mates .mates-empty>div {grid-area:1/1/2/2;max-width:100%;align-self:end}
+.mates .mates-empty>div:only-of-type:last-child{grid-row:1/3;align-self:center}
+.mates .mates-empty .btn {grid-column:1;margin:0;align-self:start;white-space:normal}
+.mates .mates-empty p {color:#bfcfe2;max-width:45ch;line-height:1.5}
+.mates .mates-empty h3 {font-size:clamp(20px,3.4cqw,30px);line-height:1.12;text-wrap:balance}
+@container (max-width:470px) {
+ body .mates .mates-empty {display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 14px;gap:14px}
+ .mates .mates-empty>div,.mates .mates-empty .btn{align-self:center}
+ .mates .mates-empty .recruit-art {height:116px}
+ .mates .mates-empty > div {flex:0 1 auto}
+}
+.team-stage .portrait.profile-photo {background:#111315;filter:none}
+.team-stage .profile-photo img {width:100%;height:100%;object-fit:cover;display:block}
+.team-stage .profile-photo::after {content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#08090aeb)}

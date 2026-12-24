@@ -148,3 +148,13 @@ dialog.banner-crop {
 .edit-landscape.custom-cover {
   background-position: center;
 }
+
+.cs-account :is(.player-cover,.edit-landscape,.player-preview).custom-cover {
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-color:#101b2b;
+  background-position:center;
+}
+.cs-account :is(.player-cover,.edit-landscape,.player-preview,.player-covers button):not(.custom-cover) {
+  background-position:center 43%;
+}

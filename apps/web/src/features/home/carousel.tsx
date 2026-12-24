@@ -10,8 +10,8 @@ import {
 } from "lucide-react";
 const cards = [
   ["/players", "Тиммейты", "Найти игроков", "compact.webp", Headphones, 1],
-  ["/clubs", "ПК-клубы", "Найти клуб", "station.svg", Monitor, 0],
-  ["/tournaments", "Турниры", "К турнирам", "champion.svg", Trophy, 2],
+  ["/clubs", "ПК-клубы", "Найти клуб", "rig.webp", Monitor, 0],
+  ["/tournaments", "Турниры", "К турнирам", "prize.webp", Trophy, 2],
 ] as const;
 
 export function Carousel() {

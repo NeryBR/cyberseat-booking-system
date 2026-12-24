@@ -373,7 +373,7 @@
   border-radius: 18px;
   background:
     linear-gradient(110deg, #10233ef7, #142945ba 55%, #22315788),
-    url(/summit.webp) center/cover;
+    url(/ridge.webp) center/cover;
 }
 .cs-pass h3 {
   font-size: clamp(24px, 3vw, 40px);

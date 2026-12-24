@@ -13,7 +13,7 @@
   border-radius: 26px;
   background:
     linear-gradient(98deg, #0d1a30 5%, #112137e8 32%, #12294540 78%),
-    url(/summit.webp) center 66% / cover;
+    url(/ridge.webp) center 66% / cover;
 }
 .cs-scout h1 {
   font-size: clamp(40px, 5.1vw, 74px);

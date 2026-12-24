@@ -370,9 +370,7 @@
   border-radius: 15px;
   min-height: 246px;
   align-self: stretch;
-  background:
-    radial-gradient(ellipse at 60% 46%, #4eabec99, transparent 80%),
-    url(/hall.svg) center/cover;
+  background: #102139;
 }
 .orbit-image:after {
   content: "";
@@ -388,11 +386,11 @@
 }
 .orbit-image img {
   position: absolute;
-  right: 1%;
-  top: 5%;
-  height: 116%;
-  width: 96%;
-  object-fit: contain;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 64% 48%;
   z-index: -2;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
