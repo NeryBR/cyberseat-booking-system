@@ -544,7 +544,7 @@
   background:
     radial-gradient(ellipse 39% 124% at 78% 52%, #ffa94a55, transparent),
     linear-gradient(100deg, #0d1e33 15%, #113050ac, #171929ac),
-    url(/summit.webp) center 60% / cover;
+    url(/ridge.webp) center 60% / cover;
 }
 .cup-heading {
   border-bottom: var(--linecup);
@@ -712,3 +712,23 @@
     padding: 8px;
   }
 }
+
+/* The fallback and WebGL drawing share a single layout box. */
+.cup-page .cup-hero .orbit-trophy > :is(img,canvas) {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  rotate:none;
+  translate:none;
+  opacity:1;
+  filter:none;
+  object-fit:contain;
+}
+.cup-page .cup-hero .orbit-trophy > img {padding:12px}
+@media(max-width:670px){
+  .cup-page .cup-hero .orbit-trophy {right:3%;width:27%}
+}
+.cup-page .cup-roster b:has(.entry-avatar){overflow:hidden;border-radius:50%;padding:0}
+.cup-page .cup-roster .entry-avatar{display:block;object-fit:cover;width:100%;height:100%;border-radius:50%}

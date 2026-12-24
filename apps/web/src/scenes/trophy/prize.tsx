@@ -22,9 +22,9 @@ export function Prize() {
     };
   }, []);
   return (
-    <>
-      {!ok && <img src="/champion.svg" alt="" width="420" height="400" />}
-      <canvas className="orbit-trophy" aria-hidden="true" ref={el} />
-    </>
+    <div className="orbit-trophy" aria-hidden="true">
+      {!ok && <img src="/prize.webp" alt="" width="420" height="400" />}
+      <canvas ref={el} />
+    </div>
   );
 }
