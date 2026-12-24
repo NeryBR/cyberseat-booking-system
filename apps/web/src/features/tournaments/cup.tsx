@@ -1,4 +1,5 @@
 "use client";
+import { useCaptainAvatar } from "@/features/identity/captain-avatar";
 
 import { useEffect, useState, type FormEvent } from "react";
 import {
@@ -48,6 +49,7 @@ function read(): CupState {
   return data;
 }
 export function Cup() {
+  const avatar = useCaptainAvatar();
   const [cup, set] = useState<CupState>(seed);
   const [team, draft] = useState<Team>(blank);
   const [tab, show] = useState<"teams" | "grid" | "rules">("teams");
@@ -430,7 +432,9 @@ export function Cup() {
                         <Check className="cup-check" size={16} aria-hidden />
                       )}
                       <b aria-hidden="true">
-                        {name.trim() ? (
+                        {i === 2 && avatar && name.trim() ? (
+                          <img className="entry-avatar" src={avatar} alt="" />
+                        ) : name.trim() ? (
                           name.trim().slice(0, 2).toUpperCase()
                         ) : (
                           <Plus size={23} />

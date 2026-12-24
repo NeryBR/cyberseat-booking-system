@@ -1,4 +1,5 @@
 "use client";
+import { useCaptainAvatar } from "@/features/identity/captain-avatar";
 import { useState, useRef, useEffect } from "react";
 
 import { Finder } from "@/shared/search/controls";
@@ -30,6 +31,7 @@ export function Landing({
   today: string;
   initial: Filters;
 }) {
+  const avatar = useCaptainAvatar();
   const [members, update] = useState(empty),
     [room, setRoom] = useState(""),
     [game, setGame] = useState(""),
@@ -195,7 +197,9 @@ export function Landing({
               {nick ? (
                 <>
                   {i === 2 ? (
-                    <span className="portrait" />
+                    <span className={avatar && !guest ? "portrait profile-photo" : "portrait"}>
+                      {avatar && !guest && <img src={avatar} alt="" />}
+                    </span>
                   ) : (
                     <span className="initials" key={nick}>
                       {nick.slice(0, 2).toUpperCase()}

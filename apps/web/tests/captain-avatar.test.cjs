@@ -1,0 +1,31 @@
+const { test } = require("node:test");
+const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
+
+test("Captain avatar follows active profile in open tabs", async (t) => {
+ const browser = await chromium.launch({channel:"chrome"});
+ t.after(()=>browser.close());
+ const ctx=await browser.newContext({baseURL:"http://127.0.0.1:"+(process.env.TEST_PORT||3092),reducedMotion:"reduce"});
+ ctx.setDefaultTimeout(7000);
+ const player=await ctx.newPage(), lobby=await ctx.newPage(), cup=await ctx.newPage();
+ await player.goto("/register");
+ await player.fill("[name=nick]","Player");
+ await player.click(".cs-fields form .btn");
+ await lobby.goto("/players");
+ await cup.goto("/tournaments");
+ await player.click(".player-camera");
+ await player.locator(".player-custom .player-upload input").setInputFiles("public/compact.webp");
+ await player.locator(".avatar-crop").getByText("Применить").click();
+ await player.click(".player-custom>.btn");
+ const photo=lobby.locator(".captain .portrait img"), icon=cup.locator(".entry-avatar");
+ await photo.waitFor();
+ await icon.waitFor();
+ const src=await photo.getAttribute("src");
+ assert.ok(src.startsWith("data:image/webp"));
+ assert.equal(await icon.getAttribute("src")===src,true);
+ if(process.env.SHOTS)await lobby.locator(".captain").screenshot({path:process.env.SHOTS+"/captain94.png"});
+ await player.getByRole("button",{name:"Выйти",exact:true}).first().click();
+ await photo.waitFor({state:"detached"});
+ await icon.waitFor({state:"detached"});
+ await lobby.locator(".portrait").waitFor();
+});
